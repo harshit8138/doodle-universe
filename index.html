@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f0e4">
-  <meta name="description" content="Draw a creature, test planetary physics, and compare timed drops in four experiments.">
+  <meta name="description" content="Draw a creature, test planetary laws, and check your predictions with live experiments.">
   <title>Doodle Universe · Planet Lab</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e2b752' stroke='%2329221b' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' transform='rotate(-26 16 16)' fill='none' stroke='%2329221b' stroke-width='2'/%3E%3C/svg%3E">
   <style>
@@ -349,6 +349,71 @@ dialog::backdrop { background: #29231cb0; }
   .bench-labels > div { gap: 5px; padding: 6px; font-size: 13px; }
   .bench-results th, .bench-results td { padding: 5px; }
 }
+
+.quiz-link { flex-shrink: 0; align-self: center; }
+.quiz-link [data-icon] { color: var(--rust-dark); }
+.first-tour { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 6px 11px; margin: -10px 0 18px; background: #f1e4cc; border-left: 3px solid var(--rust); font-size: 13px; line-height: 1.4; }
+.first-tour > div, .footer-links { display: flex; align-items: center; gap: 10px; }
+.first-tour .text-button { white-space: nowrap; }
+.first-tour .small-button { padding-inline: 5px; }
+.tour-stops { padding-inline-start: 23px; margin: 0; }
+.tour-stops li { padding: 9px 0 10px 3px; }
+.tour-stops li + li { border-top: 1px solid var(--rule); }
+.tour-stops strong { font: bold 20px var(--serif); }
+.tour-stops p { margin: 4px 0 8px; line-height: 1.4; color: var(--muted); }
+.tour-stops .button { min-height: 36px; padding-block: 5px; }
+
+.quiz-sheet { display: grid; grid-template-columns: minmax(290px,.96fr) minmax(0,1.18fr); border: 1px solid var(--ink); background: var(--paper-light); box-shadow: 4px 4px 0 #33281b20; }
+.quiz-paper { min-width: 0; padding: 20px 23px; border-right: 1px solid var(--ink); }
+.quiz-topic { color: var(--rust-dark); font: bold 12px/1.3 var(--mono); letter-spacing: .05em; }
+.quiz-paper h2 { margin-top: 4px; font: bold clamp(25px,3.1vw,38px)/1.08 var(--serif); letter-spacing: -.035em; }
+.quiz-question { margin: 9px 0 14px; max-width: 64ch; line-height: 1.55; }
+.quiz-answers { display: grid; border-top: 1px solid var(--ink); }
+.quiz-answers button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 43px; padding: 8px 10px; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: #f8efde; font-weight: bold; }
+.quiz-answers small { flex-shrink: 0; font: 700 11px var(--mono); }
+.quiz-answers button:hover:not(:disabled) { background: #f1dfbe; }
+.quiz-answers button:disabled { opacity: 1; color: var(--muted); font-weight: 400; }
+.quiz-answers button[data-result=correct] { border-left: 4px solid var(--sage); background: #e7eddb; color: #344a3b; font-weight: 700; }
+.quiz-answers button[data-result=chosen] { border-left: 4px solid var(--rust); background: #f3e3d6; color: var(--rust-dark); font-weight: 700; }
+.quiz-feedback:not(:empty) { margin-top: 12px; padding: 10px 11px; border: 1px solid var(--rule); background: #f0e4cf; line-height: 1.42; }
+.quiz-feedback.correct { border-left: 4px solid var(--sage); background: #e8eddc; }
+.quiz-feedback.review { border-left: 4px solid var(--rust); }
+.quiz-feedback strong { display: block; margin-bottom: 3px; font: bold 17px/1.2 var(--serif); }
+.quiz-nextline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.quiz-evidence { min-width: 0; display: flex; flex-direction: column; background: #f6eddb; }
+.quiz-instrument { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+.quiz-instrument h2 { font: bold 21px/1.15 var(--serif); }
+.quiz-instrument .button { min-height: 36px; padding-block: 5px; }
+.quiz-labels { background: var(--paper-light); }
+.quiz-track { height: clamp(150px,26vw,268px); }
+.quiz-scenes { display: grid; min-width: 0; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--rule); }
+.quiz-scenes canvas { display: block; width: 100%; height: clamp(145px,25vw,265px); }
+.quiz-scenes canvas + canvas { border-left: 1px solid var(--rule); }
+.quiz-readings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); min-height: 44px; background: #f3e7d0; }
+.quiz-readings output { display: block; padding: 8px; font: bold 12px/1.25 var(--mono); }
+.quiz-readings output:first-child { border-right: 1px solid var(--rule); }
+.quiz-readings output:nth-child(2) { color: #365a4e; }
+.quiz-notes { margin-top: 15px; padding: 10px 12px; background: var(--paper-light); border: 1px solid var(--rule); }
+.quiz-notes summary { cursor: pointer; font-weight: bold; }
+.quiz-notes ul { padding-left: 21px; margin: 7px 0 0; display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.quiz-notes li { font-size: 13px; }
+.quiz-heading { flex-wrap: wrap; }
+@media (max-width: 930px) {
+  .quiz-paper { padding: 15px; }
+}
+@media (max-width: 680px) {
+  .quiz-sheet { grid-template-columns: minmax(0,1fr); }
+  .quiz-paper { border-right: none; border-bottom: 1px solid var(--ink); }
+  .quiz-heading { gap: 9px; }
+  .quiz-track, .quiz-scenes canvas { height: clamp(175px,44vw,260px); }
+  .quiz-question { margin-block: 6px 10px; }
+}
+@media (max-width: 430px) {
+  .first-tour { align-items: flex-start; margin-top: -3px; }
+  .first-tour > div { gap: 4px; }
+  .first-tour .small-button { min-height: 30px; }
+  .heading .quiz-link { min-height: 35px; padding-block: 4px; }
+}
   </style>
 </head>
 <body>
@@ -374,8 +439,14 @@ dialog::backdrop { background: #29231cb0; }
           <p>Build a creature. Change the laws. See what happens.</p>
         </div>
         <div class="heading-actions"><a class="button outline bench-link" id="bench-link" href="#bench"><span data-icon="drop"></span> Drop bench</a>
+        <a class="button outline quiz-link" id="quiz-link" href="#quiz"><span data-icon="quiz"></span> Field quiz</a>
         <button type="button" class="button outline laws-link" id="laws-link"><span data-icon="sliders"></span> Planet laws <span aria-hidden="true" class="down-arrow">↓</span></button>
         <button type="button" class="button outline build-link" id="build-link"><span data-icon="pencil"></span> Creature Lab <span aria-hidden="true" class="down-arrow">↓</span></button></div>
+      </div>
+      <div id="first-tour" class="first-tour" hidden>
+        <p><strong>First time in the lab?</strong> Try a jump, a paired drop, and one prediction.</p>
+        <div><button type="button" id="start-tour" class="text-button">Quick tour</button>
+          <button type="button" id="hide-tour" class="small-button" aria-label="Dismiss quick tour"><span data-icon="close"></span></button></div>
       </div>
       <section id="assignment" class="assignment" hidden></section>
       <div class="lab-grid">
@@ -472,7 +543,10 @@ dialog::backdrop { background: #29231cb0; }
     </section>
     <section id="mode-page" hidden></section>
     <section id="bench-page" aria-labelledby="bench-title" hidden></section>
-    <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span><button type="button" id="model-notes" class="text-button">Model notes</button><span>Progress saved on this device</span></footer>
+    <section id="quiz-page" aria-labelledby="quiz-title" hidden></section>
+    <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span>
+      <div class="footer-links"><button type="button" id="quick-tour" class="text-button">Quick tour</button><button type="button" id="model-notes" class="text-button">Model notes</button></div>
+      <span>Progress saved on this device</span></footer>
   </main>
   <dialog id="dialog"><div id="dialog-body"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -616,10 +690,10 @@ const Physics = (() => {
         default: return '';
       }
     }
-    dropSample(sample, height) {
+    dropSample(sample, height, horizontalSpeed = 0) {
       const kind = sample === 'paper' ? 'paper' : 'ball';
       const x = this.x + 1.9;
-      const object = {kind,x,y:height,vx:0,vy:0,age:0,startX:x,startY:height,hits:0,trail:[]};
+      const object = {kind,x,y:height,vx:horizontalSpeed,vy:0,age:0,startX:x,startY:height,hits:0,trail:[]};
       this.addObject(object);
       this.report('drop',{sample:kind});
       return object;
@@ -800,6 +874,7 @@ const Art = (() => {
   const paths = {
     orbit: '<circle cx="12" cy="12" r="7" fill="#edc970"/><ellipse cx="12" cy="12" rx="11" ry="3.8" transform="rotate(-32 12 12)"/><circle cx="20.9" cy="4" r="1.4" fill="currentColor" stroke="none"/>',
     pencil: '<path d="m4 16 12-12 4 4L8 20l-5 1 1-5Zm9-9 4 4M4 16l4 4"/>',
+    quiz: '<path d="M8.3 8.1a3.9 3.9 0 1 1 6.3 3l-1.6 1.3a3 3 0 0 0-1 2.2"/><circle cx="12" cy="18.7" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="10"/>',
     up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
     pause: '<path d="M8 5v14m8-14v14" stroke-width="3"/>',
     play: '<path d="m8 5 11 7-11 7Z" fill="currentColor"/>',
@@ -1635,6 +1710,7 @@ const DropBench = (() => {
       ctx.clip();
       const center = w*(i===0?.25:.75);
       const lane = lanes[i];
+      const release = Array.isArray(height) ? height[i] : height;
       const color = colors[i];
       const x = metres => center + metres*scale;
       const y = metres => ground - metres*scale;
@@ -1647,7 +1723,7 @@ const DropBench = (() => {
       ctx.setLineDash([3,4]);
       line(center,y(8.5),center,ground,'#94775a');
       ctx.setLineDash([]);
-      line(center-9,y(height),center+9,y(height),color);
+      line(center-9,y(release),center+9,y(release),color);
       const object = lane?.object;
       if (object) {
         ctx.fillStyle = color;
@@ -1660,7 +1736,7 @@ const DropBench = (() => {
         ctx.globalAlpha = 1;
       }
       const sampleX = x(lane?.impact?.drift ?? (object ? object.x-object.startX : 0));
-      const sampleY = y(lane?.impact ? 0 : object?.y ?? height);
+      const sampleY = y(lane?.impact ? 0 : object?.y ?? release);
       ctx.save();
       ctx.translate(sampleX,sampleY-5);
       ctx.strokeStyle = color;
@@ -1700,7 +1776,567 @@ const DropBench = (() => {
     }
   }
 
-  return {init,readLog};
+  return {init,readLog,draw};
+})();
+  </script>
+  <script>
+'use strict';
+
+const QuizCases = (() => {
+  const {Earth,Moon,Mars,Jupiter} = Physics.planets;
+  const vacuum = {air:0,wind:0};
+  const still = {wind:0};
+  const marks = {
+    freefall:'Free fall', sideways:'Sideways motion', gravity:'Gravity', height:'Height and time',
+    wind:'Wind', canopy:'Air resistance', friction:'Friction', sound:'Sound', water:'Water phases'
+  };
+  const cases = [];
+  const heights = [2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8];
+  const named = [['Earth',Earth],['Moon',Moon],['Mars',Mars],['Jupiter',Jupiter]];
+  const move = (title,world,laws,extra={}) => ({title,planet:{...world,...laws},...extra});
+  const sample = (title,world,laws,height,kind='ball',horizontal=0) =>
+    move(title,world,laws,{height,sample:kind,horizontal});
+  const choice = (id,label,tip='') => ({id,label,tip});
+  function add(topic,data) {
+    const id = topic+'-'+(cases.length+1);
+    cases.push({id,topic,...data});
+  }
+  const landingChoices = (tipA,tipB,tipSame) => [
+    choice('A','A lands first',tipA),choice('B','B lands first',tipB),
+    choice('same','They land together',tipSame)
+  ];
+  const longChoices = (tipA,tipB,tipSame) => [
+    choice('A','A takes longer',tipA),choice('B','B takes longer',tipB),
+    choice('same','They take the same time',tipSame)
+  ];
+  const later = (a,b,tolerance=.025) => Math.abs(a-b)<tolerance ? 'same' : a>b ? 'A' : 'B';
+  const earlier = (a,b) => later(b,a);
+
+  heights.forEach((height,i) => {
+    for (const hasAir of [false,true]) {
+      const atmosphere = hasAir ? still : vacuum;
+      const lanes = [
+        sample('Ball',Earth,atmosphere,height),
+        sample('Paper',Earth,atmosphere,height,'paper')
+      ];
+      if (i%2) lanes.reverse();
+      const fast = lanes[0].sample === 'ball' ? 'A' : 'B';
+      add('freefall',{
+        title:hasAir?'A ball and a page':'A race with the air pumped out',
+        prompt:hasAir ? 'A ball and a flat sheet leave the same peg at '+height+' m in still air. Which reaches the floor first?' :
+          'A ball and a flat sheet leave a '+height+' m peg in a vacuum chamber. Which touches the floor first?',
+        action:'drop',lanes,
+        options:landingChoices(
+          hasAir?'Check which lane contains the flat sheet. It catches more air per kilogram.':'Heavier objects feel more gravity, but their extra mass also takes more force to accelerate.',
+          hasAir?'The wide sheet has more drag per kilogram. Follow the ball’s trail.':'A lighter sheet and a heavier ball have the same downward acceleration here.',
+          'The air is the difference between this test and a vacuum drop.'),
+        correct:hasAir?fast:'same', explain:hasAir ?
+          'Drag slows both samples. In this model the flat sheet has more drag per kilogram, so it spends longer in the air.' :
+          'With the air removed, gravity gives both samples the same downward acceleration. They start at the same height and speed.',
+        result: ([a,b])=>earlier(a.duration,b.duration)
+      });
+    }
+    const gPlanet = i%2 ? Mars : Earth;
+    const thrownSpeed = i%2 ? 2 : 3;
+    const shortcut = [
+      sample('Released straight',gPlanet,vacuum,height),
+      sample('Pushed sideways',gPlanet,vacuum,height,'ball',thrownSpeed)
+    ];
+    if (i%3===2) shortcut.reverse();
+    add('sideways',{
+      title:'A shove with no lift',
+      prompt:'Two balls start '+height+' m above the ground in vacuum. A spring gives one ball a sideways speed of '+thrownSpeed+' m/s, with zero upward speed. Which lands first?',
+      action:'drop',lanes:shortcut,
+      options:landingChoices('The spring changes one track sideways. Compare how far each ball must drop vertically.',
+        'A curved path can be longer while taking the same time to reach the floor. The sideways speed is separate.',''),
+      correct:'same',explain:'The sideways push changes where the ball lands. Both start with zero vertical speed and gravity pulls them downward at the same rate.',
+      result: ([a,b])=>earlier(a.duration,b.duration)
+    });
+    const pair = [named[i%4],named[(i+1+(i%3))%4]];
+    const gravityLanes = pair.map(([name,planet])=>sample(name+' gravity',planet,vacuum,height));
+    add('gravity',{
+      title:'One ball, two worlds',
+      prompt:'Identical balls are dropped from '+height+' m using '+pair[0][0]+' and '+pair[1][0]+' gravity. Both tubes are in vacuum. Which clock stops first?',
+      action:'drop',lanes:gravityLanes,
+      options:landingChoices('Look for the larger gravity value. That ball gains downward speed faster.',
+        'The stronger pull adds downward speed faster, even though both balls start from rest.',
+        'Air is absent in both tubes, but the downward accelerations differ.'),
+      correct:pair[0][1].gravity>pair[1][1].gravity?'A':'B',
+      explain:'The ball in stronger gravity gains downward speed faster. Both balls have the same distance to fall.',
+      result: ([a,b])=>earlier(a.duration,b.duration)
+    });
+  });
+
+  for (const [name,planet] of named.slice(0,3)) {
+    for (const h of [1,1.25,1.5,1.75,2]) add('height',{
+      title:'Four floors up',
+      prompt:'Move a ball from '+h+' m to '+(4*h)+' m in a '+name+'-gravity vacuum tube. About how does its fall time change?',
+      action:'drop',lanes:[sample('Short drop',planet,vacuum,h),sample('Tall drop',planet,vacuum,4*h)],
+      options:[choice('same','The time stays the same','Both drops get the same pull, but the second ball still has farther to fall.'),
+        choice('twice','The time roughly doubles'),
+        choice('four','The time quadruples','The ball gains speed on the way down, so treating it as a steady-speed trip overestimates the time.')],
+      correct:'twice',explain:'From rest, twice the time gives four times the drop distance under constant gravity. Check the two clocks.',
+      result: ([a,b])=>{const ratio=b.duration/a.duration;return ratio<1.5?'same':ratio<3?'twice':'four';}
+    });
+  }
+
+  for (const height of heights.slice(2,11)) {
+    for (const wind of [-3,3]) {
+      const lanes = [sample('Air in the tube',Earth,{wind},height,'paper'),sample('Vacuum tube',Earth,{air:0,wind},height,'paper')];
+      if (wind<0) lanes.reverse();
+      add('wind',{
+        title:'A fan with nothing to push',
+        prompt:'A wind dial is set to '+Math.abs(wind)+' m/s '+(wind<0?'left':'right')+' in both tubes. One tube has air. One is a vacuum. Both sheets fall from '+height+' m. Which moves sideways?',
+        action:'drop',lanes,
+        options:[choice('A','Only A drifts','Look for the tube with air. A dial setting alone cannot push a sheet.'),
+          choice('B','Only B drifts','The effect comes from moving air touching the paper.'),
+          choice('both','Both drift','Wind is moving air. There is no air in one of the tubes to transfer sideways motion.')],
+        correct:wind<0?'B':'A',explain:'Moving air pushes the sheet sideways. In the vacuum tube there is no air to supply that force.',
+        result: ([a,b])=>Math.abs(a.drift)>.08?(Math.abs(b.drift)>.08?'both':'A'):'B'
+      });
+    }
+  }
+
+  for (const [name,planet] of [['Earth',Earth],['Mars',Mars]]) {
+    for (const size of [1.2,1.6,2]) {
+      for (const air of [0,1.4]) {
+        const lanes = [
+          move('Canopy packed',planet,{air,wind:0},{size,open:false}),
+          move('Canopy open',planet,{air,wind:0},{size,open:true})
+        ];
+        if (size===1.6) lanes.reverse();
+        add('canopy',{
+          title:'The parachute test',
+          prompt:'Two copies of Pip carry the same '+size.toFixed(1)+'× parachute on a '+name+'-gravity test field. One canopy opens at launch. '+(air?'Both fly through air.':'The field is airless.')+' Which stays up longer?',
+          action:'launch',lanes,
+          options:longChoices(air?'Find the open canopy. It makes more drag.':'Both carry the same mass. The open fabric has no air to push against.',
+            air?'Look for the open canopy. The extra drag changes how fast Pip falls.':'Both copies feel the same gravity and no aerodynamic drag.',
+            'A canopy changes how much air slows a fall. Check whether this field has air.'),
+          correct:air?(lanes[0].open?'A':'B'):'same',
+          explain:air?'The open canopy presents more area to the air. The extra drag slows the descent.':
+            'A parachute needs air for drag. The two copies have the same mass, launch speed and gravity.',
+          result: ([a,b])=>later(a.duration,b.duration)
+        });
+      }
+    }
+  }
+
+  for (const low of [.25,.3,.35,.4]) {
+    for (const high of [.6,.7,.8,.9]) {
+      const lanes = [move('Friction '+low.toFixed(2),Earth,{...vacuum,friction:low}),
+        move('Friction '+high.toFixed(2),Earth,{...vacuum,friction:high})];
+      if ((low+high)*100%3<1) lanes.reverse();
+      add('friction',{
+        title:'Two landing strips',
+        prompt:'Identical copies of Pip get the same push from rest. The strips have friction values '+low.toFixed(2)+' and '+high.toFixed(2)+'. Both strips have Earth gravity and no air. Which Pip slides farther before stopping?',
+        action:'push',lanes,
+        options:[choice('A','A slides farther','Check the smaller friction value. A weaker opposing force lets the slide last longer.'),
+          choice('B','B slides farther','The grippier surface takes away speed more quickly.'),
+          choice('same','They stop at the same distance','The launch speeds match. Friction can still give them different braking distances.')],
+        correct:lanes[0].planet.friction===low?'A':'B',
+        explain:'The lower-friction strip takes away speed more slowly. Both copies start with the same push, so the gentler braking extends the slide.',
+        result: ([a,b])=>later(a.distance,b.distance)
+      });
+    }
+  }
+
+  for (const [name,planet] of named) {
+    const airSide = name==='Moon'||name==='Jupiter' ? 'B' : 'A';
+    const lanes = [move('Air around Pip',planet,{air:1.225,wind:0}),move('Vacuum around Pip',planet,vacuum)];
+    if (airSide==='B') lanes.reverse();
+    add('sound',{
+      title:'The microphone outside',
+      prompt:'Two outdoor microphones sit 2 m from Pip in a '+name+'-gravity lab. Each Pip shouts. Which microphone receives a pressure pulse through the space between?',
+      action:'shout',lanes,
+      options:[choice('A','Only microphone A','Trace the path from Pip to the microphone. A pressure pulse needs material along that path.'),
+        choice('B','Only microphone B','Check which lane has air to carry the pressure pulse.'),
+        choice('both','Both microphones','A shout can move the air. The vacuum lane has no gas to pass along the pressure change.')],
+      correct:airSide,explain:'Sound in air travels through changes in pressure. Without gas along the path, the outside microphone receives no air pressure pulse.',
+      result: ([a,b])=>a.heard?(b.heard?'both':'A'):'B'
+    });
+  }
+
+  for (const cold of [-18,-8,-2]) {
+    for (const warm of [6,16,33,104]) {
+      const lanes = [move(cold+' °C',Earth,{temp:cold,wind:0}),move(warm+' °C',Earth,{temp:warm,wind:0})];
+      if (warm===16 || warm===104) lanes.reverse();
+      add('water',{
+        title:'A cup on each ridge',
+        prompt:'Two water cups sit at standard pressure. One is at '+cold+' °C and the other at '+warm+' °C. In the model, which pour makes ice?',
+        action:'pour',lanes,
+        options:[choice('A','Only pour A','Compare that cup with the 0 °C freezing point of water at this pressure.'),
+          choice('B','Only pour B','An ice sample comes from the colder cup. Compare each temperature to 0 °C.'),
+          choice('both','Both pours','Only one temperature lies below freezing at standard pressure.')],
+        correct:lanes[0].planet.temp===cold?'A':'B',
+        explain:'Here the colder cup is below water’s 0 °C freezing point. The game applies phase changes immediately at standard pressure.',
+        result: ([a,b])=>a.phase==='ice'?(b.phase==='ice'?'both':'A'):'B'
+      });
+    }
+  }
+
+  const byId = Object.fromEntries(cases.map(question=>[question.id,question]));
+  const demo = cases.find(question=>question.topic==='sideways' && question.lanes[0].height===5);
+  const events = {drop:'impact',launch:'land',push:'slide',shout:'shout',pour:'pour'};
+  function createTrial(question) {
+    return question.lanes.map(config=>{
+      const creature = Physics.starter();
+      if (config.size) creature.parts.chute = {...Physics.parts.chute,size:config.size};
+      const lane = {config,result:null,impact:null,camera:{x:0,y:0},effectTime:0};
+      lane.world = new Physics.World(config.planet,creature,event=>{
+        if (event.type!==events[question.action] || lane.result) return;
+        lane.result = event;
+        if (question.action==='drop') lane.impact = event;
+      });
+      return lane;
+    });
+  }
+  function startTrial(question,lanes) {
+    for (const lane of lanes) {
+      const {config,world} = lane;
+      if (question.action==='drop') lane.object = world.dropSample(config.sample,config.height,config.horizontal);
+      else {
+        if (config.open) world.action('chute');
+        world.action(question.action);
+      }
+    }
+  }
+  function stepTrial(question,lanes,dt) {
+    const linger = question.action==='shout' ? .45 : question.action==='pour' ? .85 : 0;
+    for (const lane of lanes) {
+      if (lane.result && lane.effectTime >= linger) continue;
+      lane.world.update(dt);
+      if (lane.result) lane.effectTime += dt;
+    }
+    return lanes.every(lane=>lane.result && lane.effectTime>=linger);
+  }
+  function measure(question,event) {
+    if (!event) return '—';
+    switch (question.action) {
+      case 'drop': return event.duration.toFixed(2) + ' s' +
+        (question.topic==='sideways'||question.topic==='wind' ? ' · ' + Math.abs(event.drift).toFixed(2) + ' m sideways':'' );
+      case 'launch': return event.duration.toFixed(2)+' s in flight';
+      case 'push': return event.distance.toFixed(2)+' m before stop';
+      case 'shout': return event.heard ? (event.transit*1000).toFixed(1)+' ms to microphone' : 'No air pulse';
+      case 'pour': return {ice:'Ice',liquid:'Liquid water',vapour:'Water vapour'}[event.phase];
+      default: return '';
+    }
+  }
+  return {cases,byId,demo,marks,createTrial,startTrial,stepTrial,measure};
+})();
+  </script>
+  <script>
+'use strict';
+
+const FieldQuiz = (() => {
+  const {cases,byId,demo,marks,createTrial,startTrial,stepTrial,measure} = QuizCases;
+  const step = 1/120;
+
+  function read(saved) {
+    const answered = Number.isSafeInteger(saved?.answered) && saved.answered>0 ? saved.answered : 0;
+    const seen = Array.isArray(saved?.seen) ? [...new Set(saved.seen.filter(id=>Object.hasOwn(byId,id)))] : [];
+    const earned = Array.isArray(saved?.earned) ? [...new Set(saved.earned.filter(mark=>Object.hasOwn(marks,mark)))] : [];
+    const pending = saved?.review;
+    const review = pending && Object.hasOwn(marks,pending.topic) && Number.isSafeInteger(pending.after)
+      ? {topic:pending.topic,after:Math.min(answered+1,pending.after)} : null;
+    return {seen,earned,review,answered,last:Object.hasOwn(byId,saved?.last)?saved.last:null};
+  }
+
+  function deal(state,random=Math.random) {
+    let fresh = cases.filter(question=>!state.seen.includes(question.id));
+    if (!fresh.length) {
+      state.seen = [];
+      fresh = cases.filter(question=>question.id!==state.last);
+    }
+    const last = byId[state.last];
+    const review = state.review;
+    let pool = fresh;
+    if (review && state.answered>=review.after) {
+      const choices = fresh.filter(question=>question.topic===review.topic && question.id!==state.last);
+      if (choices.length) {
+        pool = choices;
+        state.review = null;
+      } else if (!fresh.some(question=>question.topic===review.topic)) state.review = null;
+    }
+    if (pool===fresh && last) {
+      const otherTopics = fresh.filter(question=>question.topic!==last.topic);
+      if (otherTopics.length) pool = otherTopics;
+    }
+    const next = pool[Math.floor(random()*pool.length)];
+    state.seen.push(next.id);
+    state.last = next.id;
+    return next;
+  }
+
+  function shuffled(options) {
+    const order = options.slice();
+    for (let i=order.length-1;i>0;i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [order[i],order[j]] = [order[j],order[i]];
+    }
+    return order;
+  }
+
+  function init(root, state, persist) {
+    root.innerHTML = `
+      <div class="heading mode-heading quiz-heading">
+        <div><h1 id="quiz-title" tabindex="-1">Field quiz<span>.</span></h1><p id="quiz-intro">Make a prediction, then run the test yourself.</p></div>
+        <div class="heading-actions">
+          <a class="button outline" href="#bench"><span data-icon="drop"></span> Drop bench</a>
+          <button type="button" class="button outline" id="quiz-exit">Back to Planet Lab</button>
+        </div>
+      </div>
+      <article class="quiz-sheet" aria-labelledby="quiz-question-title">
+        <section class="quiz-paper">
+          <div class="quiz-topic"></div>
+          <h2 id="quiz-question-title" tabindex="-1"></h2>
+          <p class="quiz-question"></p>
+          <div class="quiz-answers" role="group" aria-label="Choose a prediction"></div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+          <div class="quiz-nextline">
+            <button type="button" class="button solid" id="quiz-watch" hidden>Watch the test</button>
+            <button type="button" class="button outline" id="quiz-next" hidden>Next question</button>
+            <button type="button" class="text-button" id="quiz-skip">Skip this question</button>
+          </div>
+        </section>
+        <section class="quiz-evidence" aria-labelledby="quiz-evidence-title">
+          <div class="quiz-instrument"><h2 id="quiz-evidence-title">Test the prediction</h2>
+            <button type="button" id="quiz-run" class="button outline"><span data-icon="drop"></span> Run the test</button></div>
+          <div class="bench-labels quiz-labels"></div>
+          <canvas class="bench-plot quiz-track" role="img" aria-label="Two equal-scale diagrams of the samples and their falling tracks"></canvas>
+          <div class="quiz-scenes" hidden>
+            <canvas aria-label="Field A" role="img"></canvas><canvas aria-label="Field B" role="img"></canvas>
+          </div>
+          <div class="quiz-readings" aria-label="Measured evidence"><output></output><output></output></div>
+        </section>
+      </article>
+      <details class="quiz-notes">
+        <summary></summary>
+        <ul aria-label="Earned field marks"></ul>
+      </details>`;
+
+    const q = selector => root.querySelector(selector);
+    const answers = q('.quiz-answers');
+    const feedback = q('.quiz-feedback');
+    const next = q('#quiz-next');
+    const watch = q('#quiz-watch');
+    const skip = q('#quiz-skip');
+    const run = q('#quiz-run');
+    const track = q('.quiz-track');
+    const scenes = q('.quiz-scenes');
+    const sceneCanvases = Array.from(scenes.children);
+    const readings = Array.from(q('.quiz-readings').children);
+    const log = q('.quiz-notes');
+    let question;
+    let lanes;
+    let answered = false;
+    let inDemo = false;
+    let running = false;
+    let finished = false;
+    let accumulator = 0;
+    let dirty = true;
+
+    function planLabel(config) {
+      if (question.action==='drop') {
+        const air = config.planet.air ? 'air' : 'vacuum';
+        return config.height+' m · '+config.planet.gravity+' m/s² · '+air;
+      }
+      if (question.action==='launch') return config.planet.gravity+' m/s² · '+(config.planet.air ? 'air' : 'vacuum');
+      if (question.action==='push') return 'Same push, Earth gravity';
+      if (question.action==='shout') return 'Microphone at 2 m';
+      return 'Standard pressure';
+    }
+
+    function showLog() {
+      log.hidden = inDemo;
+      q('.quiz-notes summary').textContent = 'Field marks · '+state.earned.length+' of '+Object.keys(marks).length;
+      q('.quiz-notes ul').innerHTML = state.earned.length
+        ? state.earned.map(topic=>'<li>'+marks[topic]+'</li>').join('')
+        : '<li>A correct prediction earns a mark for that topic.</li>';
+    }
+
+    function present(focus = true) {
+      answered = false;
+      running = false;
+      finished = false;
+      accumulator = 0;
+      dirty = true;
+      lanes = createTrial(question);
+      q('.quiz-topic').textContent = marks[question.topic];
+      q('#quiz-question-title').textContent = question.title;
+      q('.quiz-question').textContent = question.prompt;
+      q('#quiz-intro').textContent = inDemo
+        ? 'One question. Make a prediction and watch the two tracks.'
+        : 'Make a prediction, then run the test yourself.';
+      feedback.className = 'quiz-feedback';
+      feedback.replaceChildren();
+      showNextActions();
+      skip.hidden = false;
+      skip.textContent = inDemo ? 'Continue to field quiz' : 'Skip this question';
+      run.disabled = false;
+      run.lastChild.textContent = ' Run the test';
+      track.hidden = question.action!=='drop';
+      scenes.hidden = question.action==='drop';
+      q('.quiz-labels').replaceChildren(...question.lanes.map((config,i)=>{
+        const wrapper = document.createElement('div');
+        const letter = document.createElement('strong');
+        const label = document.createElement('span');
+        const title = document.createElement('b');
+        const info = document.createElement('small');
+        letter.className = 'bench-letter';
+        letter.textContent = i===0?'A':'B';
+        title.textContent = config.title;
+        info.textContent = planLabel(config);
+        label.append(title,info);
+        wrapper.append(letter,label);
+        return wrapper;
+      }));
+      for (const reading of readings) reading.textContent = '—';
+      answers.replaceChildren(...shuffled(question.options).map(option=>{
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.answer = option.id;
+        button.textContent = option.label;
+        button.onclick = () => respond(option);
+        return button;
+      }));
+      showLog();
+      if (focus) q('#quiz-question-title').focus({preventScroll:true});
+    }
+
+    function bringIntoView(element) {
+      if (matchMedia('(max-width: 680px)').matches && element.getBoundingClientRect().bottom>window.innerHeight) {
+        element.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
+    }
+
+    function respond(option) {
+      if (answered) return;
+      answered = true;
+      const correct = question.correct===option.id;
+      let earned = false;
+      if (!inDemo) {
+        state.answered++;
+        if (correct && !state.earned.includes(question.topic)) {
+          state.earned.push(question.topic);
+          earned = true;
+        }
+        if (!correct && !state.review) state.review = {topic:question.topic,after:state.answered+1};
+        persist();
+      }
+      for (const button of answers.children) {
+        button.disabled = true;
+        const status = button.dataset.answer===question.correct ? 'correct' : button.dataset.answer===option.id ? 'chosen' : '';
+        if (status) {
+          button.dataset.result = status;
+          const marker = document.createElement('small');
+          marker.textContent = status==='correct' ? 'Correct' : 'Your pick';
+          button.append(marker);
+        }
+      }
+      feedback.classList.add(correct?'correct':'review');
+      const title = document.createElement('strong');
+      const detail = document.createElement('p');
+      title.textContent = correct
+        ? earned ? 'Field mark earned · '+marks[question.topic] : 'Prediction matched'
+        : 'Look at what changed';
+      detail.textContent = correct ? question.explain : option.tip+' '+question.explain;
+      feedback.append(title,detail);
+      next.textContent = inDemo ? 'Continue to field quiz' : 'Next question';
+      showNextActions();
+      skip.hidden = true;
+      showLog();
+      bringIntoView(feedback);
+    }
+
+    function open(useDemo = false) {
+      if (question && inDemo===useDemo) return;
+      inDemo = useDemo;
+      question = inDemo ? demo : deal(state);
+      if (!inDemo) persist();
+      present(false);
+    }
+
+    function advance() {
+      if (inDemo) {
+        location.hash = 'quiz';
+        return;
+      }
+      question = deal(state);
+      persist();
+      present();
+      if (root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start',behavior:'instant'});
+    }
+
+    next.onclick = advance;
+    skip.onclick = advance;
+    watch.onclick = () => run.click();
+    function showNextActions() {
+      const encourageEvidence = answered && !finished && !running;
+      watch.hidden = !encourageEvidence;
+      next.hidden = !answered;
+      next.classList.toggle('solid',!encourageEvidence);
+      next.classList.toggle('outline',encourageEvidence);
+    }
+    run.onclick = () => {
+      if (running) return;
+      lanes = createTrial(question);
+      for (const reading of readings) reading.textContent = 'Measuring…';
+      startTrial(question,lanes);
+      running = true;
+      finished = false;
+      accumulator = 0;
+      run.disabled = true;
+      run.lastChild.textContent = ' Running…';
+      showNextActions();
+      const plot = track.hidden ? scenes : track;
+      if (matchMedia('(max-width: 680px)').matches && plot.getBoundingClientRect().bottom>window.innerHeight) {
+        q('.quiz-evidence').scrollIntoView({block:'start',behavior:'instant'});
+      }
+    };
+
+    function frame(dt) {
+      if (!question) return;
+      if (running) {
+        accumulator += dt;
+        while (accumulator >= step && running) {
+          finished = stepTrial(question,lanes,step);
+          running = !finished;
+          accumulator -= step;
+        }
+        if (finished) {
+          run.disabled = false;
+          run.lastChild.textContent = ' Run it again';
+          showNextActions();
+        }
+        for (const [i,lane] of lanes.entries()) {
+          if (finished || ['drop','push','launch'].includes(question.action) && lane.result) {
+            const text = measure(question,lane.result);
+            if (readings[i].textContent!==text) readings[i].textContent = text;
+          }
+        }
+        dirty = true;
+      }
+      if (!dirty) return;
+      if (question.action==='drop') {
+        const phantom = {samples:question.lanes};
+        if (DropBench.draw(track,phantom,question.lanes.map(lane=>lane.height),lanes)) dirty = false;
+      } else {
+        lanes.forEach((lane,i)=>{
+          lane.camera.x = lane.world.x;
+          Art.world(sceneCanvases[i],lane.world,lane.camera,null);
+        });
+        if (scenes.clientWidth) dirty = false;
+      }
+    }
+
+    const observer = new ResizeObserver(()=>{dirty=true;});
+    observer.observe(track);
+    observer.observe(scenes);
+    Art.icons(root);
+    return {open,frame};
+  }
+
+  return {init,read,deal};
 })();
   </script>
   <script>
@@ -1721,6 +2357,8 @@ const DropBench = (() => {
   const dialog = byId('dialog');
   const progress = readProgress();
   const bench = DropBench.init(byId('bench-page'),progress.benchLog,persist);
+  const quiz = FieldQuiz.init(byId('quiz-page'),progress.quiz,persist);
+  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz']]);
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -1774,6 +2412,8 @@ const DropBench = (() => {
         look:Object.hasOwn(planets,data.look) ? data.look : 'Earth'})),
       activeCreature: cleanCreature(stored.activeCreature),
       benchLog: DropBench.readLog(stored.benchLog),
+      quiz: FieldQuiz.read(stored.quiz),
+      tourSeen: stored.tourSeen === true,
       muted: stored.muted !== false,
       discoveries: object(stored.discoveries),
       missions: object(stored.missions),
@@ -1808,8 +2448,10 @@ const DropBench = (() => {
     currentPage = page;
     byId('lab-page').hidden = page !== 'lab';
     byId('bench-page').hidden = page !== 'bench';
-    byId('mode-page').hidden = page === 'lab' || page === 'bench';
-    if (page !== 'bench' && location.hash === '#bench') clearFragment();
+    byId('quiz-page').hidden = page !== 'quiz';
+    byId('mode-page').hidden = ['lab','bench','quiz'].includes(page);
+    const route = routes.get(location.hash);
+    if (route && page !== route) clearFragment();
     for (const button of document.querySelectorAll('[data-page]')) {
       if (button.dataset.page === page) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
@@ -1818,6 +2460,9 @@ const DropBench = (() => {
       Art.sketch(drawing,creature,selectedPart);
     } else if (page === 'bench') {
       byId('bench-title').focus({preventScroll:true});
+    } else if (page === 'quiz') {
+      quiz.open(location.hash==='#demo');
+      byId('quiz-title').focus({preventScroll:true});
     } else renderMode(page);
     if (scroll) window.scrollTo(0,0);
   }
@@ -1833,15 +2478,58 @@ const DropBench = (() => {
     if (assignment) leaveAssignment();
     selectPage('lab');
   };
-  byId('bench-link').onclick = event => {
-    if (location.hash !== '#bench') return;
-    event.preventDefault();
-    selectPage('bench');
-  };
-  byId('bench-exit').onclick = () => {
-    selectPage('lab');
-    byId('bench-link').focus({preventScroll:true});
-  };
+  for (const page of ['bench','quiz']) {
+    byId(page+'-link').onclick = event => {
+      if (location.hash !== '#'+page || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectPage(page);
+    };
+    byId(page+'-exit').onclick = () => {
+      selectPage('lab');
+      byId(page+'-link').focus({preventScroll:true});
+    };
+  }
+
+  function syncTour() {
+    byId('first-tour').hidden = progress.tourSeen || Boolean(assignment);
+  }
+  function dismissTour() {
+    if (!progress.tourSeen) {
+      progress.tourSeen = true;
+      syncTour();
+      persist();
+    }
+  }
+  function openTour() {
+    dismissTour();
+    openDialog('Three stops in the lab',
+      '<ol class="tour-stops">' +
+      '<li><strong>Send Pip up.</strong><p>Start with one jump. Watch the dotted path turn back toward the ground.</p>' +
+      '<button type="button" class="button outline" id="tour-jump">Jump in Planet Lab</button></li>' +
+      '<li><strong>Change one thing.</strong><p>Drop a ball and paper in vacuum. Keep the same height when you add air.</p>' +
+      '<a class="button outline" href="#bench">Open Drop bench</a></li>' +
+      '<li><strong>Make a hunch testable.</strong><p>Does a ball pushed sideways spend longer in the air? Pick an answer and watch both tracks.</p>' +
+      '<a class="button solid" href="#demo">Try one question</a></li></ol>');
+    byId('tour-jump').onclick = () => {
+      dialog.close();
+      if (assignment) leaveAssignment();
+      selectPage('lab');
+      if (paused) { paused = false; setPlayback(); }
+      runTool('jump');
+      byId('test-field').scrollIntoView({block:'start',behavior:'instant'});
+    };
+    for (const link of dialog.querySelectorAll('.tour-stops a')) link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      dialog.close();
+      if (location.hash === link.hash) {
+        event.preventDefault();
+        openShared();
+      }
+    };
+  }
+  byId('start-tour').onclick = openTour;
+  byId('quick-tour').onclick = openTour;
+  byId('hide-tour').onclick = dismissTour;
 
   function updateMute() {
     const button = byId('mute');
@@ -2285,6 +2973,7 @@ const DropBench = (() => {
       }
       if (now-lastReadings > 95) { showReadings(); lastReadings = now; }
     } else if (currentPage === 'bench') bench.frame(dt);
+    else if (currentPage === 'quiz') quiz.frame(dt);
     requestAnimationFrame(animate);
   }
 
@@ -2443,6 +3132,7 @@ const DropBench = (() => {
     say('The trial log keeps finished tests when you change planets or reset the field.');
   }
   function renderAssignment() {
+    syncTour();
     const panel = byId('assignment');
     panel.hidden = !assignment;
     if (!assignment) return;
@@ -2590,9 +3280,10 @@ const DropBench = (() => {
     };
   }
   function openShared() {
-    if (location.hash === '#bench') {
+    const route = routes.get(location.hash);
+    if (route) {
       if (assignment?.entry.shared) leaveAssignment(true);
-      selectPage('bench');
+      selectPage(route);
       return;
     }
     const hasMystery = location.hash.startsWith('#m=');
@@ -2600,12 +3291,12 @@ const DropBench = (() => {
     if (entry) startMystery(entry);
     else {
       if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
-      if (currentPage === 'bench') selectPage('lab');
+      if (currentPage === 'bench' || currentPage === 'quiz') selectPage('lab');
       if (hasMystery) notify('This mystery link is incomplete or invalid.');
     }
   }
 
-  makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); Art.icons();
+  makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); syncTour(); Art.icons();
   window.addEventListener('hashchange',openShared);
   openShared();
   requestAnimationFrame(animate);

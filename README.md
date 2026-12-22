@@ -1,8 +1,16 @@
 # Doodle Universe
 
-**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · [Open the Drop bench](https://harshit8138.github.io/doodle-universe/#bench) · [Get the standalone index.html](index.html)
+**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Try one live question](https://harshit8138.github.io/doodle-universe/#demo)** · [Get the standalone index.html](index.html)
 
 Draw a creature, give it wings or a parachute, and see which parts help under different laws. Start with Pip on Mars, or make a creature of your own.
+
+## Start with a hunch
+
+If a spring pushes one falling ball sideways, does it hit the ground later? [Make a prediction and run both drops](https://harshit8138.github.io/doodle-universe/#demo). This one-question demo uses the same physics as the game.
+
+The [Field quiz](https://harshit8138.github.io/doodle-universe/#quiz) deals 129 scenarios across nine topics before recycling questions. A correct prediction earns a field mark for its topic. A missed answer gets a short explanation about the choice you made and a different question on that idea after another topic. Every question has a live test.
+
+**Quick tour** is available on the first visit and in the footer. Its three stops take you to a jump with Pip, a controlled pair of drops, and a one-question experiment.
 
 ## Three things worth trying
 
@@ -10,7 +18,7 @@ Draw a creature, give it wings or a parachute, and see which parts help under di
 2. **Time two gravities.** Run **Change gravity** at 2 m and 8 m. Both wells are in vacuum. Divide the Moon-gravity time by the Earth-gravity time at each height. Is the ratio about the same?
 3. **Catch a hidden wind.** In **Reverse the wind**, mark where you expect the left sheet to land, then look at both tracks. In **Mysteries**, use a falling object and the wind probe to work out which way an uncharted planet’s air moves.
 
-The bench measures time to first contact, downward impact speed, and sideways drift. Its notebook keeps readings at different release heights so you can compare them later.
+The [Drop bench](https://harshit8138.github.io/doodle-universe/#bench) measures time to first contact, downward impact speed, and sideways drift. Its notebook keeps readings at different release heights so you can compare them later.
 
 ## Beyond the bench
 
@@ -28,4 +36,4 @@ In the game, drag grows with the square of speed relative to the air. Each drop 
 
 The repository’s `index.html` contains the game, artwork, and sounds. To run it locally, open a terminal in the folder containing the file and run `python3 -m http.server 3000`. Visit `http://localhost:3000/`. If you’re using the editable source ZIP, extract the whole folder first.
 
-Saved creatures, worlds, progress, and bench readings stay in the current browser. Mystery links carry the laws and note in the URL fragment.
+Saved creatures, worlds, progress, field marks, and bench readings stay in the current browser. Mystery links carry the laws and note in the URL fragment.
