@@ -1564,6 +1564,10 @@ const DropBench = (() => {
       run.disabled = true;
       cancel.hidden = false;
       running = true;
+      const plotBounds = graph.getBoundingClientRect();
+      if (matchMedia('(max-width: 650px)').matches && plotBounds.bottom > window.innerHeight) {
+        q('.bench-readout').scrollIntoView({block:'start',behavior:'instant'});
+      }
     };
     cancel.onclick = clear;
     height.oninput = clear;
