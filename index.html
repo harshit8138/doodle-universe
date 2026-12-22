@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f0e4">
+  <meta name="description" content="Draw a creature and experiment with the laws of its universe.">
+  <title>Doodle Universe · Planet Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e2b752' stroke='%2329221b' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' transform='rotate(-26 16 16)' fill='none' stroke='%2329221b' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f6f1e5;
+  --paper-light: #fbf7ed;
+  --ink: #29261f;
+  --muted: #62594e;
+  --rule: #c9bdaa;
+  --grid: #ded3bf87;
+  --rust: #a5452e;
+  --rust-dark: #84351f;
+  --rose: #f0dbcb;
+  --ochre: #e5bb59;
+  --sage: #425947;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Trebuchet MS", Arial, sans-serif;
+  --mono: "Courier New", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, input[type=range] { cursor: pointer; }
+button { background: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, canvas:focus-visible {
+  outline: 3px solid #9c502d; outline-offset: 3px;
+}
+button:disabled { cursor: default; opacity: .53; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+[data-icon] { display: inline-flex; flex: 0 0 auto; width: 19px; height: 19px; align-items: center; justify-content: center; }
+[data-icon] svg { width: 100%; height: 100%; }
+.masthead { border-bottom: 1px solid #3a3128; background: var(--paper-light); }
+.mast-inner { min-height: 72px; max-width: 1352px; margin: auto; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; font: bold 23px/1 var(--serif); letter-spacing: -.85px; text-decoration: none; }
+.brand-mark { width: 35px; height: 35px; color: var(--rust); }
+.navigation { display: flex; align-self: stretch; gap: 26px; }
+.navigation button { border: 0; border-bottom: 3px solid transparent; padding: 3px 4px 0; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.navigation button:hover { color: var(--rust-dark); }
+.navigation button[aria-current] { border-bottom-color: var(--rust); color: var(--rust-dark); }
+.icon-button { width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 3px; display: grid; place-items: center; }
+.icon-button:hover, .small-button:hover { background: var(--rose); }
+.shell { max-width: 1352px; margin: auto; padding: 0 36px; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding-top: 35px; margin-bottom: 25px; }
+.eyebrow, .live-tag, .scene-stamp, .telemetry dt, .chapter-index, .sketch-heading > span {
+  font: bold 11px/1.25 var(--mono); letter-spacing: .14em;
+}
+.eyebrow { display: flex; align-items: center; gap: 8px; color: var(--rust-dark); }
+.eyebrow > span { display: inline-block; width: 16px; height: 2px; background: var(--rust); }
+h1 { font: bold clamp(50px, 6vw, 82px)/.98 var(--serif); letter-spacing: -.075em; margin: 8px 0 9px; }
+h1 > span { color: var(--rust); }
+.heading p { color: var(--muted); font-size: 16px; line-height: 1.45; }
+.button { min-height: 41px; padding: 8px 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--ink); border-radius: 3px; font-weight: 700; text-decoration: none; }
+.outline { background: var(--paper-light); box-shadow: 2px 2px 0 #34291f20; }
+.outline:hover { background: #efe1c9; }
+.solid { background: var(--rust-dark); border-color: var(--rust-dark); color: #fff7ec; }
+.solid:hover { background: #6a2818; }
+.build-link { margin-bottom: 2px; flex: 0 0 auto; }
+.down-arrow { margin-left: 3px; color: var(--rust); }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 2.32fr) minmax(284px, 1fr); gap: 24px; align-items: start; }
+.field, .laws, .sketch-panel, .build-panel, .math-panel, .assignment { border: 1px solid var(--ink); background: var(--paper-light); box-shadow: 3px 3px 0 #33281b20; }
+.field { min-width: 0; }
+.field-header { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 8px 14px; }
+.field-name, .view-controls { display: flex; align-items: center; gap: 8px; }
+.field-name { min-width: 0; }
+.field-name strong { font: bold 17px/1.2 var(--serif); overflow-wrap: anywhere; }
+.signal { width: 8px; height: 8px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 3px #a5452e29; flex: 0 0 auto; margin: 0 3px; }
+.live-tag { color: var(--sage); background: #e4ebdb; padding: 4px 5px 3px; letter-spacing: .07em; font-size: 10px; }
+.small-button { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 3px 7px; border: 1px solid var(--rule); border-radius: 3px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.small-button [data-icon] { width: 15px; height: 15px; }
+.small-button[aria-pressed=true], .icon-button[aria-pressed=true] { background: #f0debd; border-color: var(--rust-dark); }
+.scenes { display: flex; position: relative; border-block: 1px solid var(--ink); background: #ead0aa; min-width: 0; }
+.scene { position: relative; min-width: 0; flex: 1; height: clamp(300px, 33vw, 414px); overflow: hidden; }
+.scene-b::before { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 0; border-left: 1px solid var(--ink); pointer-events: none; }
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene-stamp { position: absolute; top: 23px; left: 30px; color: #653526; border: 1px solid currentColor; padding: 6px 7px 5px; line-height: 1; transform: rotate(-3deg); background: #fbecd4d9; max-width: calc(100% - 55px); overflow-wrap: anywhere; pointer-events: none; }
+.scene-scale { position: absolute; right: 17px; bottom: 14px; display: flex; align-items: center; gap: 7px; color: #38271d; font: bold 11px var(--mono); background: #fbecd4d9; padding: 4px 6px; }
+.scene-scale i { width: 30px; height: 6px; border: 1px solid currentColor; border-top: 0; }
+.telemetry { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 36px; background: #f0e6d3; padding: 7px 15px; border-bottom: 1px solid var(--rule); font: bold 12px/1.2 var(--mono); color: #47392d; }
+.telemetry > span { white-space: nowrap; }
+.telemetry b { color: var(--rust-dark); padding-left: 3px; }
+.tool-section { padding: 12px 14px 8px; }
+.tool-section h2 { font: bold 17px/1.2 var(--serif); margin-bottom: 8px; }
+.tool-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; }
+.tool-grid button, .part-picker button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 4px 1px; background: #f9f1e0; border: 1px solid var(--rule); border-radius: 3px; font-size: 12px; font-weight: 700; }
+.tool-grid button [data-icon], .part-picker [data-icon] { width: 21px; height: 21px; color: var(--rust-dark); }
+.tool-grid button:hover, .part-picker button:hover { border-color: var(--rust-dark); background: #f0debd; }
+.tool-grid button:active, .part-picker button[aria-pressed=true] { background: var(--ochre); border-color: var(--ink); }
+.field-note { min-height: 17px; font: 12px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.laws { padding: 16px 17px 13px; min-width: 0; }
+.panel-title { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+.panel-title [data-icon] { color: var(--rust); width: 22px; height: 22px; }
+.panel-title h2 { font: bold 26px/1.1 var(--serif); letter-spacing: -.05em; }
+.presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.presets button { padding: 7px 2px; border-radius: 3px; border: 1px solid var(--rule); background: #f5eddd; font-size: 12px; font-weight: 700; }
+.presets button:hover { border-color: var(--rust); }
+.presets button[aria-pressed=true] { background: var(--rose); color: var(--rust-dark); border-color: var(--rust); }
+.slider-row { padding: 10px 0 7px; border-bottom: 1px solid #ddd3c1; }
+.slider-row label, .part-adjust label { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; font-weight: 700; }
+output { color: var(--rust-dark); font: bold 12px/1.2 var(--mono); }
+input[type=range] { --progress: 50%; appearance: none; display: block; width: 100%; height: 21px; margin: 3px 0 0; background: transparent; accent-color: var(--rust); }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg,var(--rust) var(--progress),#ded0bc var(--progress)); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 1px solid var(--rust-dark); border-radius: 50%; background: var(--rust); box-shadow: inset 0 0 0 2px var(--paper-light); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #ded0bc; }
+input[type=range]::-moz-range-progress { background: var(--rust); height: 4px; }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 1px solid var(--rust-dark); border-radius: 50%; background: var(--rust); box-shadow: inset 0 0 0 2px var(--paper-light); }
+.planet-saves, .extra-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.planet-saves { min-height: 45px; border-bottom: 1px solid var(--rule); justify-content: space-between; }
+.text-button { display: inline-flex; background: none; align-items: center; gap: 5px; color: var(--rust-dark); border: 0; padding: 6px 0; font-size: 13px; font-weight: 700; text-align: left; }
+.text-button:hover { text-decoration: underline; }
+.text-button [data-icon] { width: 15px; height: 15px; }
+.extra-controls { justify-content: space-between; margin-top: 11px; }
+.toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 700; min-height: 25px; cursor: pointer; }
+input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--rust-dark); margin: 0; cursor: pointer; }
+.comparison-select { flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; font-size: 13px; order: 3; gap: 8px; }
+select, input[type=text], textarea { border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-light); padding: 8px; max-width: 100%; }
+.math-panel { padding: 15px; grid-column: 1/-1; }
+.math-panel h2 { font: bold 23px var(--serif); }
+.math-values { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(175px,100%),1fr)); gap: 10px; margin: 10px 0; }
+.math-values div { border-top: 1px solid var(--rule); padding-top: 7px; }
+.math-values dt { font-family: var(--mono); color: var(--rust-dark); font-weight: 700; }
+.math-values dd { margin: 4px 0 0; font-size: 12px; }
+.muted { color: var(--muted); line-height: 1.5; font-size: 14px; }
+.workshop { margin: 37px 0 30px; scroll-margin-top: 18px; }
+.workshop-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.workshop-heading h2 { font: bold clamp(33px,4vw,46px)/1.05 var(--serif); letter-spacing: -.065em; margin-top: 6px; }
+.workshop-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr); gap: 23px; }
+.ruled { background-color: var(--paper-light); background-image: linear-gradient(#a0885926 1px,transparent 1px); background-size: 100% 26px; }
+.sketch-panel { min-width: 0; padding: 12px; }
+.sketch-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 9px; }
+.sketch-heading strong { font: bold 18px var(--serif); }
+.sketch-heading > span { color: var(--rust-dark); }
+.sketch-wrap { border: 1px solid var(--rule); background-color: #fbf4e3; background-image: linear-gradient(#b39c6f31 1px,transparent 1px),linear-gradient(90deg,#b39c6f31 1px,transparent 1px); background-size: 18px 18px; }
+#drawing { display: block; width: 100%; height: 222px; touch-action: none; cursor: crosshair; }
+.sketch-tools, .swatches, .specimen-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.sketch-tools { justify-content: space-between; padding-top: 8px; }
+.swatches button { width: 26px; height: 26px; padding: 0; border: 3px solid var(--paper-light); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--rule); }
+.swatches button[aria-pressed=true] { box-shadow: 0 0 0 1px var(--ink); }
+.build-panel { padding: 15px; display: flex; flex-direction: column; }
+.build-panel h3 { font: bold 22px var(--serif); }
+.build-panel .muted { margin: 4px 0 11px; }
+.part-picker { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; }
+.part-picker button.installed { border-bottom: 2px solid var(--sage); }
+.part-adjust { margin-top: 14px; min-width: 0; }
+.part-instructions { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.part-instructions p { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.part-instructions button { flex-shrink: 0; padding-top: 0; }
+.specimen-actions { margin-top: auto; padding-top: 18px; }
+.count { font: bold 12px var(--mono); color: var(--rust-dark); }
+.footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; border-top: 1px solid var(--rule); color: var(--muted); padding: 12px 0 19px; margin-top: 31px; font-size: 12px; }
+.footer > span:first-child { display: flex; align-items: center; gap: 6px; font: bold 15px var(--serif); color: var(--ink); }
+dialog { width: min(530px,calc(100% - 28px)); max-height: calc(100% - 36px); padding: 0; border: 1px solid var(--ink); color: var(--ink); background: var(--paper-light); box-shadow: 5px 5px 0 #2520184f; }
+dialog::backdrop { background: #29231cb0; }
+#dialog-body { padding: 20px; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.dialog-head h2 { font: bold 29px var(--serif); letter-spacing: -.045em; }
+.dialog-form { display: grid; gap: 12px; }
+.dialog-form label { display: grid; gap: 5px; font-weight: 700; }
+.dialog-form .button { justify-self: start; }
+.dialog-list { list-style: none; margin: 0; padding: 0; }
+.dialog-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.dialog-list li > span { flex: 1; overflow-wrap: anywhere; }
+.toast { position: fixed; z-index: 3; right: 22px; bottom: 22px; max-width: min(360px,calc(100% - 44px)); background: var(--ink); color: var(--paper-light); padding: 11px 15px; box-shadow: 3px 3px 0 var(--ochre); overflow-wrap: anywhere; pointer-events: none; }
+.toast:empty { display: none; }
+
+.mode-heading { margin-bottom: 27px; }
+.mode-heading h1 { font-size: clamp(44px,6vw,73px); }
+.chapter { background: var(--paper-light); border-top: 2px solid var(--ink); margin: 15px 0; padding: 14px 16px 6px; }
+.chapter > summary { cursor: pointer; padding-bottom: 10px; }
+.chapter h2 { display: inline; font: bold 24px var(--serif); }
+.chapter-index { color: var(--rust-dark); margin-right: 7px; }
+.chapter-progress { font: bold 12px var(--mono); color: var(--sage); margin-left: 8px; }
+.mission-list, .journal-list, .record-list { list-style: none; margin: 0; padding: 0; }
+.mission-list li, .record-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding: 11px 0; }
+.mission-list h3, .journal-list h3 { font: bold 17px var(--serif); margin-bottom: 3px; }
+.mission-list p, .journal-list p { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.mark { color: var(--sage); font: bold 12px var(--mono); }
+.assignment { padding: 11px 14px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; border-left: 5px solid var(--rust); }
+.assignment h2 { font: bold 21px var(--serif); }
+.assignment p { font-size: 13px; margin-top: 3px; line-height: 1.45; overflow-wrap: anywhere; }
+.assignment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 11px; }
+.journal-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: var(--paper-light); border-top: 2px solid var(--ink); }
+.journal-list li { min-height: 96px; padding: 15px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.journal-list li.unlocked { border-top: 2px solid var(--sage); }
+.record-list { max-width: 750px; background: var(--paper-light); border-top: 2px solid var(--ink); padding: 0 15px; }
+.record-list h2 { font: bold 23px var(--serif); }
+.record-list strong { font: bold 19px var(--mono); color: var(--rust-dark); white-space: nowrap; }
+.mystery-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.mystery-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper-light); padding: 12px 14px; border-block: 1px solid var(--rule); border-left: 3px solid var(--ink); }
+.mystery-entry h2 { font: bold 20px var(--serif); }
+.mystery-entry .mark { display: block; margin-top: 4px; }
+.evidence-list { list-style: none; margin: 7px 0 12px; padding: 0; }
+.evidence-list li { border-top: 1px solid var(--rule); padding: 7px 0; display: grid; grid-template-columns: 65px 1fr; gap: 6px; font-size: 12px; line-height: 1.35; }
+.evidence-list b { color: var(--rust-dark); }
+.mystery-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.answers { display: grid; gap: 8px; margin-top: 12px; }
+.answers label { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
+.answers select { max-width: 63%; }
+.answer-feedback { color: var(--rust-dark); font-weight: 700; }
+.share-link { width: 100%; }
+.model-list { padding-left: 19px; }
+.model-list li { margin: 8px 0; line-height: 1.5; }
+
+@media (max-width: 950px) {
+  .mast-inner, .shell { padding-inline: 24px; }
+  .navigation { gap: 14px; }
+  .lab-grid, .workshop-grid { gap: 17px; }
+  .laws { padding-inline: 13px; }
+}
+@media (max-width: 720px) {
+  .mast-inner, .shell { padding-inline: 15px; }
+  .mast-inner { flex-wrap: wrap; gap: 0 10px; padding-top: 8px; }
+  .brand { min-height: 43px; }
+  .navigation { order: 3; flex: 1 0 100%; gap: 0; justify-content: space-between; }
+  .navigation button { min-height: 40px; font-size: 13px; }
+  .mute { width: 36px; height: 36px; }
+  .heading { padding-top: 24px; margin-bottom: 17px; }
+  .heading p { font-size: 14px; }
+  .lab-grid, .workshop-grid { grid-template-columns: minmax(0,1fr); }
+  .scene { height: clamp(254px,58vw,360px); }
+  .slider-row { padding-block: 10px 8px; }
+  input[type=range] { height: 25px; }
+  .journal-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 430px) {
+  .shell, .mast-inner { padding-inline: 11px; }
+  .heading { align-items: flex-start; flex-wrap: wrap; gap: 8px 10px; }
+  .heading h1 { margin-block: 5px 6px; }
+  .heading .build-link { min-height: 35px; padding-block: 4px; }
+  .field-header { padding-inline: 7px; }
+  .field-name, .view-controls { gap: 4px; }
+  .field-name strong { font-size: 15px; }
+  .live-tag { display: none; }
+  .small-button { min-height: 36px; padding-inline: 5px; }
+  .telemetry { padding-inline: 7px; gap: 4px; font-size: 10px; }
+  .telemetry b { padding-left: 0; }
+  .tool-section { padding-inline: 7px; }
+  .tool-grid { gap: 3px; }
+  .tool-grid button { font-size: 10px; }
+  .scene-stamp { top: 15px; left: 14px; max-width: calc(100% - 28px); }
+  .workshop { margin-top: 28px; }
+  .workshop-heading { align-items: flex-start; flex-wrap: wrap; }
+  .assignment { flex-wrap: wrap; }
+  .mystery-list { grid-template-columns: minmax(0,1fr); }
+  .mystery-entry { padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.share-settings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; }
+.share-settings input { width: 100%; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-light); padding: 8px; }
+.scene-stamp { text-transform: uppercase; }
+.heading-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.laws-link, .laws-return { display: none; }
+.sketch-heading > span { background: #ead3a2; padding: 4px 9px 3px; transform: rotate(-2deg); clip-path: polygon(3% 0,99% 0,96% 35%,100% 70%,96% 100%,1% 100%,4% 54%,0 20%); }
+@media (max-width: 720px) {
+  .laws-link, .laws-return { display: inline-flex; }
+  .laws-return { margin-top: 5px; }
+  .laws { scroll-margin-top: 10px; }
+  .heading:not(.mode-heading) { flex-wrap: wrap; }
+  .heading .laws-link { min-height: 35px; padding-block: 4px; }
+}
+.tool-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.tool-heading h2 { margin: 0; }
+.tool-heading label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.tool-heading select { padding: 3px 5px; font-size: 12px; }
+@media (max-width: 360px) {
+  .navigation { min-width: 0; }
+  .navigation button { font-size: 12px; padding-inline: 2px; }
+}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" id="home" href="./index.html" aria-label="Doodle Universe home"><span data-icon="orbit" class="brand-mark"></span><span>Doodle<span class="brand-gap"> Universe</span></span></a>
+      <nav class="navigation" aria-label="Game modes">
+        <button type="button" data-page="lab" aria-current="page">Free play</button>
+        <button type="button" data-page="missions">Missions</button>
+        <button type="button" data-page="mysteries">Mysteries</button>
+        <button type="button" data-page="journal">Journal</button>
+        <button type="button" data-page="records">Records</button>
+      </nav>
+      <button type="button" id="mute" class="icon-button mute" aria-label="Sound off" aria-pressed="false" title="Toggle sound"><span data-icon="mute"></span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="lab-page">
+      <div class="heading">
+        <div>
+          <div class="eyebrow"><span></span> EXPERIMENT STATION</div>
+          <h1>Planet Lab<span>.</span></h1>
+          <p>Build a creature. Change the laws. See what happens.</p>
+        </div>
+        <div class="heading-actions"><button type="button" class="button outline laws-link" id="laws-link"><span data-icon="sliders"></span> Planet laws <span aria-hidden="true" class="down-arrow">↓</span></button>
+        <button type="button" class="button outline build-link" id="build-link"><span data-icon="pencil"></span> Creature Lab <span aria-hidden="true" class="down-arrow">↓</span></button></div>
+      </div>
+      <section id="assignment" class="assignment" hidden></section>
+      <div class="lab-grid">
+        <section class="field" id="test-field" aria-label="Experiment field">
+          <div class="field-header">
+            <div class="field-name"><span class="signal"></span><strong id="scene-title">Mars test field</strong><span id="running" class="live-tag">LIVE</span></div>
+            <div class="view-controls">
+              <button type="button" id="slow" class="small-button" aria-pressed="false" title="Quarter speed"><span data-icon="slow"></span><span>Slow</span></button>
+              <button type="button" id="pause" class="small-button" aria-pressed="false"><span data-icon="pause"></span><span>Pause</span></button>
+              <button type="button" id="reset" class="small-button reset-button" aria-label="Reset experiment" title="Reset experiment"><span data-icon="reset"></span></button>
+            </div>
+          </div>
+          <div class="scenes" id="scenes">
+            <div class="scene">
+              <canvas id="field-canvas" aria-label="An illustrated test field showing your creature, terrain, and experiments" role="img"></canvas>
+              <span id="scene-stamp" class="scene-stamp">MARS</span>
+              <span class="scene-scale" id="scale"><i></i> 2 m</span>
+            </div>
+            <div class="scene scene-b" id="scene-b" hidden>
+              <canvas id="compare-canvas" aria-label="Comparison planet test field" role="img"></canvas>
+              <span id="compare-stamp" class="scene-stamp">EARTH</span>
+              <span class="scene-scale" id="scale-b"><i></i> 2 m</span>
+            </div>
+          </div>
+          <div class="telemetry" id="telemetry"></div>
+          <div class="tool-section">
+            <div class="tool-heading"><h2>Field tools</h2><label>Drop sample <select id="drop-sample"><option value="ball">Ball</option><option value="paper">Paper</option></select></label></div>
+            <div id="tools" class="tool-grid">
+              <button type="button" data-action="jump" title="Jump · Space"><span data-icon="jump"></span><span>Jump</span></button>
+              <button type="button" data-action="push" title="Give the creature a horizontal impulse"><span data-icon="push"></span><span>Push</span></button>
+              <button type="button" data-action="drop" title="Drop the selected sample from 5 m"><span data-icon="drop"></span><span>Drop</span></button>
+              <button type="button" data-action="launch" title="Launch the creature from 5 m with an angled spring"><span data-icon="launch"></span><span>Launch</span></button>
+              <button type="button" data-action="chute" title="Deploy or stow an attached parachute"><span data-icon="chute"></span><span>Chute</span></button>
+              <button type="button" data-action="shout" title="Send a sound pulse"><span data-icon="shout"></span><span>Shout</span></button>
+              <button type="button" data-action="pour" title="Pour a sample of water"><span data-icon="pour"></span><span>Pour</span></button>
+            </div>
+            <p id="field-note" class="field-note" role="status"></p>
+          </div>
+        </section>
+        <aside class="laws" id="laws-panel" aria-labelledby="laws-title">
+          <div class="panel-title"><span data-icon="sliders"></span><h2 id="laws-title" tabindex="-1">Planet laws</h2></div>
+          <div id="law-controls">
+            <div id="presets" class="presets" aria-label="Planet presets"></div>
+            <div id="sliders"></div>
+            <div class="planet-saves">
+              <button type="button" id="save-planet" class="text-button"><span data-icon="bookmark"></span> Save planet</button>
+              <button type="button" id="saved-planets" class="text-button"><span data-icon="folder"></span> My planets</button>
+            </div>
+          </div>
+          <div id="mystery-controls" hidden></div>
+          <div id="extra-controls" class="extra-controls">
+            <label class="toggle"><input type="checkbox" id="compare"><span>Compare planets</span></label>
+            <label id="compare-choice" hidden class="comparison-select">Second planet <select id="compare-planet" aria-label="Second planet"></select></label>
+            <label class="toggle"><input type="checkbox" id="maths"><span>Show the maths</span></label>
+          </div>
+          <button type="button" class="text-button laws-return" id="laws-return"><span data-icon="up"></span> Back to the test field</button>
+        </aside>
+        <section id="math-panel" class="math-panel ruled" hidden></section>
+      </div>
+      <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+        <div class="workshop-heading">
+          <div>
+            <div class="eyebrow"><span></span> SPECIMEN WORKSHOP</div>
+            <h2 id="workshop-title" tabindex="-1">Creature Lab</h2>
+          </div>
+          <button type="button" id="back-field" class="button outline"><span data-icon="up"></span> Back to test field</button>
+        </div>
+        <div class="workshop-grid">
+          <section class="sketch-panel ruled" aria-label="Sketch pad">
+            <div class="sketch-heading"><strong>Body sketch</strong><span id="sketch-mode">DRAW MODE</span></div>
+            <div class="sketch-wrap"><canvas id="drawing" aria-label="Body sketch pad. Draw with a finger or mouse. In parts mode, drag parts or use arrow keys to move the selected part." tabindex="0"></canvas></div>
+            <div class="sketch-tools">
+              <div id="swatches" class="swatches" aria-label="Ink colours"></div>
+              <button class="text-button" type="button" id="undo"><span data-icon="reset"></span> Undo stroke</button>
+              <button class="text-button" type="button" id="clear">Clear body</button>
+            </div>
+          </section>
+          <section class="build-panel">
+            <h3>Attach parts</h3>
+            <p class="muted">Select a part to fit it. Drag it on the sketch to move it.</p>
+            <div class="part-picker" id="part-picker"></div>
+            <div class="part-adjust" id="part-adjust" hidden>
+              <label for="part-size"><span id="part-size-label">Part size</span><output id="part-size-value" for="part-size"></output></label>
+              <input type="range" id="part-size" min=".5" max="2" step=".1" value="1">
+              <div class="part-instructions"><p id="part-effect"></p><button class="text-button" type="button" id="remove-part">Remove part</button></div>
+            </div>
+            <div class="specimen-actions">
+              <button class="button solid" type="button" id="save-creature"><span data-icon="bookmark"></span> Save creature</button>
+              <button class="button outline" type="button" id="saved-creatures"><span data-icon="folder"></span> My creatures <span id="creature-count" class="count"></span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+    <section id="mode-page" hidden></section>
+    <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span><button type="button" id="model-notes" class="text-button">Model notes</button><span>Progress saved on this device</span></footer>
+  </main>
+  <dialog id="dialog"><div id="dialog-body"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+'use strict';
+
+const Physics = (() => {
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const laws = [
+    { id: 'gravity', name: 'Gravity', unit: 'm/s²', min: 0, max: 25, step: .01, decimals: 2 },
+    { id: 'air', name: 'Air density¹', unit: 'kg/m³', min: 0, max: 2.5, step: .005, decimals: 3 },
+    { id: 'wind', name: 'Wind', unit: 'm/s', min: -12, max: 12, step: .5, decimals: 1 },
+    { id: 'friction', name: 'Ground friction', unit: '', min: 0, max: 1, step: .01, decimals: 2 },
+    { id: 'temp', name: 'Temperature', unit: '°C', min: -140, max: 120, step: 1, decimals: 0 },
+    { id: 'day', name: 'Day length', unit: 'h', min: 2, max: 48, step: .5, decimals: 1 }
+  ];
+  const planets = {
+    Earth: { gravity: 9.81, air: 1.225, wind: 0, friction: .48, temp: 15, day: 24, look: 'Earth' },
+    Moon: { gravity: 1.62, air: 0, wind: 0, friction: .58, temp: -20, day: 36, look: 'Moon' },
+    Mars: { gravity: 3.71, air: .015, wind: 2, friction: .36, temp: -60, day: 24.5, look: 'Mars' },
+    Jupiter: { gravity: 24.79, air: .16, wind: 9, friction: .24, temp: -110, day: 10, look: 'Jupiter' }
+  };
+  const parts = {
+    legs: { name: 'Legs', x: .48, y: .72, effect: 'Larger legs give a stronger push on takeoff and add mass.' },
+    wings: { name: 'Wings', x: .36, y: .48, effect: 'Larger wings generate more lift as air moves past them.' },
+    eyes: { name: 'Eyes', x: .65, y: .47, effect: 'Larger eyes track dropped balls and water from farther away.' },
+    tail: { name: 'Tail', x: .34, y: .59, effect: 'A larger tail steadies the creature’s rotation in moving air.' },
+    chute: { name: 'Chute', x: .49, y: .26, effect: 'Deploy it in the field. More canopy area slows a fall in air.' }
+  };
+  const inks = [
+    { name: 'Carbon', color: '#302922' }, { name: 'Rust', color: '#a5452e' },
+    { name: 'Ochre', color: '#bf881d' }, { name: 'Moss', color: '#526843' },
+    { name: 'Lake', color: '#375e69' }
+  ];
+  const starter = () => ({
+    name: 'Pip', starter: true, strokes: [],
+    parts: Object.fromEntries(['legs', 'wings', 'eyes', 'tail'].map(id => [id, { x: parts[id].x, y: parts[id].y, size: 1 }]))
+  });
+  function normalizeLaws(source) {
+    return Object.fromEntries(laws.map(law => {
+      const value = Number(source[law.id]);
+      return [law.id, Number.isFinite(value) ? Number(clamp(value, law.min, law.max).toFixed(law.decimals)) : planets.Earth[law.id]];
+    }));
+  }
+  function format(law, value) {
+    return value.toFixed(law.decimals) + (law.unit ? ' ' + law.unit : '');
+  }
+  function density(planet) { return planet.air * 288.15 / (planet.temp + 273.15); }
+  function waterPhase(temp) { return temp <= 0 ? 'ice' : temp >= 100 ? 'vapour' : 'liquid'; }
+  function soundSpeed(temp) { return 331.3 * Math.sqrt((temp + 273.15) / 273.15); }
+  function geometry(creature) {
+    const length = creature.strokes.reduce((total, stroke) => total + stroke.points.reduce((sum, point, i, points) =>
+      i ? sum + Math.hypot(point[0] - points[i-1][0], point[1] - points[i-1][1]) : sum, 0), 0);
+    const size = id => creature.parts[id]?.size || 0;
+    const legs = size('legs'), wings = size('wings'), eyes = size('eyes');
+    const tail = size('tail'), chute = size('chute');
+    return {
+      mass: 1.35 + (creature.starter ? .5 : Math.min(length * .22, 1.4)) + legs*.35 + wings*.16 + eyes*.07 + tail*.12 + chute*.13,
+      legs, wings, eyes, tail, chute
+    };
+  }
+
+  class World {
+    constructor(planet, creature, emit = () => {}) {
+      this.planet = planet;
+      this.creature = creature;
+      this.emit = emit;
+      this.shape = geometry(creature);
+      this.reset();
+    }
+    reset() {
+      this.time = 0;
+      this.moveTime = 0;
+      this.x = 0; this.y = 0; this.vx = 0; this.vy = 0;
+      this.tilt = 0; this.spin = 0; this.lift = 0; this.drag = 0; this.ax = 0; this.ay = 0;
+      this.down = true; this.chuteOpen = false; this.look = null;
+      this.objects = []; this.effects = []; this.trail = []; this.cast = null;
+      this.dayCheck = { length: this.planet.day, next: this.time + this.planet.day };
+      this.squash = 0; this.nudge = 0;
+    }
+    setCreature(creature) {
+      this.creature = creature;
+      this.shape = geometry(creature);
+      if (!this.shape.chute) this.chuteOpen = false;
+    }
+    report(type, extra = {}) {
+      this.emit({ type, planet: { ...this.planet }, shape: { ...this.shape }, ...extra });
+    }
+    action(tool, sample = 'ball') {
+      const p = this.planet;
+      const {mass, legs, chute} = this.shape;
+      switch (tool) {
+        case 'jump':
+          if (!this.down) return 'Land before jumping again.';
+          this.vy = (4.8 + 5.6 * legs) / mass;
+          this.vx += 6.5 / mass;
+          this.startFlight('jump');
+          return 'Takeoff from the surface.';
+        case 'launch':
+          this.y = 5; this.vx = 14 / mass; this.vy = 6 / mass; this.spin = 2.8;
+          this.trail = [];
+          this.startFlight('launch');
+          return 'Released from the spring platform at 5 m.';
+        case 'push': {
+          const fromRest = Math.abs(this.vx) < .03;
+          this.vx += 13 / mass;
+          this.nudge = .24;
+          this.spin += .8;
+          if (this.down) this.cast = { kind: 'slide', x: this.x, start: this.moveTime, max: 0, fromRest };
+          else if (this.cast) this.cast.assisted = true;
+          this.report('push', { grounded: this.down });
+          return this.down ? 'Horizontal push along the surface.' : 'Horizontal push in midair.';
+        }
+        case 'drop': {
+          const kind = sample === 'paper' ? 'paper' : 'ball';
+          this.objects.push({kind, x: this.x + 1.9, y: 5, vx: 0, vy: 0, age: 0, startX: this.x + 1.9, hits: 0, trail: []});
+          this.report('drop',{sample:kind});
+          return kind === 'paper' ? 'Released a paper square at 5 m.' : 'Released a test ball at 5 m.';
+        }
+        case 'chute':
+          if (!chute) return 'Attach a parachute in Creature Lab first.';
+          this.chuteOpen = !this.chuteOpen;
+          this.report('chute', { open: this.chuteOpen, airborne: !this.down });
+          return this.chuteOpen ? 'Canopy deployed.' : 'Canopy stowed.';
+        case 'shout': {
+          if (p.air > 0) this.effects.push({kind: 'sound', x: this.x, y: this.y + .75, age: 0, lifespan: 1});
+          else this.effects.push({kind: 'silent', x: this.x, y: this.y + .8, age: 0, lifespan: .55});
+          const transit = p.air > 0 ? 2 / soundSpeed(p.temp) : null;
+          this.report('shout', { heard: p.air > 0, transit });
+          return transit ? 'Sound crossed 2 m in ' + (transit * 1000).toFixed(1) + ' ms. The visible ripple is slowed.' :
+            'The listening post detected no sound in vacuum.';
+        }
+        case 'pour': {
+          const phase = waterPhase(p.temp);
+          for (let i = 0; i < 11; i++) {
+            this.objects.push({kind: 'water', phase, x: this.x + 1.35 + i*.04, y: this.y + 1.3 + i*.04, vx: (i-5)*.24 + .55,
+              vy: phase === 'vapour' ? .6 + (i % 3)*.25 : -.5 - (i % 3)*.15, age: i*.01});
+          }
+          this.report('pour', {phase});
+          return phase === 'ice' ? 'The sample formed ice crystals.' : phase === 'vapour' ? 'The sample became water vapour.' : 'The sample stayed liquid.';
+        }
+        default: return '';
+      }
+    }
+    startFlight(kind) {
+      this.down = false;
+      this.cast = { kind, x: this.x, start: this.moveTime, max: this.y, chuteDistance: 0, chuteTime: 0,
+        wingLift: 0, fastestDescent: 0, peakTime: this.moveTime, rotations: 0 };
+      this.squash = kind === 'jump' ? -.2 : 0;
+      this.report(kind);
+    }
+    update(dt) {
+      const p = this.planet;
+      const s = this.shape;
+      const rho = density(p);
+      this.time += dt;
+      this.moveTime += dt;
+      if (this.dayCheck.length !== p.day) this.dayCheck = {length:p.day,next:this.time+p.day};
+      if (this.time >= this.dayCheck.next) {
+        this.dayCheck.next += p.day;
+        this.report('dayCycle');
+      }
+      const relativeX = this.vx - p.wind;
+      const speed = Math.hypot(relativeX, this.vy);
+      const area = .12 + .10*s.wings**2 + (this.chuteOpen ? 1.65*s.chute**2 : 0);
+      const dragFactor = .5*rho*area*speed;
+      const dragX = -dragFactor*relativeX;
+      const dragY = -dragFactor*this.vy;
+      this.drag = Math.hypot(dragX, dragY);
+      this.lift = .5*rho*.25*s.wings**2*relativeX**2;
+      this.ax = dragX/s.mass;
+      const initialVx = this.vx;
+      const normal = Math.max(0, s.mass*p.gravity - this.lift);
+      if (this.down) {
+        const friction = p.friction*normal/s.mass;
+        if (Math.abs(this.vx) < .03 && Math.abs(this.ax) <= friction) {
+          this.vx = 0;
+        } else {
+          const drift = this.vx + this.ax*dt;
+          this.vx = Math.sign(drift) * Math.max(0, Math.abs(drift)-friction*dt);
+        }
+      } else {
+        this.vx += this.ax*dt;
+      }
+      this.ax = (this.vx-initialVx)/dt;
+      this.x += this.vx*dt;
+      this.ay = (this.lift+dragY)/s.mass - p.gravity;
+      if (this.down && this.ay > .1) {
+        this.down = false;
+        if (this.cast?.kind === 'slide') this.cast = null;
+      }
+      if (!this.down) {
+        const oldY = this.y;
+        this.vy += this.ay*dt;
+        this.y += this.vy*dt;
+        this.spin *= Math.exp(-rho * (.14 + s.tail**2 * 1.6 + (this.chuteOpen ? .9 : 0))*dt);
+        this.tilt += this.spin*dt;
+        if (this.cast && this.cast.kind !== 'slide') {
+          const f = this.cast;
+          if (this.y > f.max) { f.max = this.y; f.peakTime = this.moveTime; }
+          f.wingLift = Math.max(f.wingLift, this.lift);
+          f.fastestDescent = Math.max(f.fastestDescent, -this.vy);
+          f.rotations += Math.abs(this.spin*dt);
+          if (this.chuteOpen && this.vy < 0) {
+            f.chuteDistance += Math.max(0, oldY-Math.max(0, this.y));
+            f.chuteTime += this.y < 0 && oldY > 0 ? oldY / -this.vy : dt;
+          }
+        }
+        if (this.y <= 0 && this.vy <= 0) this.land();
+      } else {
+        this.vy = 0;
+        this.ay = 0;
+        if (this.vx === 0) this.ax = 0;
+        this.tilt *= Math.exp(-15*dt);
+        this.spin *= Math.exp(-13*dt);
+      }
+      if (this.cast?.kind === 'slide') {
+        const slide = this.cast;
+        slide.max = Math.max(slide.max, Math.abs(this.x-slide.x));
+        if (this.moveTime-slide.start > .15 && Math.abs(this.vx) < .03) {
+          this.report('slide', {distance: slide.max, duration: this.moveTime-slide.start, fromRest: slide.fromRest});
+          this.cast = null;
+        }
+      }
+      this.squash *= Math.exp(-16*dt);
+      this.nudge = Math.max(0, this.nudge-dt);
+      this.effects = this.effects.filter(e => (e.age += dt) < e.lifespan);
+      if (!this.down && (this.trail.length === 0 || this.moveTime-this.trail.at(-1).t > .09)) {
+        this.trail.push({x: this.x, y: this.y, t: this.moveTime});
+      }
+      this.trail = this.trail.filter(point => this.moveTime-point.t < 4).slice(-36);
+      this.updateObjects(dt, rho);
+      this.detectTarget();
+    }
+    land() {
+      const speed = Math.abs(this.vy);
+      const f = this.cast;
+      this.down = true; this.y = 0; this.vy = 0; this.squash = Math.min(.32, speed * .042);
+      if (speed > .5) this.effects.push({kind: 'dust', x: this.x, y: 0, age: 0, lifespan: .55});
+      if (f && f.kind !== 'slide') {
+        this.report('land', { ...f, speed, distance: Math.abs(this.x-f.x), duration: this.moveTime-f.start,
+          descent: this.moveTime-f.peakTime, chuteSpeed: f.chuteTime ? f.chuteDistance/f.chuteTime : null });
+        this.cast = null;
+      }
+    }
+    updateObjects(dt, rho) {
+      for (const o of this.objects) {
+        o.age += dt;
+        if (o.rest) continue;
+        const relativeX = o.vx-this.planet.wind;
+        // Each value combines drag coefficient × area / mass in square metres per kilogram.
+        const dragPerMass = {ball:.05,paper:1.15};
+        const factor = .5*rho*Math.hypot(relativeX,o.vy)*(dragPerMass[o.kind] ?? (o.phase === 'vapour' ? .9 : .18));
+        o.vx -= factor*relativeX*dt;
+        const gravity = o.phase === 'vapour' ? this.planet.gravity*.05 : this.planet.gravity;
+        o.vy -= (gravity + factor*o.vy)*dt;
+        o.x += o.vx*dt;
+        o.y += o.vy*dt;
+        if (o.kind !== 'water' && !o.floated && !o.hits && o.age >= 2 && Math.abs(o.y-5)<.02) {
+          o.floated = true;
+          this.report('float',{sample:o.kind});
+        }
+        if (o.trail && (o.trail.length === 0 || o.age-o.trail.at(-1).t > .11)) o.trail.push({x:o.x,y:o.y,t:o.age});
+        if (o.y <= 0 && o.vy <= 0) this.objectGround(o);
+      }
+      this.objects = this.objects.filter(o => o.age < (o.kind !== 'water' ? 28 : o.phase === 'vapour' ? 2.4 : 5)).slice(-65);
+    }
+    objectGround(o) {
+      o.y = 0;
+      if (o.kind !== 'water') {
+        if (o.hits++ === 0) {
+          this.report('impact', { sample:o.kind, speed: -o.vy, duration: o.age, drift: o.x-o.startX });
+          if (o.kind === 'ball') this.effects.push({kind:'dust',x:o.x,y:0,age:0,lifespan:.38});
+        }
+        o.vy *= -.44;
+        o.vx *= .64;
+        o.rest = o.kind === 'paper' || o.vy < .4;
+      } else {
+        o.rest = true;
+        if (o.phase === 'liquid') {
+          this.effects.push({kind:'ripple',x:o.x,y:0,age:0,lifespan:.6});
+          if (!o.reported) { this.report('ripple'); o.reported = true; }
+        }
+      }
+    }
+    detectTarget() {
+      const eyes = this.shape.eyes;
+      if (!eyes) { this.look = null; return; }
+      let nearest = Infinity;
+      let found = null;
+      for (const o of this.objects) {
+        const distance = Math.hypot(o.x-this.x, o.y-this.y-.65);
+        if (distance < 3.6*eyes && distance < nearest) { found = o; nearest = distance; }
+      }
+      if (found && !this.look) this.report('track', {distance: nearest});
+      this.look = found;
+    }
+    get hour() { return this.planet.day * .34 + this.time; }
+    get solarElevation() { return Math.sin((this.hour/this.planet.day-.18) * 2*Math.PI); }
+    get light() { return clamp(this.solarElevation*1.3+.06,0,1); }
+  }
+
+  return {clamp, laws, planets, parts, inks, starter, normalizeLaws, format, density, waterPhase, soundSpeed, geometry, World};
+})();
+  </script>
+  <script>
+'use strict';
+
+const Art = (() => {
+  const paths = {
+    orbit: '<circle cx="12" cy="12" r="7" fill="#edc970"/><ellipse cx="12" cy="12" rx="11" ry="3.8" transform="rotate(-32 12 12)"/><circle cx="20.9" cy="4" r="1.4" fill="currentColor" stroke="none"/>',
+    pencil: '<path d="m4 16 12-12 4 4L8 20l-5 1 1-5Zm9-9 4 4M4 16l4 4"/>',
+    up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
+    pause: '<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+    play: '<path d="m8 5 11 7-11 7Z" fill="currentColor"/>',
+    slow: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l-3 2m1-12h4"/>',
+    reset: '<path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>',
+    jump: '<path d="M3 20h18M11 17V4m-4 4 4-4 4 4m3 8 3-3m-17 3-2-3"/>',
+    push: '<path d="M3 8h11m-7 4h14m-5-5 5 5-5 5M3 16h9"/>',
+    drop: '<circle cx="12" cy="17" r="4" fill="#edc970"/><path d="M12 3v7M8 5v3m8-3v3"/>',
+    launch: '<path d="M4 20h8M6 16 17 5M11 5h6v6m2 4 2 1M8 3l1 2"/>',
+    chute: '<path d="M2 11a10 8 0 0 1 20 0H2Zm0 0 10 9 10-9M9 11l3 9 3-9m-3 9v2"/>',
+    shout: '<path d="M4 10h4l6-5v14l-6-5H4Zm13-2c3 2 3 6 0 8m3-11c4 4 4 10 0 14"/>',
+    pour: '<path d="M12 3C9 8 5 12 5 16a7 7 0 1 0 14 0c0-4-4-8-7-13Zm-3 13a3 3 0 0 0 3 3"/>',
+    sliders: '<path d="M3 5h18M3 12h18M3 19h18"/><circle cx="8" cy="5" r="2.2" fill="#fbf7ed"/><circle cx="15" cy="12" r="2.2" fill="#fbf7ed"/><circle cx="10" cy="19" r="2.2" fill="#fbf7ed"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4Z"/>',
+    folder: '<path d="M3 6h7l2 3h9v11H3Z"/>',
+    legs: '<path d="m6 4 2 9-3 6h5m6-15-1 9 2 6h4"/>',
+    wings: '<path d="M19 4c-4 1-9 2-13 6-3 3-2 8 2 8 4 0 7-4 8-6l-4 1c4-3 6-6 7-9Z"/>',
+    eyes: '<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0Z"/><circle cx="12" cy="12" r="2.7" fill="currentColor"/>',
+    tail: '<path d="M4 16c6 4 11 2 13-3 2-5 0-8-4-8 0 3-1 5-4 6l-5 1Z"/>',
+    mute: '<path d="M3 9h4l5-4v14l-5-4H3Zm13 0 5 6m0-6-5 6"/>',
+    sound: '<path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    link: '<path d="m9 15 6-6m-7 4-3 3a3 3 0 0 0 4 4l3-3m0-10 3-3a3 3 0 0 1 4 4l-3 3"/>'
+  };
+  function icons(root = document) {
+    for (const node of root.querySelectorAll('[data-icon]')) {
+      const key = node.dataset.icon;
+      if (node.dataset.drawn === key) continue;
+      node.dataset.drawn = key;
+      node.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (paths[key] || '') + '</svg>';
+    }
+  }
+  function fit(canvas) {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return null;
+    const dpr = Math.min(globalThis.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(width*dpr) || canvas.height !== Math.round(height*dpr)) {
+      canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return {ctx, width, height};
+  }
+  const pal = {
+    Mars: {sky:'#edbb91', pale:'#f4ceb0', sun:'#e8a553', far:'#d1936f', mid:'#bd7559', near:'#a85f46', ground:'#d79569', grit:'#784533', ink:'#5f3c31', dark:'#8d665d'},
+    Earth: {sky:'#cbd8cc', pale:'#e8e3c1', sun:'#eac06d', far:'#aaba9e', mid:'#899d80', near:'#677c62', ground:'#a7a276', grit:'#525d40', ink:'#3d5448', dark:'#778d87'},
+    Moon: {sky:'#525a58', pale:'#787d75', sun:'#e9d3a4', far:'#929b8c', mid:'#777f75', near:'#676f64', ground:'#b5af92', grit:'#515344', ink:'#373d36', dark:'#383f41'},
+    Jupiter: {sky:'#e6c6a8', pale:'#f4ddbc', sun:'#e0a36a', far:'#d5a483', mid:'#b87e66', near:'#985c51', ground:'#bc8e75', grit:'#6d4939', ink:'#663e35', dark:'#816e6e'},
+    mystery: {sky:'#d0cbb8', pale:'#ded8c0', sun:'#d3bd88', far:'#b9b39e', mid:'#a59b86', near:'#817c6b', ground:'#b3a78d', grit:'#645949', ink:'#4f493d', dark:'#726f66'}
+  };
+  function shape(ctx, fill, stroke, draw, width = 1.15) {
+    ctx.beginPath(); draw();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+  }
+  function ellipse(ctx, x, y, rx, ry, fill, stroke, rotate = 0, width = 1.15) {
+    shape(ctx, fill, stroke, () => ctx.ellipse(x,y,rx,ry,rotate,0,Math.PI*2), width);
+  }
+  function line(ctx, points, color, width = 1) {
+    shape(ctx, null, color, () => {
+      ctx.moveTo(...points[0]);
+      for (const p of points.slice(1)) ctx.lineTo(...p);
+    }, width);
+  }
+  function polygon(ctx, points, fill, stroke, width = 1) {
+    shape(ctx, fill, stroke, () => {
+      ctx.moveTo(...points[0]);
+      for (const p of points.slice(1)) ctx.lineTo(...p);
+      ctx.closePath();
+    }, width);
+  }
+  function noise(i) {
+    const x = Math.sin(i*127.1+19.7)*43758.5453;
+    return x-Math.floor(x);
+  }
+  function landscape(ctx, w, h, floor, world, showDial) {
+    const theme = world.planet.look in pal ? world.planet.look : 'mystery';
+    const c = pal[theme];
+    const surveying = theme !== 'mystery' || showDial;
+    const light = surveying ? world.light : 1;
+    ctx.fillStyle = c.sky; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = c.dark; ctx.globalAlpha = (1-light) * (theme === 'Moon' ? .50 : .54);
+    ctx.fillRect(0,0,w,floor); ctx.globalAlpha = 1;
+    for (let i = 0; i < 33; i++) {
+      const x = noise(i+2)*w, y = noise(i+51)*floor*.78;
+      ctx.globalAlpha = theme === 'Moon' ? .55-light*.15 : .36-light*.24;
+      ellipse(ctx,x,y,noise(i+13)*1.15+.34,.65,c.pale,null);
+    }
+    ctx.globalAlpha = .34;
+    for (let i = 1; i <= 4; i++) {
+      const y = floor*(.18+i*.15);
+      line(ctx,[[0,y],[w,y]],c.pale,.7);
+    }
+    for (let i = 1; i < 12; i++) line(ctx,[[w*i/12,0],[w*i/12,floor]],c.pale,.5);
+    ctx.globalAlpha = 1;
+    const cycle = surveying ? (world.hour/world.planet.day) % 1 : .34;
+    const elevation = surveying ? world.solarElevation : .84;
+    const sunX = w*(.975-.86*Physics.clamp((cycle-.18)/.5,0,1));
+    const sunY = floor*(.91-.62*elevation);
+    const r = Math.max(20, Math.min(w*.068, floor*.19));
+    if (elevation > -.1) {
+      ellipse(ctx,sunX,sunY,r,r,c.sun,c.ink,0,.95);
+      ctx.globalAlpha = .20;
+      for (let i=0;i<72;i++) {
+        const angle = noise(i+31)*Math.PI*2;
+        const distance = Math.sqrt(noise(i+78))*r*.94;
+        if (Math.cos(angle) > -.55) {
+          ellipse(ctx,sunX+Math.cos(angle)*distance,sunY+Math.sin(angle)*distance,.6,.6,c.ink,null);
+        }
+      }
+      ctx.globalAlpha = .28;
+      ellipse(ctx,sunX,sunY,r+7,r+7,null,c.ink,0,.7);
+      ctx.globalAlpha = .46;
+      for (let i = 0; i < 9; i++) {
+        const a = cycle * 2 + i*Math.PI*2/9;
+        line(ctx,[[sunX+Math.cos(a)*(r+12),sunY+Math.sin(a)*(r+12)], [sunX+Math.cos(a)*(r+16),sunY+Math.sin(a)*(r+16)]],c.ink,.85);
+      }
+      ctx.globalAlpha = 1;
+    }
+    const ridge = (points, fill, outline) => polygon(ctx, [...points.map(([x,y])=>[x*w,y*floor]),[w,floor+1],[0,floor+1]],fill,outline);
+    if (theme === 'Mars' || theme === 'mystery') {
+      ridge([[0,.7],[.11,.59],[.17,.58],[.23,.49],[.31,.5],[.39,.61],[.48,.67],[.57,.65],[.63,.61],[.77,.62],[.86,.45],[.92,.43],[.97,.48],[1,.54]],c.far,null);
+      ridge([[0,.73],[.048,.68],[.075,.68],[.105,.65],[.135,.65],[.17,.53],[.235,.53],[.267,.59],[.29,.66],[.335,.72],[.40,.78],[.48,.78],[.55,.75],[.60,.70],[.65,.7],[.69,.64],[.75,.643],[.78,.70],[.83,.68],[.88,.59],[.94,.59],[.965,.62],[1,.64]],c.mid,c.ink);
+      ridge([[0,.88],[.075,.85],[.15,.86],[.21,.9],[.28,.9],[.36,.86],[.46,.89],[.53,.9],[.6,.86],[.68,.87],[.73,.83],[.78,.82],[.82,.77],[.87,.76],[.9,.8],[.96,.81],[1,.76]],c.near,c.ink);
+      ctx.globalAlpha = .48;
+      for (const [x,y,len] of [[.087,.71,.087],[.141,.68,.13],[.168,.57,.077],[.16,.61,.10],[.205,.64,.075],[.29,.725,.063],[.59,.733,.16],[.677,.685,.072],[.853,.72,.12],[.88,.629,.09],[.817,.8,.054],[.74,.854,.12]]) {
+        line(ctx,[[x*w,y*floor],[(x+len*.55)*w,(y+.006)*floor],[(x+len)*w,(y+.024)*floor]],c.ink,.85);
+      }
+      ctx.globalAlpha = 1;
+    } else if (theme === 'Earth') {
+      ridge([[0,.72],[.09,.63],[.17,.69],[.28,.48],[.36,.59],[.41,.54],[.49,.65],[.55,.69],[.68,.58],[.73,.54],[.88,.69],[1,.62]],c.far,null);
+      polygon(ctx,[[.216*w,.602*floor],[.28*w,.48*floor],[.36*w,.59*floor],[.319*w,.568*floor],[.292*w,.583*floor],[.266*w,.555*floor]],c.pale,null);
+      ridge([[0,.77],[.10,.71],[.20,.74],[.32,.69],[.40,.74],[.5,.76],[.57,.73],[.68,.77],[.78,.64],[.92,.72],[1,.69]],c.mid,c.ink);
+      for (let i = 0; i < 46; i++) {
+        const x = noise(i+238)*w, y = floor*(.83+noise(i+36)*.14), size = 3+noise(i+123)*14;
+        polygon(ctx,[[x-size*.43,y],[x,y-size],[x+size*.43,y]],c.near,null);
+      }
+    } else if (theme === 'Moon') {
+      ridge([[0,.67],[.10,.72],[.21,.60],[.27,.52],[.36,.68],[.50,.71],[.63,.63],[.76,.72],[.92,.56],[1,.64]],c.mid,c.ink);
+      ridge([[0,.90],[.12,.87],[.24,.82],[.34,.85],[.45,.89],[.61,.85],[.72,.79],[.85,.81],[.91,.84],[1,.77]],c.far,c.ink);
+      for (let i = 0; i < 7; i++) {
+        ellipse(ctx,w*noise(i+37),floor*(.90+noise(i+23)*.08),w*(.012+noise(i+84)*.05),3+noise(i+89)*6,c.mid,c.ink,-.02,.75);
+      }
+    } else {
+      for (let i = 0; i < 7; i++) {
+        const y = floor*(.29+i*.091);
+        shape(ctx,null,i%2 ? c.pale : c.far,()=>{
+          ctx.moveTo(0,y);ctx.bezierCurveTo(.3*w,y+40,.65*w,y-28,w,y+5);
+        }, 5+i*2.3);
+      }
+      ellipse(ctx,w*.73,floor*.66,w*.105,floor*.067,c.near,c.ink,-.12);
+      ellipse(ctx,w*.73,floor*.66,w*.076,floor*.05,null,c.pale,-.12,.85);
+      ellipse(ctx,w*.73,floor*.66,w*.042,floor*.026,null,c.pale,-.12,.75);
+      ridge([[0,.89],[.12,.84],[.28,.85],[.41,.91],[.51,.88],[.65,.89],[.77,.9],[.88,.84],[1,.84]],c.mid,c.ink);
+    }
+    if (floor >= h) return c;
+    ctx.fillStyle = c.ground; ctx.fillRect(0,floor,w,h-floor);
+    line(ctx,[[0,floor],[w*.2,floor+.7],[w*.42,floor-.1],[w*.68,floor+.6],[w,floor]],c.ink,1.45);
+    for (let i = 0; i < 85; i++) {
+      const x = noise(i+391)*w, y = floor+4+noise(i+89)*(h-floor);
+      const len = 1.5+noise(i+73)*5.5;
+      ctx.globalAlpha = .2+noise(i+19)*.3;
+      line(ctx,[[x,y],[x+len,y-.7]],c.grit,.85);
+    }
+    ctx.globalAlpha = .44;
+    for (let i = 0; i < 9; i++) {
+      const x = noise(i+885)*w, y = floor+10+noise(i+189)*(h-floor-10);
+      const size = 4+noise(i+773)*10;
+      polygon(ctx,[[x,y],[x+size*.26,y-size*.38],[x+size*.7,y-size*.44],[x+size,y-.4]],c.far,c.ink,.8);
+    }
+    ctx.globalAlpha = 1;
+    return c;
+  }
+
+  function creature(ctx, spec, state, selection = null) {
+    const ink = '#392d24';
+    const part = id => spec.parts[id];
+    const renderPart = (id, draw) => {
+      const p = part(id);
+      if (!p) return;
+      ctx.save(); ctx.translate(p.x*300,p.y*200); ctx.scale(p.size,p.size);
+      draw(); ctx.restore();
+    };
+    renderPart('tail', () => {
+      shape(ctx,'#cd874a',ink,()=>{
+        ctx.moveTo(12,11); ctx.bezierCurveTo(-5,24,-39,20,-45,-7);
+        ctx.bezierCurveTo(-26,2,-10,4,3,-8); ctx.closePath();
+      },3.1);
+      line(ctx,[[-30,9],[-24,13],[-15,14]],'#774b36',1.4);
+    });
+    renderPart('legs', () => {
+      const kick = state?.down === false ? Physics.clamp(state.vy*2,-12,12) : 0;
+      for (const x of [-14,11]) {
+        shape(ctx,null,ink,()=>{
+          ctx.moveTo(x,-4); ctx.quadraticCurveTo(x+2,10,x+5+kick,16); ctx.lineTo(x+14+kick,16);
+        },5);
+      }
+    });
+    if (spec.starter) {
+      shape(ctx,'#efbd62',ink,()=>{
+        ctx.moveTo(96,105);ctx.bezierCurveTo(95,79,132,61,164,67);
+        ctx.bezierCurveTo(173,57,192,58,199,69);ctx.bezierCurveTo(205,77,199,83,210,89);
+        ctx.bezierCurveTo(222,95,224,113,211,123);ctx.bezierCurveTo(197,138,161,151,129,148);
+        ctx.bezierCurveTo(103,146,89,129,96,105);ctx.closePath();
+      },3.5);
+      shape(ctx,null,'#a1693a',()=>{ctx.moveTo(150,129);ctx.quadraticCurveTo(175,137,198,120);},1.7);
+      shape(ctx,null,ink,()=>{ctx.moveTo(207,106);ctx.quadraticCurveTo(212,109,218,104);},2.1);
+      ellipse(ctx,193,109,5,2.3,'#d28052',null,.1);
+    }
+    for (const stroke of spec.strokes) {
+      const points = stroke.points;
+      if (!points.length) continue;
+      const color = stroke.color;
+      if (points.length === 1) {
+        ellipse(ctx,points[0][0]*300,points[0][1]*200,2.2,2.2,color,null);
+      } else {
+        line(ctx,points.map(([x,y])=>[x*300,y*200]),color,4.4);
+      }
+    }
+    renderPart('wings', () => {
+      const spread = state && !state.down ? .68+Math.sin(state.moveTime*9)*.15 : 1;
+      ctx.scale(1,spread);
+      shape(ctx,'#f3dfaa',ink,()=>{
+        ctx.moveTo(32,12);ctx.bezierCurveTo(20,-13,-11,-26,-36,-17);
+        ctx.bezierCurveTo(-34,-6,-25,0,-16,2);ctx.bezierCurveTo(-21,3,-24,6,-22,7);
+        ctx.bezierCurveTo(-13,15,-5,13,2,10);ctx.bezierCurveTo(10,20,24,22,32,12);ctx.closePath();
+      },2.8);
+      shape(ctx,null,'#9b7352',()=>{ctx.moveTo(-24,-12);ctx.quadraticCurveTo(6,-11,22,8);},1.55);
+    });
+    renderPart('eyes', () => {
+      const dx = state?.look ? Physics.clamp(state.look.x-state.x,-1,1)*2.5 : 1;
+      const dy = state?.look ? Physics.clamp(state.y+.65-state.look.y,-1,1)*2.5 : -.3;
+      ellipse(ctx,-5,-3,6.6,8.4,'#ffeed0',ink,.08,1.9);
+      ellipse(ctx,7,-5,6.1,7.7,'#ffeed0',ink,.08,1.9);
+      ellipse(ctx,-5+dx,-3+dy,2.6,3.6,ink,null,.08);
+      ellipse(ctx,7+dx,-5+dy,2.4,3.3,ink,null,.08);
+    });
+    renderPart('chute', () => {
+      if (state && !state.chuteOpen) {
+        polygon(ctx,[[-9,-2],[-6,-11],[7,-11],[10,-1],[6,7],[-6,7]],'#a34d34',ink,2);
+        line(ctx,[[-6,-2],[7,-2]],'#f6be8c',1.6);
+        return;
+      }
+      shape(ctx,'#c95b42',ink,()=>{
+        ctx.moveTo(-50,-11); ctx.bezierCurveTo(-43,-53,41,-53,50,-11);
+        ctx.quadraticCurveTo(32,-16,17,-10);ctx.quadraticCurveTo(0,-16,-17,-10);
+        ctx.quadraticCurveTo(-32,-16,-50,-11);ctx.closePath();
+      },2.6);
+      shape(ctx,'#efc281',ink,()=>{
+        ctx.moveTo(-17,-10);ctx.bezierCurveTo(-13,-52,13,-52,17,-10);ctx.quadraticCurveTo(0,-15,-17,-10);ctx.closePath();
+      },1.5);
+      for (const x of [-49,-17,17,49]) line(ctx,[[x,-10],[0,25]],ink,1.3);
+    });
+    if (selection && part(selection)) {
+      const p = part(selection);
+      ctx.setLineDash([4,4]);
+      ellipse(ctx,p.x*300,p.y*200,29*p.size,25*p.size,null,'#84351f',0,1.6);
+      ctx.setLineDash([]);
+    }
+  }
+
+  function sketch(canvas, spec, selection) {
+    const box = fit(canvas);
+    if (!box) return;
+    const {ctx,width,height} = box;
+    const scale = Math.min(width/300,height/200);
+    ctx.clearRect(0,0,width,height);
+    ctx.translate((width-300*scale)/2,(height-200*scale)/2);
+    ctx.scale(scale,scale); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.setLineDash([4,4]);
+    ctx.strokeStyle = '#9e815b62'; ctx.strokeRect(1,1,298,198);
+    ctx.setLineDash([]);
+    creature(ctx,spec,null,selection);
+  }
+  function world(canvas, state, camera, scaleNode, showDial = false) {
+    const box = fit(canvas);
+    if (!box) return;
+    const {ctx,width:w,height:h} = box;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const floor = h*.82;
+    const ppm = camera.ppm || Math.min(w*.083,h*.15);
+    const groundY = floor+camera.y*ppm;
+    const c = landscape(ctx,w,h,Math.min(h+28,groundY),state,showDial);
+    const x = pos => w*.43+(pos-camera.x)*ppm;
+    const y = pos => floor-(pos-camera.y)*ppm;
+    const zoom = Math.max(.31,Math.min(.64,ppm/82));
+    if (state.planet.look !== 'mystery' && state.planet.air > 0 && Math.abs(state.planet.wind) >= .5) {
+      const wind = state.planet.wind;
+      for (let i=0;i<12;i++) {
+        const sx = ((noise(i+17)*w + state.time*wind*7) % (w+25)+w+25)%(w+25);
+        const sy = 22+noise(i+107)*floor*.83;
+        ctx.globalAlpha = .23;
+        line(ctx,[[sx,sy],[sx+Math.sign(wind)*(5+Math.abs(wind)*1.7),sy-.5]],c.ink,.83);
+      }
+      ctx.globalAlpha = 1;
+    }
+    for (const dot of state.trail) {
+      ctx.globalAlpha = .18+.48*(1-(state.moveTime-dot.t)/4);
+      ellipse(ctx,x(dot.x),y(dot.y+.75),2,2,c.ink,null);
+    }
+    ctx.globalAlpha = 1;
+    if (groundY < h+10) {
+      const shadow = Math.max(.22,1-state.y*.10);
+      ctx.globalAlpha = shadow*.24;
+      ellipse(ctx,x(state.x),groundY+3,36*shadow*(zoom/.62),4, '#352619',null);
+      ctx.globalAlpha = 1;
+    }
+    for (const o of state.objects) {
+      const ox = x(o.x), oy = y(o.y);
+      if (o.kind === 'ball') {
+        for (const mark of o.trail.slice(-15)) {
+          ctx.globalAlpha = .35; ellipse(ctx,x(mark.x),y(mark.y)-4,1.8,1.8,c.ink,null);
+        }
+        ctx.globalAlpha = 1;
+        ellipse(ctx,ox,oy-5,5.6,5.6,'#dfac54','#57372b',0,1.4);
+        line(ctx,[[ox-2,oy-7],[ox+1,oy-7]],'#f5ddad',1);
+      } else if (o.kind === 'paper') {
+        ctx.save();
+        ctx.translate(ox,oy-(o.rest ? 1 : 4));
+        if (!o.rest && state.planet.air) ctx.rotate(Math.sin(o.age*11)*.66);
+        polygon(ctx,[[-5,-3],[3,-4],[5,2],[-4,3]],'#f8e8c2','#654f3f',.9);
+        line(ctx,[[-3,0],[3,-1]],'#8d7962',.8);
+        ctx.restore();
+      } else if (o.phase === 'ice') {
+        polygon(ctx,[[ox,oy-5],[ox+4,oy-2],[ox+2,oy+2],[ox-3,oy+1],[ox-4,oy-2]],'#b9d3cf','#45666d',.8);
+      } else if (o.phase === 'vapour') {
+        ctx.globalAlpha = Math.max(.09,.55-o.age*.18);
+        ellipse(ctx,ox,oy,4+o.age*2,2+o.age,'#fef5dc','#9b886c',0,.7);
+        ctx.globalAlpha = 1;
+      } else if (!o.rest) {
+        ellipse(ctx,ox,oy,2.3,3.4,'#658e91','#385d66',.15,.8);
+      }
+    }
+    for (const e of state.effects) {
+      const ox = x(e.x), oy = y(e.y);
+      const t = e.age/e.lifespan;
+      ctx.globalAlpha = (1-t)*.78;
+      if (e.kind === 'dust') {
+        for (let i=0;i<7;i++) {
+          const offset = (i-3)*t*9;
+          ellipse(ctx,ox+offset,oy-(5+noise(i)*12)*t,1.5+noise(i+83)*2,1.2,c.ink,null);
+        }
+      } else if (e.kind === 'ripple') {
+        ellipse(ctx,ox,oy,1+t*18,1+t*3,null,'#315f6b');
+      } else if (e.kind === 'sound') {
+        for(let i=0;i<3;i++) {
+          const radius = 9+t*65-i*8;
+          if (radius>2) shape(ctx,null,c.ink,()=>ctx.arc(ox+11,oy,radius,-.6,.6),1.3);
+        }
+      } else {
+        line(ctx,[[ox+12,oy-4],[ox+19,oy+3]],c.ink,1.5);
+        line(ctx,[[ox+12,oy+3],[ox+19,oy-4]],c.ink,1.5);
+      }
+      ctx.globalAlpha = 1;
+    }
+    canvas.dataset.ground = Math.round(groundY);
+    ctx.save();
+    ctx.translate(x(state.x),y(state.y)-37*zoom);
+    ctx.rotate(state.tilt+state.nudge*.55);
+    const deform = state.squash;
+    ctx.scale(zoom*(1+deform*.43),zoom*(1-deform));
+    ctx.translate(-151,-124);
+    creature(ctx,state.creature,state);
+    ctx.restore();
+    if (state.down && Math.abs(state.vx) < .025 && Math.abs(state.x-camera.x)<4) {
+      const px = x(state.x)-58*zoom, py = y(state.y)-83*zoom;
+      ctx.font = 'bold 10px Courier New, monospace';
+      const tag = state.creature.name.slice(0,16).toUpperCase();
+      const labelWidth = ctx.measureText(tag).width;
+      ctx.fillStyle = '#f7e8ce'; ctx.fillRect(px-labelWidth-13,py-13,labelWidth+8,15);
+      ctx.fillStyle = c.ink; ctx.fillText(tag,px-labelWidth-9,py-2);
+      line(ctx,[[px-4,py-6],[px+2,py-6],[px+12,py+7]],c.ink,.9);
+    }
+    if (scaleNode) scaleNode.style.width = (ppm*2).toFixed(1)+'px';
+  }
+  return {icons, sketch, world};
+})();
+  </script>
+  <script>
+'use strict';
+
+const Expeditions = (() => {
+  const type = (name, check = () => true) => event => event.type === name && check(event);
+  const landed = (kind, check = () => true) => type('land',e=>e.kind === kind && check(e));
+  const has = (...conditions) => events => conditions.every(condition => events.some(condition));
+  const pair = (first,second,match) => events => events.filter(first).some(a => events.filter(second).some(b => match(a,b)));
+  const impact = check => type('impact',e=>e.sample==='ball'&&check(e));
+  const slide = check => type('slide',check);
+  const pour = phase => type('pour',e=>e.phase === phase);
+  const heard = value => type('shout',e=>e.heard === value);
+  const same = (a,b,fields) => fields.every(key => Math.abs(a.planet[key]-b.planet[key]) < .006);
+  const sameWorld = (a,b) => same(a,b,['gravity','air','wind','friction','temp','day']);
+  const vacuum = e => e.planet.air === 0;
+  const thickAir = e => e.planet.air >= 1;
+  const inAir = e => e.planet.air > 0;
+  const gentle = e => e.planet.gravity < 2;
+  const strong = e => e.planet.gravity > 15;
+  const still = e => Math.abs(e.planet.wind) < 1;
+  const withChute = e => e.chuteDistance >= 2;
+  const withLift = e => e.wingLift >= 1;
+  const jump = check => landed('jump',check);
+  const launch = check => landed('launch',check);
+
+  const chapters = [
+    { title:'First contact', missions:[
+      ['First leap','Jump and watch the creature land.',has(jump())],
+      ['Two landing times','Drop a ball in low gravity (below 2 m/s²) and high gravity (above 15 m/s²). Let both reach the ground.',has(impact(gentle),impact(strong))],
+      ['No down','Release a ball in zero gravity and observe it hanging at 5 m for two seconds.',has(type('float',e=>e.planet.gravity===0 && e.sample==='ball'))],
+      ['Ring on the ground','Pour liquid water and watch the ripples when it reaches the ground.',has(type('ripple'))],
+      ['Can you hear me?','Shout once with air and once in a vacuum.',has(heard(true),heard(false))],
+      ['Grippy ground','Push on the same planet with friction at or below 0.20 and at or above 0.60. Let each slide stop. The low-friction slide must travel farther.',
+        pair(slide(e=>e.planet.friction<=.2),slide(e=>e.planet.friction>=.6),(a,b)=>same(a,b,['gravity','air','wind','temp','day']) && a.distance>b.distance)]
+    ]},
+    { title:'Specimen trials', missions:[
+      ['Leg day','Fit legs at least 1.6× and land a jump with a peak of 2.5 m or more.',has(jump(e=>e.shape.legs>=1.6 && e.max>=2.5))],
+      ['Run the control','On the same planet, land one jump without legs and one with legs at 1.5× or more. Make the second peak higher.',
+        pair(jump(e=>!e.shape.legs),jump(e=>e.shape.legs>=1.5),(a,b)=>sameWorld(a,b)&&b.max>a.max)],
+      ['Wing test','Land a spring launch that produced at least 1 N of lift. Use the maths view to see the force during flight.',has(launch(withLift))],
+      ['Canopy test','Deploy an attached chute and land after descending at least 2 m under it, averaging below 4 m/s on the way down.',has(launch(e=>withChute(e)&&e.chuteSpeed<4))],
+      ['Steady on','Launch in air with and without a tail on the same planet. Fit one at least 1.5× and finish the two flights with less rotation on the tailed flight.',
+        pair(launch(e=>!e.shape.tail && thickAir(e)),launch(e=>e.shape.tail>=1.5),(a,b)=>sameWorld(a,b)&&b.rotations<a.rotations*.82)],
+      ['Spotter','Fit eyes that can pick up a test object from at least 4 m away. Drop or pour once the creature is on the ground.',has(type('track',e=>e.distance>=4))]
+    ]},
+    { title:'Atmosphere and weather', missions:[
+      ['Two wind directions','In dense air (1 kg/m³ or more on the slider), make a falling ball drift at least 0.4 m both left and right.',
+        has(impact(e=>thickAir(e)&&e.drift<=-.4),impact(e=>thickAir(e)&&e.drift>=.4))],
+      ['Air brake','Drop a ball at the same gravity in vacuum and in dense, still air. Make the impact speed at least 0.4 m/s lower in air.',
+        pair(impact(vacuum),impact(e=>thickAir(e)&&still(e)),(a,b)=>same(a,b,['gravity'])&&a.speed-b.speed>=.4)],
+      ['Three phases','Pour samples that become ice, liquid water and vapour.',has(pour('ice'),pour('liquid'),pour('vapour'))],
+      ['Canopy in vacuum','Keep the same gravity and chute size. Land with the chute open in vacuum and in air. Make the fall at least 30% slower in air.',
+        pair(launch(e=>vacuum(e)&&withChute(e)),launch(e=>inAir(e)&&withChute(e)),(a,b)=>same(a,b,['gravity'])&&a.shape.chute===b.shape.chute&&b.chuteSpeed<a.chuteSpeed*.7)],
+      ['A short day','Watch one full daylight cycle at 6 h or shorter, then one at 12 h or longer. Each cycle takes as many test seconds as local hours.',
+        has(type('dayCycle',e=>e.planet.day<=6),type('dayCycle',e=>e.planet.day>=12))],
+      ['Against the wind','Find settings where a falling ball drifts at least 0.4 m. Keep the wind setting and remove the air. Drop it again and get less than 0.05 m of drift.',
+        pair(impact(e=>Math.abs(e.drift)>=.4),impact(e=>vacuum(e)&&Math.abs(e.drift)<.05),(a,b)=>same(a,b,['wind','gravity']))]
+    ]},
+    { title:'Frontier engineering', missions:[
+      ['Across the trench','Land a jump travelling at least 8 m horizontally without the spring or a midair push.',has(jump(e=>e.distance>=8 && !e.assisted))],
+      ['Long runner','Push once on the ground. Coast at least 15 m before coming to a stop.',has(slide(e=>e.fromRest&&e.distance>=15))],
+      ['Soft touchdown','While gravity is at least 5 m/s², land a spring flight with an open chute, a chute descent of at least 3 m, and an average fall speed below 2.8 m/s.',
+        has(launch(e=>e.planet.gravity>=5 && e.chuteDistance>=3 && e.chuteSpeed<2.8))],
+      ['Heavy world','Use Jupiter-like gravity (24 m/s² or higher). A chute-assisted spring launch needs to land below 6 m/s.',has(launch(e=>e.planet.gravity>=24 && withChute(e) && e.speed<6))],
+      ['Glide path','Land a spring flight with at least 10 m of horizontal travel and at least 1 N of lift.',has(launch(e=>e.distance>=10&&withLift(e)))],
+      ['One world, three trials','Without changing the laws: make a jump of 4 m or more, stop after a slide of 3 m or more, and make liquid ripples.',
+        events => events.filter(jump(e=>e.distance>=4)).some(a =>
+          events.some(b=>slide(e=>e.distance>=3)(b)&&sameWorld(a,b)) &&
+          events.some(b=>type('ripple')(b)&&sameWorld(a,b)))]
+    ]}
+  ].map((chapter,c)=>({...chapter,missions:chapter.missions.map(([name,goal,check],m)=>({id:(c+1)+'-'+(m+1),name,goal,check}))}));
+
+  const discoveries = [
+    ['Airborne','Fall back to the ground after a jump.','A jump is an impulse. Gravity changes its vertical speed throughout the flight.',jump()],
+    ['Suspended','Release something where there is no down.','At zero gravity a released object keeps its vertical velocity, even when the starting value is zero.',type('float',e=>e.planet.gravity===0 && e.sample==='ball')],
+    ['Low-gravity arc','Try a jump where gravity is below 2 m/s².','Weaker gravity gives the same takeoff more time in the air.',jump(gentle)],
+    ['High-gravity landing','Land a jump above 15 m/s².','Stronger gravity bends the trajectory down sooner.',jump(strong)],
+    ['Test-ball bounce','Let a dropped ball strike the ground.','It rebounds with less speed because the collision transfers some of its energy.',impact(()=>true)],
+    ['Fall in vacuum','Drop a ball where there is no air.','In vacuum only gravity acts on a falling ball before impact.',impact(vacuum)],
+    ['Slow impact','Aim for a falling ball’s impact below 4 m/s.','Weak gravity or strong drag can reduce impact speed.',impact(e=>e.speed<4)],
+    ['Fast impact','Aim for a falling ball’s impact above 12 m/s.','A ball gains more speed over the same fall distance in stronger gravity, other things equal.',impact(e=>e.speed>12)],
+    ['Westbound','Make a drop drift at least 0.4 m left.','Drag from an east-to-west wind can accelerate the ball sideways.',impact(e=>e.drift<-.4)],
+    ['Eastbound','Make a drop drift at least 0.4 m right.','An object and the surrounding air can have different speeds.',impact(e=>e.drift>.4)],
+    ['Stopped by friction','Let a push run its course on a grippy surface.','Friction opposes sliding. Its maximum depends on how hard the creature presses into the ground.',slide(e=>e.planet.friction>=.6&&e.distance>.1)],
+    ['Coasting','Stop after a slide of at least 5 m.','Small friction and weak gravity can stretch a slide.',slide(e=>e.distance>=5)],
+    ['Spring arc','Let a spring launch land.','The spring supplies initial horizontal and upward speed.',launch()],
+    ['Long arc','Land a jump at least 8 m away.','Range depends on horizontal speed and time aloft.',jump(e=>e.distance>=8)],
+    ['Bigger impulse','Jump with legs at least 1.6× in size.','Larger legs deliver more takeoff impulse and carry more mass.',type('jump',e=>e.shape.legs>=1.6)],
+    ['Small hop','Jump with no legs attached.','The model includes a small body spring even when there are no legs.',type('jump',e=>!e.shape.legs)],
+    ['Glider','Generate at least 1 N of lift during a flight.','A wing redirects moving air and experiences an upward force in this model.',type('land',withLift)],
+    ['Wings in vacuum','Land with wings attached on a vacuum world.','There is no aerodynamic lift without air, even with large wings.',type('land',e=>e.shape.wings>0&&vacuum(e))],
+    ['Tail stabilizer','Use a large tail on a launch in dense air.','Moving air exerts a stabilizing effect on the tail during the launch.',launch(e=>thickAir(e)&&e.shape.tail>=1.5)],
+    ['Eyes on target','Let the creature track a nearby test object.','Eyes change which nearby objects the creature can follow.',type('track')],
+    ['Canopy out','Open the parachute during a flight.','A deployed canopy increases the area pushing against the air.',type('chute',e=>e.open&&e.airborne)],
+    ['Terminal approach','Descend at least 2 m below 3 m/s with a chute.','Drag can approach the strength of weight, so falling speed levels off.',type('land',e=>withChute(e)&&e.chuteSpeed<3)],
+    ['Silent airless field','Try to send a sound across a vacuum.','A sound wave needs material to transmit pressure changes.',heard(false)],
+    ['Pressure wave','Send a shout through air.','Sound is a pressure disturbance that travels through the gas.',heard(true)],
+    ['Ice from the cup','Pour when the sample is at or below freezing.','The standard-pressure water model freezes at 0 °C.',pour('ice')],
+    ['The wet phase','Pour between freezing and boiling.','Liquid water flows while gravity pulls the drops downward.',pour('liquid')],
+    ['Water vapour','Pour at the boiling point or above.','At standard pressure, water boils at 100 °C.',pour('vapour')],
+    ['Across the puddle','Wait for liquid water to reach the ground.','A drop hitting a liquid film can launch ripples along the surface.',type('ripple')],
+    ['Short sol','Watch a full day of 6 local hours or less.','Shortening the rotation period makes the Sun return to the same position sooner.',type('dayCycle',e=>e.planet.day<=6)],
+    ['Long sol','Watch a full day of at least 24 local hours.','Day length is the time it takes for the daylight cycle to repeat.',type('dayCycle',e=>e.planet.day>=24)]
+  ].map(([name,clue,note,check],i)=>({id:String(i+1),name,clue,note,check}));
+
+  const mysteries = [
+    ['A','Survey Station',[1.62,0,0,.58,-20,36]],
+    ['B','Signal Tower',[9.81,1.225,0,.48,15,24]],
+    ['C','Distant Marker',[3.71,.6,-8,.22,-60,10]],
+    ['D','Relay Point',[0,1.5,5,.35,20,6]],
+    ['E','Far Beacon',[7,2,3,.7,110,12]],
+    ['F','Grid Junction',[24.79,.25,-3,.82,-110,8]],
+    ['G','Field Station',[5,1.75,10,.13,-25,30]],
+    ['H','Outer Meridian',[13.5,0,0,.06,65,18]]
+  ].map(([id,name,values])=>({id,name,planet:Object.fromEntries(Physics.laws.map((law,i)=>[law.id,values[i]]))}));
+
+  const offsets = {gravity:2.5,air:.25,wind:3,friction:.15,temp:15,day:4};
+  function choices(law,actual,seed) {
+    const offset = offsets[law.id];
+    const valid = [actual];
+    for (const n of [-1,1,-2,2,-3,3]) {
+      const candidate = Number((actual + n*offset).toFixed(law.decimals));
+      if (candidate >= law.min && candidate <= law.max && valid.length < 4) valid.push(candidate);
+    }
+    let shuffle = [...seed+law.id].reduce((hash,char)=>(hash*31+char.charCodeAt(0))>>>0,109);
+    for (let i=valid.length-1;i>0;i--) {
+      shuffle = (Math.imul(shuffle,1664525)+1013904223)>>>0;
+      const j = shuffle%(i+1);
+      [valid[i],valid[j]] = [valid[j],valid[i]];
+    }
+    return valid;
+  }
+
+  const tests = {
+    gravity: 'Drop a sample. A separate vacuum tube records the fall from rest over 0.20 s.',
+    air: 'Shout. The receiver samples 1 m³ of gas corrected to the 15 °C reference.',
+    wind: 'Push. Read the distance traced by a light vane in a 1 s calibration.',
+    friction: 'Push. The grip rig tests a sample under a standard 10 N load.',
+    temp: 'Pour. Read the water cup probe, calibrated at 1 mm per degree above −140 °C.',
+    day: 'Start the daylight dial. It times a two-hour advance of the local clock.'
+  };
+  function measurements(action, p) {
+    if (action === 'drop') return {gravity:'Drop tube: fell ' + (p.gravity * 2).toFixed(2) +
+      ' cm in 0.20 s. Divide the centimetres by 2 for gravity in m/s².'};
+    if (action === 'shout') return {air:(p.air ? 'Pulse received. ' : 'No pulse. ') + 'At 15 °C, 1 m³ has a mass of ' +
+      (p.air * 1000).toFixed(0) + ' g. Divide by 1,000 for kg/m³.'};
+    if (action === 'push') return {
+      wind:p.air ? 'Tracer travelled ' + Math.abs(p.wind).toFixed(1) + ' m ' +
+        (p.wind < 0 ? 'left' : 'right') + ' in 1 s. Left speeds are negative.' : 'No gas to move the vane. Use 0 m/s in vacuum.',
+      friction:'Under a 10 N load, sliding required ' + (p.friction*10).toFixed(2) + ' N. Divide the force by 10 for the coefficient.'
+    };
+    if (action === 'pour') return {temp:'Probe rose ' + (p.temp+140) + ' mm from its −140 °C mark. Subtract 140 to get °C.'};
+    return {};
+  }
+  function dayReading(turn, hours) {
+    return 'The day dial rotated ' + turn.toFixed(2) + '° in ' + hours +
+      ' local hours. Multiply the hours by 360 and divide by the angle.';
+  }
+  function shareCode(data) {
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  }
+  function decodeShare(code) {
+    if (code.length > 2200 || !/^[\w-]+$/.test(code)) return null;
+    try {
+      const bytes = Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),char=>char.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      if (data.v !== 1 || !data.planet || Physics.laws.some(law=>typeof data.planet[law.id] !== 'number' || !Number.isFinite(data.planet[law.id]))) return null;
+      const planet = Physics.normalizeLaws(data.planet);
+      if (!planet.air) planet.wind = 0;
+      return {id:'shared-'+code,name:String(data.name || 'Shared world').slice(0,32),message:String(data.message || '').slice(0,180),planet,shared:true};
+    } catch { return null; }
+  }
+  return {chapters, discoveries, mysteries, choices, tests, measurements, dayReading, shareCode, decodeShare};
+})();
+  </script>
+  <script>
+'use strict';
+
+(() => {
+  const {laws, planets, parts, inks, World, clamp, format} = Physics;
+  const byId = id => document.getElementById(id);
+  const clone = data => structuredClone(data);
+  const html = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const icon = name => '<span data-icon="' + name + '"></span>';
+  const storageKey = 'doodle-universe.1';
+  const canvas = byId('field-canvas');
+  const compareCanvas = byId('compare-canvas');
+  const drawing = byId('drawing');
+  const dialog = byId('dialog');
+  const progress = readProgress();
+  let creature = progress.activeCreature;
+  let selectedPart = null;
+  let selectedInk = inks[0].color;
+  let editorUndo = [];
+  let pointer = null;
+  let currentPage = 'lab';
+  let currentPlanet = 'Mars';
+  let comparison = false;
+  let paused = false;
+  let slow = false;
+  let maths = false;
+  let assignment = null;
+  let audio;
+  let toastTimer;
+  let fieldResults = {};
+
+  const world = new World(clone(planets.Mars), creature, handleEvent);
+  const second = new World(clone(planets.Earth),creature,event =>
+    handleEvent({...event,comparisonName:byId('compare-stamp').textContent}));
+  const firstCamera = { x: 0, y: 0 };
+  const secondCamera = { x: 0, y: 0 };
+
+  function readProgress() {
+    const object = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    const elements = value => Array.isArray(value) ? value : [];
+    const cleanText = (value, max = 32) => typeof value === 'string' ? value.slice(0,max) : '';
+    function cleanCreature(value) {
+      if (!Array.isArray(value?.strokes)) return Physics.starter();
+      const strokes = value.strokes.slice(0,120).flatMap(stroke => {
+        if (!inks.some(ink => ink.color === stroke?.color)) return [];
+        const points = elements(stroke.points).slice(0,700).filter(point =>
+          Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
+        return points.length ? [{color:stroke.color,points:points.map(point=>point.map(n=>clamp(n,0,1)))}] : [];
+      });
+      const fitted = Object.entries(object(value.parts)).flatMap(([id,part]) => {
+        if (!Object.hasOwn(parts,id) || ![part?.x,part?.y,part?.size].every(Number.isFinite)) return [];
+        return [[id,{x:clamp(part.x,.02,.98),y:clamp(part.y,.02,.98),size:clamp(part.size,.5,2)}]];
+      });
+      return {name:cleanText(value.name) || 'Pip',starter:value.starter === true,strokes,parts:Object.fromEntries(fitted)};
+    }
+    function slots(value, clean) {
+      return elements(value).flatMap(item =>
+        typeof item?.id === 'string' && item.id && typeof item.name === 'string' && item.name && item.data
+          ? [{id:item.id,name:cleanText(item.name),data:clean(item.data)}] : []);
+    }
+    let stored = {};
+    try { stored = object(JSON.parse(localStorage.getItem(storageKey) || '{}')); } catch { /* Start with a clean journal. */ }
+    return {
+      creatures: slots(stored.creatures,cleanCreature).slice(0,5),
+      planets: slots(stored.planets,data=>({...Physics.normalizeLaws(data),
+        look:Object.hasOwn(planets,data.look) ? data.look : 'Earth'})),
+      activeCreature: cleanCreature(stored.activeCreature),
+      muted: stored.muted !== false,
+      discoveries: object(stored.discoveries),
+      missions: object(stored.missions),
+      mysteries: Object.fromEntries(Object.entries(object(stored.mysteries)).map(([id,notes])=>[id,{
+        notes:object(notes?.notes),guesses:object(notes?.guesses),solved:notes?.solved === true && Object.keys(object(notes.notes)).length === 6
+      }])),
+      records: Object.fromEntries(Object.entries(object(stored.records)).filter(([,record])=>Number.isFinite(record?.value)))
+    };
+  }
+  function notify(message) {
+    byId('toast').textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { byId('toast').textContent = ''; }, 3600);
+  }
+  function persist() {
+    try { localStorage.setItem(storageKey, JSON.stringify(progress)); return true; }
+    catch { notify('Device storage is unavailable. Keep this tab open to retain progress.'); return false; }
+  }
+  function openDialog(title, body) {
+    byId('dialog-body').innerHTML = '<div class="dialog-head"><h2>' + html(title) + '</h2>' +
+      '<button type="button" class="icon-button" data-close aria-label="Close">' + icon('close') + '</button></div>' + body;
+    Art.icons(dialog);
+    dialog.querySelector('[data-close]').onclick = () => dialog.close();
+    if (!dialog.open) dialog.showModal();
+  }
+  function say(message, keepResults = false) {
+    if (!keepResults) fieldResults = {};
+    byId('field-note').textContent = message;
+  }
+
+  function selectPage(page, scroll = true) {
+    currentPage = page;
+    byId('lab-page').hidden = page !== 'lab';
+    byId('mode-page').hidden = page === 'lab';
+    for (const button of document.querySelectorAll('[data-page]')) {
+      if (button.dataset.page === page) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    }
+    if (page === 'lab') {
+      Art.sketch(drawing,creature,selectedPart);
+    } else renderMode(page);
+    if (scroll) window.scrollTo(0,0);
+  }
+  for (const button of document.querySelectorAll('[data-page]')) {
+    button.onclick = () => {
+      if (button.dataset.page === 'lab' && assignment) leaveAssignment();
+      selectPage(button.dataset.page);
+    };
+  }
+  byId('home').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (assignment) leaveAssignment();
+    selectPage('lab');
+  };
+
+  function updateMute() {
+    const button = byId('mute');
+    button.setAttribute('aria-pressed', !progress.muted);
+    button.setAttribute('aria-label', progress.muted ? 'Sound off' : 'Sound on');
+    button.firstElementChild.dataset.icon = progress.muted ? 'mute' : 'sound';
+    Art.icons(button);
+  }
+  function tone(action, planet = world.planet) {
+    if (progress.muted || (action === 'shout' && !planet.air) || !globalThis.AudioContext) return;
+    try {
+      audio ||= new AudioContext();
+      audio.resume().catch(() => {});
+      const voice = audio.createOscillator();
+      const volume = audio.createGain();
+      const now = audio.currentTime;
+      const pitches = { jump: 190, push: 140, drop: 300, launch: 118, chute: 400, shout: 260, pour: 510, land: 75, impact: 105 };
+      voice.type = action === 'land' || action === 'impact' ? 'triangle' : 'sine';
+      voice.frequency.setValueAtTime(pitches[action] || 220, now);
+      voice.frequency.exponentialRampToValueAtTime((pitches[action] || 220) * (action === 'jump' || action === 'launch' ? 1.6 : .56), now+.14);
+      volume.gain.setValueAtTime(.001, now);
+      volume.gain.exponentialRampToValueAtTime(action === 'shout' ? .13 : .055,now+.02);
+      volume.gain.exponentialRampToValueAtTime(.001,now+.18);
+      voice.connect(volume).connect(audio.destination);
+      voice.start(now); voice.stop(now+.19);
+    } catch { /* Audio is optional when the browser blocks playback. */ }
+  }
+  byId('mute').onclick = () => {
+    progress.muted = !progress.muted;
+    updateMute(); persist();
+    if (!progress.muted) tone('chute');
+  };
+
+  function setPlanet(name, data, reset = true) {
+    currentPlanet = name;
+    world.planet = clone(data);
+    if (reset) resetWorlds();
+    renderLaws();
+    syncField();
+  }
+  function resetWorlds() {
+    world.reset(); second.reset();
+    firstCamera.x = 0; firstCamera.y = 0;
+    secondCamera.x = 0; secondCamera.y = 0;
+    if (assignment?.type === 'mystery' && assignment.dayStart !== null) {
+      assignment.dayStart = null;
+      renderMysteryControls();
+    }
+  }
+  function setCompare(value) {
+    comparison = value;
+    byId('compare').checked = value;
+    byId('scene-b').hidden = !value;
+    byId('compare-choice').hidden = !value;
+    if (value) {
+      resetWorlds();
+      updateSecond();
+      say('Both planets receive the same field commands.');
+    }
+    syncField();
+  }
+  function updateSecond() {
+    const choice = byId('compare-planet').value;
+    const entry = progress.planets.find(item => item.id === choice);
+    second.planet = clone(planets[choice] || entry?.data || planets.Earth);
+    byId('compare-stamp').textContent = entry ? entry.name : (planets[choice] ? choice : 'Earth');
+    second.reset();
+    secondCamera.x = 0; secondCamera.y = 0;
+  }
+  function rangeStyle(input) {
+    input.style.setProperty('--progress', ((input.value-input.min)/(input.max-input.min)*100)+'%');
+  }
+  function makeControls() {
+    byId('presets').innerHTML = Object.keys(planets).map(name =>
+      '<button type="button" data-planet="' + name + '">' + name + '</button>').join('');
+    byId('presets').onclick = event => {
+      const name = event.target.closest('[data-planet]')?.dataset.planet;
+      if (name) {
+        setPlanet(name,planets[name]);
+        say(name === 'Jupiter' ? 'Jupiter uses a fictional test platform.' : name + ' preset loaded.');
+      }
+    };
+    byId('sliders').innerHTML = laws.map(law => '<div class="slider-row"><label for="law-' + law.id + '">' +
+      law.name + '<output for="law-' + law.id + '" id="out-' + law.id + '"></output></label>' +
+      '<input type="range" id="law-' + law.id + '" data-law="' + law.id + '" min="' + law.min + '" max="' +
+      law.max + '" step="' + law.step + '"></div>').join('');
+    byId('sliders').oninput = event => {
+      const input = event.target;
+      if (!input.dataset.law) return;
+      world.planet[input.dataset.law] = Number(input.value);
+      currentPlanet = 'Custom ' + world.planet.look;
+      renderLaws();
+      syncField();
+    };
+  }
+  function renderLaws() {
+    for (const button of byId('presets').children) button.setAttribute('aria-pressed',button.dataset.planet === currentPlanet);
+    for (const law of laws) {
+      const input = byId('law-'+law.id);
+      input.value = world.planet[law.id];
+      byId('out-'+law.id).textContent = format(law,world.planet[law.id]);
+      rangeStyle(input);
+    }
+    const choice = byId('compare-planet');
+    const existing = choice.value;
+    choice.innerHTML = Object.keys(planets).map(name => '<option>' + name + '</option>').join('') +
+      progress.planets.map(item => '<option value="' + html(item.id) + '">' + html(item.name) + '</option>').join('');
+    if ([...choice.options].some(option => option.value === existing)) choice.value = existing;
+  }
+  function syncField() {
+    const isMystery = assignment?.type === 'mystery';
+    byId('law-controls').hidden = isMystery;
+    byId('extra-controls').hidden = isMystery;
+    byId('mystery-controls').hidden = !isMystery;
+    byId('math-panel').hidden = !maths || isMystery;
+    byId('laws-title').textContent = isMystery ? 'Evidence log' : 'Planet laws';
+    byId('laws-link').hidden = isMystery;
+    byId('scene-title').textContent = isMystery ? 'Uncharted test field' : currentPlanet + ' test field';
+    byId('scene-stamp').textContent = isMystery ? 'UNCHARTED' : currentPlanet;
+  }
+  function setPlayback() {
+    byId('slow').setAttribute('aria-pressed',slow);
+    const pause = byId('pause');
+    pause.setAttribute('aria-pressed',paused);
+    pause.firstElementChild.dataset.icon = paused ? 'play' : 'pause';
+    pause.lastElementChild.textContent = paused ? 'Play' : 'Pause';
+    byId('running').textContent = paused ? 'PAUSED' : slow ? '0.25×' : 'LIVE';
+    Art.icons(pause);
+  }
+  byId('slow').onclick = () => { slow = !slow; setPlayback(); };
+  byId('pause').onclick = () => { paused = !paused; setPlayback(); };
+  byId('reset').onclick = () => { resetWorlds(); say('Experiment reset.'); };
+  byId('compare').onchange = event => setCompare(event.target.checked);
+  byId('compare-planet').onchange = () => { resetWorlds(); updateSecond(); };
+  byId('maths').onchange = event => { maths = event.target.checked; syncField(); };
+  byId('tools').onclick = event => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (action) runTool(action);
+  };
+  function runTool(action) {
+    const sample = byId('drop-sample').value;
+    const message = world.action(action,sample);
+    if (!message) return;
+    if (comparison) second.action(action,sample);
+    say(message);
+    if (!(action === 'chute' && !world.shape.chute) && !(action === 'jump' && world.down === false && message.startsWith('Land'))) tone(action);
+    if (assignment?.type === 'mystery') collectEvidence(action);
+  }
+  document.addEventListener('keydown',event => {
+    if (event.code === 'Space' && currentPage === 'lab' && !dialog.open &&
+        (event.target === document.body || event.target === canvas)) {
+      event.preventDefault(); runTool('jump');
+    }
+  });
+
+  function updateCreature(save = true) {
+    world.setCreature(creature); second.setCreature(creature);
+    progress.activeCreature = creature;
+    Art.sketch(drawing,creature,selectedPart);
+    if (save) persist();
+  }
+  function renderEditor() {
+    const assigned = Boolean(selectedPart && creature.parts[selectedPart]);
+    byId('part-adjust').hidden = !assigned;
+    byId('sketch-mode').textContent = assigned ? 'FIT ' + parts[selectedPart].name.toUpperCase() : 'DRAW MODE';
+    if (assigned) {
+      const size = creature.parts[selectedPart].size;
+      byId('part-size').value = size;
+      byId('part-size-label').textContent = parts[selectedPart].name + ' size';
+      byId('part-size-value').textContent = size.toFixed(1) + '×';
+      byId('part-effect').textContent = parts[selectedPart].effect;
+      rangeStyle(byId('part-size'));
+    }
+    for (const button of byId('part-picker').children) {
+      const id = button.dataset.part;
+      button.classList.toggle('installed',Boolean(creature.parts[id]));
+      button.setAttribute('aria-pressed', id === (selectedPart || 'draw'));
+    }
+    for (const button of byId('swatches').children) button.setAttribute('aria-pressed',button.dataset.ink === selectedInk);
+    byId('undo').disabled = !editorUndo.length && !creature.strokes.length;
+    byId('creature-count').textContent = progress.creatures.length + '/5';
+    Art.sketch(drawing,creature,selectedPart);
+  }
+  function bodyUndo() {
+    editorUndo.push({starter: creature.starter, strokes: creature.strokes.slice()});
+    if (editorUndo.length > 20) editorUndo.shift();
+  }
+  function sketchPoint(event) {
+    const box = drawing.getBoundingClientRect();
+    const scale = Math.min(box.width/300,box.height/200);
+    const x = (event.clientX-box.left-(box.width-300*scale)/2)/(300*scale);
+    const y = (event.clientY-box.top-(box.height-200*scale)/2)/(200*scale);
+    return [Number(clamp(x,0,1).toFixed(3)),Number(clamp(y,0,1).toFixed(3))];
+  }
+  drawing.addEventListener('pointerdown',event => {
+    if (pointer || event.button !== 0) return;
+    const point = sketchPoint(event);
+    if (!selectedPart && (creature.strokes.length >= 120 ||
+        creature.strokes.reduce((total,stroke) => total+stroke.points.length,0) >= 10000)) {
+      notify('Sketch limit reached. Undo a stroke or clear the body to keep drawing.');
+      return;
+    }
+    drawing.setPointerCapture(event.pointerId);
+    if (selectedPart) {
+      const part = creature.parts[selectedPart];
+      const nearby = Math.hypot(part.x-point[0],part.y-point[1]) < .19*part.size;
+      pointer = {id: event.pointerId, part, dx: nearby ? part.x-point[0] : 0, dy: nearby ? part.y-point[1] : 0};
+      movePointer(point);
+    } else {
+      bodyUndo();
+      creature.starter = false;
+      const stroke = {color:selectedInk,points:[point]};
+      creature.strokes.push(stroke);
+      pointer = {id:event.pointerId,stroke};
+      Art.sketch(drawing,creature,selectedPart);
+    }
+  });
+  function movePointer(point) {
+    if (pointer.part) {
+      pointer.part.x = clamp(point[0]+pointer.dx,.02,.98);
+      pointer.part.y = clamp(point[1]+pointer.dy,.02,.98);
+    } else {
+      const points = pointer.stroke.points;
+      const last = points.at(-1);
+      if (points.length < 700 && Math.hypot(point[0]-last[0],point[1]-last[1]) > .003) points.push(point);
+    }
+    Art.sketch(drawing,creature,selectedPart);
+  }
+  drawing.addEventListener('pointermove',event => {
+    if (pointer?.id === event.pointerId) movePointer(sketchPoint(event));
+  });
+  function finishPointer(event) {
+    if (pointer?.id !== event.pointerId) return;
+    if (event.type === 'pointerup') movePointer(sketchPoint(event));
+    pointer = null;
+    updateCreature();
+    renderEditor();
+    if (creature.strokes.length) handleEvent({type:'draw'});
+  }
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) drawing.addEventListener(event,finishPointer);
+  drawing.addEventListener('keydown',event => {
+    if (!selectedPart) return;
+    const directions = {ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,-.03],ArrowDown:[0,.03]};
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const part = creature.parts[selectedPart];
+    part.x = clamp(part.x+direction[0],.02,.98);
+    part.y = clamp(part.y+direction[1],.02,.98);
+    updateCreature();
+  });
+  byId('clear').onclick = () => {
+    bodyUndo(); creature.starter = false; creature.strokes = []; selectedPart = null; updateCreature(); renderEditor();
+  };
+  byId('undo').onclick = () => {
+    const saved = editorUndo.pop();
+    if (saved) Object.assign(creature,saved);
+    else creature.strokes.pop();
+    updateCreature(); renderEditor();
+  };
+  byId('part-picker').innerHTML = '<button type="button" data-part="draw">' + icon('pencil') + '<span>Draw</span></button>' +
+    Object.entries(parts).map(([id,part])=>'<button type="button" data-part="' + id + '">' + icon(id) + '<span>' + part.name + '</span></button>').join('');
+  byId('part-picker').onclick = event => {
+    const id = event.target.closest('[data-part]')?.dataset.part;
+    if (!id) return;
+    selectedPart = id === 'draw' ? null : id;
+    if (selectedPart && !creature.parts[id]) {
+      const {x,y} = parts[id];
+      creature.parts[id] = {x,y,size:1};
+      updateCreature();
+      handleEvent({type:'attach', part:id});
+    }
+    renderEditor();
+  };
+  byId('part-size').oninput = event => {
+    creature.parts[selectedPart].size = Number(event.target.value);
+    updateCreature(); renderEditor();
+  };
+  byId('remove-part').onclick = () => {
+    delete creature.parts[selectedPart];
+    selectedPart = null;
+    updateCreature(); renderEditor();
+  };
+  byId('swatches').innerHTML = inks.map(ink=>'<button type="button" data-ink="' + ink.color +
+    '" style="--swatch:' + ink.color + '" aria-label="' + ink.name + ' ink" title="' + ink.name + ' ink"></button>').join('');
+  byId('swatches').onclick = event => {
+    const color = event.target.closest('[data-ink]')?.dataset.ink;
+    if (color) { selectedInk = color; selectedPart = null; renderEditor(); }
+  };
+  byId('laws-link').onclick = () => {
+    byId('laws-title').focus({preventScroll:true});
+    byId('laws-panel').scrollIntoView({block:'start'});
+  };
+  byId('laws-return').onclick = () => {
+    byId('test-field').scrollIntoView({block:'start'});
+    byId('reset').focus({preventScroll:true});
+  };
+  byId('build-link').onclick = () => {
+    byId('workshop-title').focus({preventScroll:true});
+    byId('workshop').scrollIntoView({block:'start'});
+  };
+  byId('back-field').onclick = () => {
+    byId('build-link').focus({preventScroll:true}); window.scrollTo({top:0});
+  };
+  new ResizeObserver(()=>Art.sketch(drawing,creature,selectedPart)).observe(drawing);
+
+  function saveEntry(kind) {
+    const isCreature = kind === 'creatures';
+    const list = progress[kind];
+    const defaultName = isCreature ? creature.name : currentPlanet;
+    openDialog('Save ' + (isCreature ? 'creature' : 'planet'),
+      '<form class="dialog-form"><label>Name<input name="name" type="text" required maxlength="32" value="' + html(defaultName) +
+      '"></label><p class="muted">' + (isCreature ? list.length + ' / 5 slots used. ' : '') +
+      'Use an existing name to replace that save.</p><button class="button solid">Save</button></form>');
+    dialog.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const name = event.currentTarget.elements.name.value.trim();
+      if (!name) { notify('Enter a name first.'); return; }
+      const existing = list.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+      if (isCreature && list.length >= 5 && existing === -1) {
+        notify('All five creature slots are in use. Replace an existing name or delete a save.');
+        return;
+      }
+      if (isCreature) creature.name = name;
+      const entry = {id: list[existing]?.id || ('saved-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),name,
+        data: clone(isCreature ? creature : world.planet)};
+      if (existing < 0) list.push(entry);
+      else list[existing] = entry;
+      const saved = persist();
+      dialog.close(); renderLaws(); renderEditor();
+      if (saved) notify(name + ' saved on this device.');
+    };
+  }
+  function listEntries(kind) {
+    const isCreature = kind === 'creatures';
+    const list = progress[kind];
+    openDialog(isCreature ? 'My creatures' : 'My planets', list.length ?
+      '<ul class="dialog-list">' + list.map((item,i) => '<li><span><strong>' + html(item.name) +
+      '</strong></span><button type="button" class="button outline" data-load="' + i + '">Load</button>' +
+      '<button type="button" class="text-button" data-delete="' + i + '" aria-label="Delete ' + html(item.name) +
+      '">Delete</button></li>').join('') + '</ul>' : '<p class="muted">No saved ' + kind + ' yet.</p>');
+    byId('dialog-body').onclick = event => {
+      const target = event.target.closest('[data-load],[data-delete]');
+      if (!target) return;
+      const item = list[Number(target.dataset.load ?? target.dataset.delete)];
+      if ('load' in target.dataset) {
+        if (isCreature) {
+          creature = clone(item.data); selectedPart = null; editorUndo = [];
+          updateCreature(); renderEditor(); resetWorlds();
+        } else setPlanet(item.name,item.data);
+        dialog.close();
+        notify(item.name + ' loaded.');
+      } else {
+        openDialog('Delete ' + item.name + '?',
+          '<div class="assignment-actions"><button type="button" class="button solid" id="confirm-delete">Delete save</button>' +
+          '<button type="button" class="button outline" id="cancel-delete">Keep save</button></div>');
+        byId('cancel-delete').onclick = () => listEntries(kind);
+        byId('confirm-delete').onclick = () => {
+          list.splice(list.indexOf(item),1);
+          if (!isCreature && byId('compare-planet').value === item.id) {
+            byId('compare-planet').value = 'Earth'; updateSecond();
+          }
+          persist(); renderLaws(); renderEditor(); listEntries(kind);
+        };
+      }
+    };
+  }
+  byId('save-creature').onclick = () => saveEntry('creatures');
+  byId('saved-creatures').onclick = () => listEntries('creatures');
+  byId('save-planet').onclick = () => saveEntry('planets');
+  byId('saved-planets').onclick = () => listEntries('planets');
+
+  function showReadings() {
+    const speed = simulation => Math.hypot(simulation.vx,simulation.vy).toFixed(1);
+    const height = simulation => Math.max(0,simulation.y).toFixed(1);
+    byId('telemetry').innerHTML = comparison ?
+      '<span>A · <b>' + height(world) + '</b> m · <b>' + speed(world) + '</b> m/s</span>' +
+      '<span>B · <b>' + height(second) + '</b> m · <b>' + speed(second) + '</b> m/s</span>' :
+      '<span>HEIGHT <b>' + height(world) + ' m</b></span><span>SPEED <b>' +
+      speed(world) + ' m/s</b></span><span>TIME <b>' + world.time.toFixed(1) + ' s</b></span>';
+    if (!maths || assignment?.type === 'mystery') return;
+    const p = world.planet;
+    const values = [
+      [world.shape.mass.toFixed(2)+' kg · mass','The body and attached parts add up.'],
+      [(p.gravity*world.shape.mass).toFixed(1)+' N · weight','Weight equals mass × gravity.'],
+      [Physics.density(p).toFixed(3)+' kg/m³ · air','¹ The slider sets density at 15 °C. Cold air is denser at equal pressure.'],
+      [world.drag.toFixed(2)+' N · drag','Drag opposes motion relative to the air.'],
+      [world.lift.toFixed(2)+' N · wing lift','Moving air over larger wings produces more upward force.'],
+      [p.air ? Physics.soundSpeed(p.temp).toFixed(1)+' m/s · sound' : 'No sound propagation','Sound travels as pressure waves through matter.'],
+      [(world.ax).toFixed(2)+' m/s² · horizontal acceleration','Net horizontal force divided by mass.'],
+      [(world.ay).toFixed(2)+' m/s² · vertical acceleration','Upward is positive. On the ground the surface supports the creature.'],
+      [('0'+Math.floor(world.hour%p.day)).slice(-2)+':'+('0'+Math.floor(((world.hour%p.day)%1)*60)).slice(-2)+' · local hour','One test second advances the daylight clock by one hour.']
+    ];
+    if (!byId('math-panel').firstChild) byId('math-panel').innerHTML = '<h2>Show the maths</h2><dl class="math-values"></dl>';
+    byId('math-panel').querySelector('dl').innerHTML = values.map(([label,meaning]) =>
+      '<div><dt>' + label + '</dt><dd>' + meaning + '</dd></div>').join('');
+  }
+  byId('model-notes').onclick = () => openDialog('Model notes',
+    '<ul class="model-list"><li>Positions are in metres, time in seconds, mass in kilograms, and force in newtons. Gravity is constant across each small test field.</li>' +
+    '<li>Earth, Moon, Mars and Jupiter use representative surface or cloud-top gravity. Other preset conditions are playable samples. The gas behaves like air on each world. The Moon day is shortened, and Jupiter has a fictional solid platform.</li>' +
+    '<li>Air density is specified at 15 °C. The model adjusts it with absolute temperature at fixed pressure within each preset. Drag grows with area and relative airspeed squared. Wings give upward lift from horizontal airflow. Real wings also depend on angle, shape and stall.</li>' +
+    '<li>Ground resistance uses a single coefficient for static and sliding friction. The sketch and parts are drawn to scale together, while collisions treat the creature as one point at foot level.</li>' +
+    '<li>The water cup is modelled at standard pressure with immediate freezing at 0 °C and boiling at 100 °C. Vapour uses simplified buoyancy and dispersal. Real phase changes depend on pressure, energy and time.</li>' +
+    '<li>Sound ripples are slowed down so you can see them. The evidence receiver models air as an ideal gas, with no absorption or wind along its short calibrated path.</li>' +
+    '<li>The daylight clock advances one local hour per simulation second. Daylight does not heat or cool the planet. Tail stability and eyesight use simplified models.</li></ul>');
+
+  function cameraStep(view, simulation, dt, ppm, height) {
+    view.ppm = ppm;
+    const follow = 1-Math.exp(-7*dt);
+    const maxY = height*.57/ppm;
+    view.x += (simulation.x-view.x) * follow;
+    view.y += (Math.max(0,simulation.y-maxY)-view.y) * follow;
+  }
+  let lastFrame = performance.now();
+  let lastReadings = -1;
+  let accumulator = 0;
+  const timestep = 1/120;
+  function animate(now) {
+    const dt = clamp((now-lastFrame)/1000,0,.045);
+    lastFrame = now;
+    if (currentPage === 'lab') {
+      if (!paused) {
+        accumulator += dt * (slow ? .25 : 1);
+        while (accumulator >= timestep) {
+          world.update(timestep);
+          if (comparison) second.update(timestep);
+          accumulator -= timestep;
+        }
+        measureDay();
+      }
+      const sceneWidth = comparison ? Math.min(canvas.clientWidth,compareCanvas.clientWidth) : canvas.clientWidth;
+      const sceneHeight = canvas.clientHeight;
+      const ppm = Math.max(1,Math.min(sceneWidth*.16,sceneHeight*.148));
+      cameraStep(firstCamera,world,dt,ppm,sceneHeight);
+      const showDial = assignment?.type === 'mystery' && (assignment.dayStart !== null ||
+        Boolean(assignment.drafts.day || assignment.notes.notes.day));
+      Art.world(canvas,world,firstCamera,byId('scale').firstElementChild,showDial);
+      if (comparison) {
+        cameraStep(secondCamera,second,dt,ppm,sceneHeight);
+        Art.world(compareCanvas,second,secondCamera,byId('scale-b').firstElementChild);
+      }
+      if (now-lastReadings > 95) { showReadings(); lastReadings = now; }
+    }
+    requestAnimationFrame(animate);
+  }
+
+
+  const {chapters, discoveries, mysteries} = Expeditions;
+  const records = [
+    {id:'jump', name:'Longest jump', unit:'m', description:'Horizontal distance between takeoff and landing.'},
+    {id:'fall', name:'Slowest fall', unit:'m/s', description:'Average speed from the peak to touchdown after falling at least 2 m.'},
+    {id:'slide', name:'Farthest slide', unit:'m', description:'Distance from a ground push to a full stop.'}
+  ];
+
+  function reportTrial(event) {
+    let reading;
+    const n = value => value.toFixed(1);
+    if (event.type === 'land') {
+      reading = 'Flight: ' + n(event.distance) + ' m along, ' + n(event.max) + ' m peak, ' + n(event.speed) + ' m/s at touchdown.';
+      if (event.chuteDistance > .1) reading += ' Canopy: ' + n(event.chuteDistance) + ' m at ' + n(event.chuteSpeed) + ' m/s.';
+      else if (assignment?.entry.id === '2-5') reading += ' Total turn: ' + Math.round(event.rotations*180/Math.PI) + '°.';
+      else if (event.wingLift >= .1) reading += ' Peak lift: ' + n(event.wingLift) + ' N.';
+    } else if (event.type === 'impact') {
+      reading = (event.sample === 'paper' ? 'Paper: ' : 'Ball: ') + event.duration.toFixed(2) + ' s to impact, ' + n(event.speed) + ' m/s, drift ' + event.drift.toFixed(2) + ' m.';
+    } else if (event.type === 'slide') {
+      reading = 'Stopped after ' + n(event.distance) + ' m in ' + n(event.duration) + ' s.';
+    } else if (event.type === 'float') {
+      reading = 'After 2 s, the ' + event.sample + ' is still at 5 m.';
+    } else if (event.type === 'track') {
+      reading = 'Eyes picked up a sample ' + n(event.distance) + ' m away.';
+    } else if (event.type === 'dayCycle' && assignment?.entry.id === '3-5') {
+      reading = 'Full daylight cycle observed at ' + n(event.planet.day) + ' h.';
+    }
+    if (!reading || (event.type === 'track' && assignment?.entry.id !== '2-6')) return;
+    if (!comparison) { say(reading); return; }
+    const label = event.comparisonName ? 'B' : 'A';
+    fieldResults[label] = label + ' · ' + reading;
+    say([fieldResults.A,fieldResults.B].filter(Boolean).join('  |  '),true);
+  }
+  function handleEvent(event) {
+    reportTrial(event);
+    if (!event.comparisonName && (event.type === 'land' || event.type === 'impact')) tone(event.type,event.planet);
+    let changed = false;
+    const found = discoveries.filter(discovery => !progress.discoveries[discovery.id] && discovery.check(event));
+    for (const discovery of found) {
+      progress.discoveries[discovery.id] = true;
+      changed = true;
+    }
+    if (found.length) notify('Journal added ' + (found.length === 1 ? found[0].name : found.length + ' discoveries') + '.');
+
+    if (event.type === 'slide' && event.fromRest && event.distance >= .1) changed = updateRecord('slide',event.distance,event) || changed;
+    if (event.type === 'land') {
+      if (event.kind === 'jump' && !event.assisted) changed = updateRecord('jump',event.distance,event) || changed;
+      if (event.max >= 2 && event.descent > 0) changed = updateRecord('fall',event.max/event.descent,event,true) || changed;
+    }
+    if (assignment?.type === 'mission' && !assignment.complete &&
+        ['land','float','impact','pour','ripple','shout','slide','track','dayCycle'].includes(event.type)) {
+      const previous = assignment.events.at(-1);
+      if (event.type !== 'ripple' || previous?.type !== 'ripple' || JSON.stringify(previous.planet) !== JSON.stringify(event.planet)) {
+        assignment.events.push(event);
+        if (assignment.events.length > 300) assignment.events.shift();
+      }
+      if (assignment.entry.check(assignment.events)) {
+        assignment.complete = true;
+        progress.missions[assignment.entry.id] = true;
+        changed = true;
+        notify('Mission complete · ' + assignment.entry.name);
+      }
+      renderAssignment();
+    }
+    if (changed) persist();
+  }
+  function updateRecord(id, value, event, lowerWins = false) {
+    const existing = progress.records[id];
+    if (!Number.isFinite(value) || value <= 0 || (existing && (lowerWins ? value >= existing.value : value <= existing.value))) return false;
+    progress.records[id] = {value, planet: assignment?.type === 'mystery' ? 'Uncharted world' : (event.comparisonName || currentPlanet), creature: creature.name};
+    return true;
+  }
+
+  function modeHeader(title, subtitle, action = '') {
+    return '<div class="heading mode-heading"><div><h1>' + title + '<span>.</span></h1><p>' + subtitle + '</p></div>' + action + '</div>';
+  }
+  function renderMode(page) {
+    const section = byId('mode-page');
+    if (page === 'missions') {
+      const count = chapters.reduce((total,chapter)=>total+chapter.missions.filter(m=>progress.missions[m.id]).length,0);
+      section.innerHTML = modeHeader('Missions',count + ' of 24 trials completed') + chapters.map((chapter,i) => {
+        const done = chapter.missions.filter(m=>progress.missions[m.id]).length;
+        const active = assignment?.type === 'mission' && chapter.missions.some(m=>m.id === assignment.entry.id);
+        const firstUnfinished = chapters.findIndex(c=>c.missions.some(m=>!progress.missions[m.id]));
+        return '<details class="chapter"' + (active || i === firstUnfinished ? ' open':'') + '><summary><span class="chapter-index">CHAPTER ' +
+          (i+1) + '</span><h2>' + chapter.title + '</h2><span class="chapter-progress">' + done + '/6</span></summary><ul class="mission-list">' +
+          chapter.missions.map(m=>'<li><div><h3>' + m.name + '</h3><p>' + m.goal + '</p></div><button class="button outline" type="button" data-mission="' +
+          m.id + '">' + (assignment?.entry.id === m.id ? 'Resume' : progress.missions[m.id] ? 'Replay' : 'Start') + '</button></li>').join('') + '</ul></details>';
+      }).join('');
+    } else if (page === 'journal') {
+      const count = discoveries.filter(d=>progress.discoveries[d.id]).length;
+      section.innerHTML = modeHeader('Field journal',count + ' of 30 discoveries logged') + '<ul class="journal-list">' +
+        discoveries.map(d => {
+          const found = progress.discoveries[d.id];
+          return '<li' + (found ? ' class="unlocked"' : '') + '><h3>' + (found ? d.name : 'Clue ' + d.id) + '</h3><p>' +
+            (found ? d.note : d.clue) + '</p></li>';
+        }).join('') + '</ul>';
+    } else if (page === 'records') {
+      section.innerHTML = modeHeader('Records','Personal bests from the test field') + '<ul class="record-list">' +
+        records.map(record=>{
+          const value = progress.records[record.id];
+          return '<li><div><h2>' + record.name + '</h2><p class="muted">' + record.description +
+            '</p>' + (value ? '<p class="muted">' + html(value.creature) + ' · ' + html(value.planet) + '</p>' : '') +
+            '</div><strong>' + (value ? value.value.toFixed(2) + ' ' + record.unit : '—') + '</strong></li>';
+        }).join('') + '</ul>';
+    } else {
+      const count = mysteries.filter(m=>progress.mysteries[m.id]?.solved).length;
+      section.innerHTML = modeHeader('Mystery planets',count + ' of 8 worlds charted',
+        '<button class="button solid" type="button" id="make-mystery">' + icon('link') + ' Make a mystery</button>') +
+        '<div class="mystery-list">' + mysteries.map(m=>'<article class="mystery-entry"><div><span class="chapter-index">SITE ' + m.id +
+        '</span><h2>' + m.name + '</h2>' + (progress.mysteries[m.id]?.solved ? '<span class="mark">CHARTED</span>' : '') +
+        '</div><button type="button" class="button outline" data-mystery="' + m.id + '">' +
+        (assignment?.entry.id === m.id ? 'Resume' : 'Investigate') + '</button></article>').join('') + '</div>';
+    }
+    Art.icons(section);
+  }
+  byId('mode-page').onclick = event => {
+    const mission = event.target.closest('[data-mission]')?.dataset.mission;
+    const mystery = event.target.closest('[data-mystery]')?.dataset.mystery;
+    if (mission) {
+      if (assignment?.entry.id !== mission) startMission(chapters.flatMap(chapter=>chapter.missions).find(m=>m.id===mission));
+      else selectPage('lab');
+    }
+    if (mystery) {
+      if (assignment?.entry.id !== mystery) startMystery(mysteries.find(entry=>entry.id===mystery));
+      else selectPage('lab');
+    }
+    if (event.target.closest('#make-mystery')) makeMystery();
+  };
+
+  function leaveAssignment(keepHash = false) {
+    const wasMystery = assignment?.type === 'mystery';
+    assignment = null;
+    if (wasMystery) {
+      setPlanet('Mars',planets.Mars);
+      if (!keepHash && location.hash.startsWith('#m=')) {
+        const home = new URL(location.href);
+        home.hash = '';
+        history.replaceState(null,'',home.href);
+      }
+    }
+    renderAssignment();
+    syncField();
+  }
+  function startMission(entry) {
+    leaveAssignment();
+    assignment = {type:'mission',entry,events:[],complete:false};
+    paused = false; slow = false;
+    resetWorlds();
+    setPlayback();
+    selectPage('lab'); renderAssignment(); syncField();
+    say('The trial log keeps finished tests when you change planets or reset the field.');
+  }
+  function renderAssignment() {
+    const panel = byId('assignment');
+    panel.hidden = !assignment;
+    if (!assignment) return;
+    const { type, entry, complete } = assignment;
+    const progressText = type === 'mission' ?
+      (complete ? '<span class="mark">COMPLETE</span>' :
+        '<span class="mark">' + assignment.events.length + ' observation' + (assignment.events.length === 1 ? '' : 's') + '</span>') : '';
+    panel.innerHTML = '<div><h2>' + html(entry.name) + '</h2><p>' +
+      (type === 'mission' ? entry.goal : html(entry.message || 'Run tests, save observations, then state the six hidden laws.')) +
+      '</p></div><div class="assignment-actions">' + progressText +
+      '<button type="button" class="text-button" id="back-mode">Back to ' + (type === 'mission' ? 'missions' : 'mysteries') + '</button></div>';
+    byId('back-mode').onclick = () => selectPage(type === 'mission' ? 'missions' : 'mysteries');
+  }
+
+  function startMystery(entry) {
+    leaveAssignment(entry.shared);
+    setCompare(false);
+    const notes = progress.mysteries[entry.id] ||= {notes:{},solved:false,guesses:{}};
+    assignment = { type:'mystery',entry,notes,drafts:{},dayStart:null,answering:false,feedback:'' };
+    paused = false; slow = false;
+    setPlayback();
+    setPlanet(entry.name,{...entry.planet,look:'mystery'});
+    selectPage('lab'); renderAssignment(); renderMysteryControls();
+    say('Use the field tools, then save the instrument readings you collect.');
+  }
+  function collectEvidence(action) {
+    const readings = Expeditions.measurements(action,world.planet);
+    if (!Object.keys(readings).length) return;
+    Object.assign(assignment.drafts,readings);
+    renderMysteryControls();
+  }
+  function measureDay() {
+    if (assignment?.type !== 'mystery' || assignment.dayStart === null) return;
+    const elapsed = world.time-assignment.dayStart;
+    if (elapsed >= 2) {
+      const hours = 2;
+      assignment.drafts.day = Expeditions.dayReading(hours/world.planet.day*360,hours);
+      assignment.dayStart = null;
+      renderMysteryControls();
+    }
+  }
+  function renderMysteryControls() {
+    const a = assignment;
+    if (a?.type !== 'mystery') return;
+    const section = byId('mystery-controls');
+    const count = Object.keys(a.notes.notes).length;
+    const hint = a.notes.solved ? 'The laws match your readings.' : count + ' / 6 readings saved';
+    section.innerHTML = '<p class="muted">' + hint + '</p><ul class="evidence-list">' +
+      laws.map(law => {
+        const key = law.id;
+        const draft = a.drafts[key];
+        const note = a.notes.notes[key];
+        return '<li><b>' + law.name.replace('¹','') + '</b><div>' + html(note || draft || Expeditions.tests[key]) +
+          (draft && !note ? '<br><button type="button" class="text-button" data-note="' + key + '">Save reading</button>' : '') + '</div></li>';
+      }).join('') + '</ul><div class="mystery-actions">' +
+      '<button type="button" class="button outline" id="day-test"' + (a.dayStart !== null ? ' disabled' : '') + '>' +
+      (a.dayStart !== null ? 'Dial running…' : 'Start daylight dial') + '</button>' +
+      '<button type="button" class="button solid" id="state-laws"' + (count < 6 ? ' disabled' : '') + '>' +
+      (a.notes.solved ? 'View answers' : 'State the laws') + '</button></div>' +
+      (a.answering ? answerForm(a) : '');
+    byId('day-test').onclick = () => {
+      a.dayStart = world.time;
+      if (paused) { paused = false; setPlayback(); }
+      say('The daylight dial is timing a two-hour advance.');
+      renderMysteryControls();
+    };
+    byId('state-laws').onclick = () => { a.answering = !a.answering; renderMysteryControls(); };
+    for (const button of section.querySelectorAll('[data-note]')) button.onclick = () => {
+      const key = button.dataset.note;
+      a.notes.notes[key] = a.drafts[key];
+      persist(); renderMysteryControls();
+    };
+    const answer = section.querySelector('form');
+    if (!answer) return;
+    answer.onchange = event => {
+      a.notes.guesses[event.target.name] = Number(event.target.value);
+      persist();
+    };
+    answer.onsubmit = event => {
+      event.preventDefault();
+      const guesses = new FormData(answer);
+      const mismatches = laws.filter(law => Number(guesses.get(law.id)) !== a.entry.planet[law.id]);
+      if (!mismatches.length) {
+        a.notes.solved = true;
+        a.feedback = 'All six laws match your evidence.';
+        notify('World charted · ' + a.entry.name);
+      } else {
+        a.feedback = 'Recheck ' + mismatches.map(law=>law.name.toLowerCase().replace('¹','')).join(', ') + '.';
+      }
+      persist();
+      renderMysteryControls();
+    };
+  }
+  function answerForm(a) {
+    return '<form class="answers">' + laws.map(law => {
+      const value = a.entry.planet[law.id];
+      return '<label>' + law.name.replace('¹','') + '<select name="' + law.id + '" required' + (a.notes.solved ? ' disabled' : '') +
+        '><option value="">Choose</option>' + Expeditions.choices(law,value,a.entry.id).map(option =>
+          '<option value="' + option + '"' + ((a.notes.solved ? value : a.notes.guesses[law.id]) === option ? ' selected' : '') +
+          '>' + format(law,option) + '</option>').join('') + '</select></label>';
+    }).join('') + (a.notes.solved ? '' : '<button type="submit" class="button solid">Check answers</button>') +
+      '<p class="answer-feedback" role="status">' + html(a.feedback) + '</p></form>';
+  }
+
+  function makeMystery() {
+    const baseline = assignment?.type === 'mystery' ? planets.Mars : world.planet;
+    const settings = laws.map(law => '<label>' + law.name.replace('¹','') + (law.unit ? ' ('+law.unit+')' : '') +
+      '<input type="number" name="' + law.id + '" min="' + law.min + '" max="' + law.max + '" step="' + law.step +
+      '" value="' + baseline[law.id] + '" required></label>').join('');
+    openDialog('Make a mystery','<form class="dialog-form"><label>Planet name<input type="text" name="name" maxlength="32" required placeholder="Uncharted world"></label>' +
+      '<label>Message <textarea name="message" maxlength="180" rows="2" placeholder="A note for the explorer"></textarea></label>' +
+      '<div class="share-settings">' + settings + '</div><p class="muted">Vacuum mysteries use zero wind. The link carries the laws and your message. The explorer brings their own creature.</p>' +
+      '<button type="submit" class="button solid">Create link</button></form>');
+    dialog.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const values = new FormData(event.currentTarget);
+      const planet = Physics.normalizeLaws(Object.fromEntries(values));
+      if (!planet.air) planet.wind = 0;
+      const name = values.get('name').trim() || 'Shared world';
+      const code = Expeditions.shareCode({v:1,name,message:values.get('message').trim(),planet});
+      const link = new URL(location.href);
+      link.hash = 'm='+code;
+      const localFile = link.protocol === 'file:';
+      openDialog('Mystery link','<div class="dialog-form">' + (localFile ?
+        '<p class="muted">Open the hosted game to make a link other explorers can use.</p>' :
+        '<label>Link<input class="share-link" type="text" readonly value="' + html(link.href) +
+        '"></label>') + '<div class="assignment-actions">' + (localFile ? '' :
+        '<button type="button" class="button solid" id="copy-link">' + icon('link') + ' Copy link</button>') +
+        '<button class="button outline" type="button" id="try-link">Try mystery</button></div></div>');
+      const copyButton = byId('copy-link');
+      if (copyButton) copyButton.onclick = async () => {
+        const input = dialog.querySelector('input');
+        try { await navigator.clipboard.writeText(input.value); notify('Mystery link copied.'); }
+        catch {
+          input.focus(); input.select();
+          if (document.execCommand('copy')) notify('Mystery link copied.');
+          else notify('The link is selected and ready to copy.');
+        }
+      };
+      byId('try-link').onclick = () => {
+        dialog.close();
+        if (location.hash === link.hash) openShared();
+        else location.hash = link.hash;
+      };
+    };
+  }
+  function openShared() {
+    const hasMystery = location.hash.startsWith('#m=');
+    const entry = hasMystery ? Expeditions.decodeShare(location.hash.slice(3)) : null;
+    if (entry) startMystery(entry);
+    else {
+      if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
+      if (hasMystery) notify('This mystery link is incomplete or invalid.');
+    }
+  }
+
+  makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); Art.icons();
+  window.addEventListener('hashchange',openShared);
+  openShared();
+  requestAnimationFrame(animate);
+})();
+  </script>
+</body>
+</html>
