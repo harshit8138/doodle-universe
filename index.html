@@ -43,6 +43,7 @@ button { background: transparent; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, canvas:focus-visible {
   outline: 3px solid #9c502d; outline-offset: 3px;
 }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 button:disabled { cursor: default; opacity: .53; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
@@ -414,6 +415,56 @@ dialog::backdrop { background: #29231cb0; }
   .first-tour .small-button { min-height: 30px; }
   .heading .quiz-link { min-height: 35px; padding-block: 4px; }
 }
+
+.recovery-link { flex-shrink: 0; }
+.recovery-heading { align-items: flex-end; flex-wrap: wrap; gap: 9px 15px; }
+.recovery-sheet { min-width: 0; background: var(--paper-light); border: 1px solid var(--ink); box-shadow: 4px 4px 0 #34291f20; }
+.recovery-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 14px; border-bottom: 1px solid var(--ink); padding: 0 12px; }
+.recovery-site-control { display: flex; align-items: center; gap: 7px; margin-block: 6px; font-size: 13px; }
+.recovery-steps { display: flex; gap: 12px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.recovery-steps li { padding: 10px 3px 8px; border-bottom: 3px solid transparent; font: 700 13px/1.25 var(--sans); color: var(--muted); }
+.recovery-steps li.done { color: var(--sage); }
+.recovery-steps li[aria-current] { border-color: var(--rust); color: var(--rust-dark); }
+.recovery-layout { display: grid; grid-template-columns: minmax(270px,.85fr) minmax(0,1.85fr); }
+.recovery-controls { min-width: 0; padding: 20px; border-right: 1px solid var(--ink); }
+.recovery-controls h2, .recovery-log h2 { font: bold clamp(25px,3vw,34px)/1.05 var(--serif); letter-spacing: -.035em; }
+.recovery-controls p { margin: 9px 0 14px; line-height: 1.5; }
+.recovery-canopy { min-width: 0; margin: 9px 0 13px; padding: 6px 9px 9px; border: 1px solid var(--rule); }
+.recovery-canopy legend, .recovery-aim label { font-weight: 700; }
+.recovery-canopy label { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 2px 0; }
+.recovery-canopy input { accent-color: var(--rust); }
+.recovery-aim { margin-bottom: 16px; }
+.recovery-aim label { display: flex; justify-content: space-between; gap: 7px; }
+.recovery-range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.recovery-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.recovery-instrument { min-width: 0; background: #f5ebd8; }
+.recovery-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; padding: 9px 10px; align-items: center; font-size: 12px; }
+.recovery-caption strong { font: bold 20px var(--serif); }
+.recovery-caption span { flex: 1; color: var(--muted); font-family: var(--mono); text-align: right; }
+.recovery-plot { display: block; width: 100%; height: clamp(175px,27vw,300px); border-block: 1px solid var(--rule); }
+.recovery-result { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; padding: 10px 12px; min-height: 52px; }
+.recovery-message { flex: 1 1 280px; line-height: 1.4; }
+.recovery-message:empty { display: none; }
+.recovery-log { padding: 12px; border-top: 1px solid var(--ink); }
+.recovery-log h2 { margin-bottom: 8px; }
+.recovery-log table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.recovery-log th, .recovery-log td { padding: 6px 7px; text-align: left; border-bottom: 1px solid var(--rule); }
+.recovery-log thead th { color: var(--muted); }
+.recovery-log td:nth-child(2), .recovery-log td:nth-child(3) { white-space: nowrap; }
+.recovery-closure { margin-top: 10px; padding: 8px 10px; border-left: 4px solid var(--sage); background: #e8eddb; line-height: 1.5; }
+@media (max-width: 700px) {
+  .recovery-layout { grid-template-columns: minmax(0,1fr); }
+  .recovery-controls { border-right: 0; border-bottom: 1px solid var(--rule); padding: 13px; }
+  .recovery-plot { height: clamp(177px,48vw,270px); }
+}
+@media (max-width: 430px) {
+  .heading .recovery-link { min-height: 35px; padding-block: 4px; }
+  .recovery-header { padding-inline: 6px; }
+  .recovery-steps { gap: 5px; }
+  .recovery-steps li { font-size: 12px; }
+  .recovery-log { padding: 7px; }
+  .recovery-log th,.recovery-log td { padding: 4px; }
+}
   </style>
 </head>
 <body>
@@ -438,7 +489,8 @@ dialog::backdrop { background: #29231cb0; }
           <h1>Planet Lab<span>.</span></h1>
           <p>Build a creature. Change the laws. See what happens.</p>
         </div>
-        <div class="heading-actions"><a class="button outline bench-link" id="bench-link" href="#bench"><span data-icon="drop"></span> Drop bench</a>
+        <div class="heading-actions"><a class="button solid recovery-link" id="recovery-link" href="#recovery"><span data-icon="chute"></span> Weather drop</a>
+        <a class="button outline bench-link" id="bench-link" href="#bench"><span data-icon="drop"></span> Drop bench</a>
         <a class="button outline quiz-link" id="quiz-link" href="#quiz"><span data-icon="quiz"></span> Field quiz</a>
         <button type="button" class="button outline laws-link" id="laws-link"><span data-icon="sliders"></span> Planet laws <span aria-hidden="true" class="down-arrow">↓</span></button>
         <button type="button" class="button outline build-link" id="build-link"><span data-icon="pencil"></span> Creature Lab <span aria-hidden="true" class="down-arrow">↓</span></button></div>
@@ -544,6 +596,7 @@ dialog::backdrop { background: #29231cb0; }
     <section id="mode-page" hidden></section>
     <section id="bench-page" aria-labelledby="bench-title" hidden></section>
     <section id="quiz-page" aria-labelledby="quiz-title" hidden></section>
+    <section id="recovery-page" aria-labelledby="recovery-title" hidden></section>
     <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span>
       <div class="footer-links"><button type="button" id="quick-tour" class="text-button">Quick tour</button><button type="button" id="model-notes" class="text-button">Model notes</button></div>
       <span>Progress saved on this device</span></footer>
@@ -597,6 +650,8 @@ const Physics = (() => {
   function density(planet) { return planet.air * 288.15 / (planet.temp + 273.15); }
   function waterPhase(temp) { return temp <= 0 ? 'ice' : temp >= 100 ? 'vapour' : 'liquid'; }
   function soundSpeed(temp) { return 331.3 * Math.sqrt((temp + 273.15) / 273.15); }
+  // Effective drag area divided by mass, in m²/kg.
+  const dropDrag = {ball:.05,paper:1.15,recorder:.08};
   function geometry(creature) {
     const length = creature.strokes.reduce((total, stroke) => total + stroke.points.reduce((sum, point, i, points) =>
       i ? sum + Math.hypot(point[0] - points[i-1][0], point[1] - points[i-1][1]) : sum, 0), 0);
@@ -690,10 +745,11 @@ const Physics = (() => {
         default: return '';
       }
     }
-    dropSample(sample, height, horizontalSpeed = 0) {
-      const kind = sample === 'paper' ? 'paper' : 'ball';
-      const x = this.x + 1.9;
-      const object = {kind,x,y:height,vx:horizontalSpeed,vy:0,age:0,startX:x,startY:height,hits:0,trail:[]};
+    dropSample(sample, height, horizontalSpeed = 0, options = {}) {
+      const kind = Object.hasOwn(dropDrag,sample) ? sample : 'ball';
+      const x = options.x ?? this.x+1.9;
+      const canopy = kind==='recorder' && options.canopy===true;
+      const object = {kind,x,y:height,vx:horizontalSpeed,vy:0,age:0,startX:x,startY:height,hits:0,trail:[],canopy};
       this.addObject(object);
       this.report('drop',{sample:kind});
       return object;
@@ -809,9 +865,8 @@ const Physics = (() => {
         if (o.rest) continue;
         const oldX = o.x, oldY = o.y, oldVy = o.vy;
         const relativeX = o.vx-this.planet.wind;
-        // Each value combines drag coefficient × area / mass in square metres per kilogram.
-        const dragPerMass = {ball:.05,paper:1.15};
-        const factor = .5*rho*Math.hypot(relativeX,o.vy)*(dragPerMass[o.kind] ?? (o.phase === 'vapour' ? .9 : .18));
+        const areaPerMass = o.canopy ? 1.65 : dropDrag[o.kind] ?? (o.phase === 'vapour' ? .9 : .18);
+        const factor = .5*rho*Math.hypot(relativeX,o.vy)*areaPerMass;
         o.vx -= factor*relativeX*dt;
         const gravity = o.phase === 'vapour' ? this.planet.gravity*.05 : this.planet.gravity;
         o.vy -= (gravity + factor*o.vy)*dt;
@@ -838,7 +893,7 @@ const Physics = (() => {
         }
         o.vy *= -.44;
         o.vx *= .64;
-        o.rest = o.kind === 'paper' || o.vy < .4;
+        o.rest = o.kind !== 'ball' || o.vy < .4;
       } else {
         o.rest = true;
         if (o.phase === 'liquid') {
@@ -2035,10 +2090,25 @@ const FieldQuiz = (() => {
     const answered = Number.isSafeInteger(saved?.answered) && saved.answered>0 ? saved.answered : 0;
     const seen = Array.isArray(saved?.seen) ? [...new Set(saved.seen.filter(id=>Object.hasOwn(byId,id)))] : [];
     const earned = Array.isArray(saved?.earned) ? [...new Set(saved.earned.filter(mark=>Object.hasOwn(marks,mark)))] : [];
-    const pending = saved?.review;
-    const review = pending && Object.hasOwn(marks,pending.topic) && Number.isSafeInteger(pending.after)
-      ? {topic:pending.topic,after:Math.min(answered+1,pending.after)} : null;
-    return {seen,earned,review,answered,last:Object.hasOwn(byId,saved?.last)?saved.last:null};
+    const queued = Array.isArray(saved?.reviews) ? saved.reviews : saved?.review ? [saved.review] : [];
+    const reviews = [];
+    for (const item of queued) {
+      if (item && Object.hasOwn(marks,item.topic) && Number.isSafeInteger(item.after) &&
+        !reviews.some(review=>review.topic===item.topic)) {
+        reviews.push({topic:item.topic,after:Math.max(0,Math.min(answered+1,item.after))});
+      }
+    }
+    const id = saved?.current?.id;
+    let current = null;
+    if (Object.hasOwn(byId,id)) {
+      const options = byId[id].options.map(option=>option.id);
+      const order = saved.current.order;
+      const validOrder = Array.isArray(order) && order.length===options.length &&
+        options.every(option=>order.includes(option));
+      current = {id,order:validOrder?order:options,answer:options.includes(saved.current.answer)?saved.current.answer:''};
+      if (!seen.includes(id)) seen.push(id);
+    }
+    return {seen,earned,reviews,answered,current,last:current?.id ?? (Object.hasOwn(byId,saved?.last)?saved.last:null)};
   }
 
   function deal(state,random=Math.random) {
@@ -2048,14 +2118,15 @@ const FieldQuiz = (() => {
       fresh = cases.filter(question=>question.id!==state.last);
     }
     const last = byId[state.last];
-    const review = state.review;
     let pool = fresh;
-    if (review && state.answered>=review.after) {
+    for (const [index,review] of state.reviews.entries()) {
+      if (state.answered<review.after || last?.topic===review.topic) continue;
       const choices = fresh.filter(question=>question.topic===review.topic && question.id!==state.last);
       if (choices.length) {
         pool = choices;
-        state.review = null;
-      } else if (!fresh.some(question=>question.topic===review.topic)) state.review = null;
+        state.reviews.splice(index,1);
+        break;
+      }
     }
     if (pool===fresh && last) {
       const otherTopics = fresh.filter(question=>question.topic!==last.topic);
@@ -2191,7 +2262,9 @@ const FieldQuiz = (() => {
         return wrapper;
       }));
       for (const reading of readings) reading.textContent = '—';
-      answers.replaceChildren(...shuffled(question.options).map(option=>{
+      const choices = inDemo ? shuffled(question.options) :
+        state.current.order.map(id=>question.options.find(option=>option.id===id));
+      answers.replaceChildren(...choices.map(option=>{
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.answer = option.id;
@@ -2199,6 +2272,9 @@ const FieldQuiz = (() => {
         button.onclick = () => respond(option);
         return button;
       }));
+      if (!inDemo && state.current.answer) {
+        respond(question.options.find(option=>option.id===state.current.answer),true);
+      }
       showLog();
       if (focus) q('#quiz-question-title').focus({preventScroll:true});
     }
@@ -2209,18 +2285,21 @@ const FieldQuiz = (() => {
       }
     }
 
-    function respond(option) {
+    function respond(option, restoring = false) {
       if (answered) return;
       answered = true;
       const correct = question.correct===option.id;
       let earned = false;
-      if (!inDemo) {
+      if (!inDemo && !restoring) {
         state.answered++;
+        state.current.answer = option.id;
         if (correct && !state.earned.includes(question.topic)) {
           state.earned.push(question.topic);
           earned = true;
         }
-        if (!correct && !state.review) state.review = {topic:question.topic,after:state.answered+1};
+        if (!correct && !state.reviews.some(review=>review.topic===question.topic)) {
+          state.reviews.push({topic:question.topic,after:state.answered+1});
+        }
         persist();
       }
       for (const button of answers.children) {
@@ -2245,23 +2324,30 @@ const FieldQuiz = (() => {
       showNextActions();
       skip.hidden = true;
       showLog();
-      bringIntoView(feedback);
+      if (!restoring) bringIntoView(feedback);
     }
 
     function open(useDemo = false) {
       if (question && inDemo===useDemo) return;
       inDemo = useDemo;
-      question = inDemo ? demo : deal(state);
+      question = inDemo ? demo : state.current ? byId[state.current.id] : newQuestion();
       if (!inDemo) persist();
       present(false);
+    }
+
+    function newQuestion() {
+      const next = deal(state);
+      state.current = {id:next.id,order:shuffled(next.options).map(option=>option.id),answer:''};
+      return next;
     }
 
     function advance() {
       if (inDemo) {
         location.hash = 'quiz';
+        open(false);
         return;
       }
-      question = deal(state);
+      question = newQuestion();
       persist();
       present();
       if (root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start',behavior:'instant'});
@@ -2342,6 +2428,427 @@ const FieldQuiz = (() => {
   <script>
 'use strict';
 
+const Recovery = (() => {
+  const sites = {
+    basin:{name:'Red Basin',height:5.5,gravity:3.71,air:1.15,wind:2.6,bay:1.2,safe:3.2,ground:'#c58c61',ridge:'#d9b087'},
+    flats:{name:'Salt Flats',height:5.5,gravity:5.6,air:1.25,wind:-3.5,bay:.8,safe:3.3,ground:'#a99b78',ridge:'#d5c897'},
+    rim:{name:'Rim Station',height:6,gravity:7.7,air:1.6,wind:4.1,bay:.55,safe:3.25,ground:'#9a8f72',ridge:'#c4ad86'}
+  };
+  const steps = ['Trace the air','Calibrate','Land the recorder'];
+  const STEP = 1/120;
+  const decimal = (value,precision=2) => Number(value.toFixed(precision)).toString();
+  const direction = value => Math.abs(value)<.005 ? 'on centre' :
+    Math.abs(value).toFixed(2)+' m '+(value<0?'left':'right');
+  const landing = value => Math.abs(value)<.005 ? 'on the bay centre line' : direction(value)+' of the bay centre';
+  const inside = (record,site) => Math.abs(record.release+record.drift)<=site.bay;
+  const gentle = (record,site) => record.speed<=site.safe;
+  const passed = (record,site) => inside(record,site) && gentle(record,site);
+
+  function readRecord(record) {
+    if (!record || ![record.duration,record.speed,record.drift,record.release].every(Number.isFinite)
+      || record.duration<=0 || record.duration>30 || record.speed<0 || record.speed>30 ||
+      Math.abs(record.drift)>25 || Math.abs(record.release)>12) return null;
+    const trail = Array.isArray(record.trail) ? record.trail.filter(point=>point &&
+      Number.isFinite(point.x) && Math.abs(point.x)<=38 && Number.isFinite(point.y) && point.y>=0 && point.y<=8)
+      .slice(0,60).map(({x,y})=>({x,y})) : [];
+    return {duration:record.duration,speed:record.speed,drift:record.drift,release:record.release,canopy:record.canopy===true,trail};
+  }
+  function read(saved) {
+    const entries = Object.fromEntries(Object.entries(sites).map(([id,site])=>{
+      const old = saved?.entries?.[id];
+      const probe = readRecord(old?.probe);
+      const packed = readRecord(old?.packed);
+      const open = readRecord(old?.open);
+      const recovered = readRecord(old?.recovered);
+      return [id,{
+        probe:probe?.release===0 && !probe.canopy ? probe : null,
+        packed:packed?.release===0 && !packed.canopy ? packed : null,
+        open:open?.release===0 && open.canopy ? open : null,
+        last:readRecord(old?.last),
+        recovered:recovered && passed(recovered,site) ? recovered : null,
+        release:Number.isFinite(old?.release) ? Physics.clamp(Math.round(old.release*4)/4,-12,12) : 0,
+        canopy:old?.canopy!==false
+      }];
+    }));
+    return {site:Object.hasOwn(sites,saved?.site)?saved.site:'basin',entries};
+  }
+  function phase(log) {
+    if (!log.probe) return 0;
+    if (!log.packed || !log.open) return 1;
+    return log.recovered ? 3 : 2;
+  }
+  function createDrop(site,kind,release,canopy) {
+    const {gravity,air,wind,height} = site;
+    const trial = {record:null};
+    const world = new Physics.World({...Physics.planets.Earth,gravity,air,wind,temp:15},
+      {...Physics.starter(),parts:{}},event=>{
+        if (event.type==='impact') {
+          trial.record = {duration:event.duration,drift:event.drift,speed:event.speed,release,canopy};
+        }
+      });
+    trial.object = world.dropSample(kind,height,0,{x:release,canopy});
+    trial.world = world;
+    return trial;
+  }
+
+  function init(root,state,persist) {
+    root.innerHTML = `
+      <div class="heading mode-heading recovery-heading">
+        <div><h1 id="recovery-title" tabindex="-1">Weather drop<span>.</span></h1>
+          <p>Land a spare weather recorder in the service bay. Use your test readings to bring it in gently.</p></div>
+        <button type="button" class="button outline" id="recovery-exit">Back to Planet Lab</button>
+      </div>
+      <article class="recovery-sheet">
+        <header class="recovery-header">
+          <ol class="recovery-steps" aria-label="Recovery progress"></ol>
+          <div class="recovery-site-control"><label for="recovery-site">Test site</label><select id="recovery-site"></select></div>
+        </header>
+        <div class="recovery-layout">
+          <section class="recovery-controls">
+            <h2 id="recovery-instruction-title"></h2>
+            <p id="recovery-instructions"></p>
+            <fieldset class="recovery-canopy" hidden>
+              <legend>Canopy</legend>
+              <label><input type="radio" name="recovery-canopy" value="packed" checked> Packed</label>
+              <label><input type="radio" name="recovery-canopy" value="open"> Open</label>
+            </fieldset>
+            <div class="recovery-aim" hidden>
+              <label for="recovery-offset">Release position <output for="recovery-offset"></output></label>
+              <input id="recovery-offset" type="range" min="-12" max="12" step=".25" value="0">
+              <div class="recovery-range-labels"><span>Left of bay</span><span>Right of bay</span></div>
+            </div>
+            <div class="recovery-actions">
+              <button type="button" id="recovery-run" class="button solid"><span data-icon="drop"></span><span>Drop a paper strip</span></button>
+              <button type="button" id="recovery-repeat" class="button outline" hidden>Replay the landing</button>
+            </div>
+          </section>
+          <section class="recovery-instrument" aria-label="Weather drop tracks">
+            <div class="recovery-caption"><strong>Drop track</strong><span></span>
+              <button type="button" id="recovery-cancel" class="small-button" hidden>Cancel drop</button></div>
+            <canvas class="recovery-plot" role="img" aria-label="A plot of height and distance from the centre of the service bay"></canvas>
+            <div class="recovery-result">
+              <p class="recovery-message" role="status"></p>
+              <button type="button" id="recovery-next" class="button solid" hidden></button>
+            </div>
+          </section>
+        </div>
+        <section class="recovery-log" aria-labelledby="recovery-log-title" hidden>
+          <h2 id="recovery-log-title">Field readings</h2>
+          <table><thead><tr><th scope="col">Drop</th><th scope="col">Fall time</th><th scope="col">Downward speed</th><th scope="col">Drift</th></tr></thead><tbody></tbody></table>
+          <p class="recovery-closure" hidden></p>
+        </section>
+      </article>`;
+    const q = selector=>root.querySelector(selector);
+    const siteSelect = q('#recovery-site');
+    const plot = q('.recovery-plot');
+    const run = q('#recovery-run');
+    const cancel = q('#recovery-cancel');
+    const next = q('#recovery-next');
+    const repeat = q('#recovery-repeat');
+    const offset = q('#recovery-offset');
+    const canopyGroup = q('.recovery-canopy');
+    const radios = Array.from(canopyGroup.querySelectorAll('input'));
+    const result = q('.recovery-message');
+    const logTable = q('.recovery-log');
+    for (const [id,site] of Object.entries(sites)) siteSelect.add(new Option(site.name,id));
+
+    let view;
+    let canopy = false;
+    let x = 0;
+    let active = false;
+    let replaying = false;
+    let preview = false;
+    let trial = null;
+    let accumulator = 0;
+    let dirty = true;
+    const site = () => sites[state.site];
+    const log = () => state.entries[state.site];
+
+    function renderOffset() {
+      offset.value = x;
+      offset.style.setProperty('--progress',(x+12)/24*100+'%');
+      q('.recovery-aim output').textContent = direction(x);
+      dirty = true;
+    }
+    function resetView() {
+      active = false;
+      replaying = false;
+      preview = false;
+      trial = null;
+      accumulator = 0;
+      view = phase(log());
+      canopy = view>=2 ? log().canopy : Boolean(log().packed);
+      x = log().release;
+      siteSelect.value = state.site;
+      radios.forEach(radio=>{radio.checked=(radio.value==='open')===canopy;});
+      result.textContent = '';
+      renderOffset();
+      render();
+      if (view===3) result.textContent = messageFor(log().recovered);
+      else if (view===2 && log().last) result.textContent = messageFor(log().last);
+    }
+    function written(record) {
+      return record ? [record.duration.toFixed(2)+' s',record.speed.toFixed(2)+' m/s',direction(record.drift)] : ['—','—','—'];
+    }
+    function renderLog() {
+      const rows = [['Paper strip','probe'],['Recorder, packed','packed'],['Recorder, open','open'],['Recovery drop','recovered']];
+      const data = log();
+      logTable.hidden = !data.probe;
+      q('.recovery-log tbody').innerHTML = rows.filter(([,key])=>data[key] || key!=='recovered').map(([label,key])=>
+        '<tr><th scope="row">'+label+'</th>'+written(data[key]).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
+      const closure = q('.recovery-closure');
+      closure.hidden = !data.recovered || !data.open || !data.packed;
+      if (!closure.hidden) {
+        closure.textContent = 'The open canopy reduced vertical impact speed from '+data.packed.speed.toFixed(2)+' to '+
+          data.open.speed.toFixed(2)+' m/s. The larger canopy caught more wind, and the slower fall gave it longer to drift '+
+          direction(data.open.drift)+' from the release line. '+
+          'Your recovery drop finished '+landing(data.recovered.release+data.recovered.drift)+'.';
+      }
+    }
+    function render() {
+      const data = log();
+      const progress = phase(data);
+      const ready = progress>view && !replaying;
+      const field = site();
+      const instructions = [
+        'Release a paper strip from the centre line. Its drift will show you which way the air is moving.',
+        'Drop the recorder from the centre line twice, once with the canopy packed and once with it open. Read the speed and drift at first contact.',
+        'Land within '+decimal(field.bay)+' m of the bay centre at '+decimal(field.safe)+' m/s down or slower. Use your calibration drift to choose a release point.',
+        'Use the field readings to compare both canopy settings. Replay this landing or try another site.'
+      ];
+      q('#recovery-instruction-title').textContent = view===3 ? 'Recorder recovered' : steps[view];
+      q('#recovery-instructions').textContent = instructions[view];
+      q('.recovery-steps').innerHTML = steps.map((label,i)=>
+        '<li'+(view===i?' aria-current="step"':'')+(progress>i?' class="done"':'')+'>'+label+'</li>').join('');
+      q('.recovery-caption span').textContent = decimal(field.height)+' m release · '+decimal(field.gravity)+' m/s²';
+      canopyGroup.hidden = view!==1 && view!==2;
+      canopyGroup.disabled = active;
+      q('.recovery-aim').hidden = view!==2;
+      siteSelect.disabled = active;
+      offset.disabled = active;
+      run.disabled = active || ready;
+      run.hidden = view>=3 || ready;
+      run.lastElementChild.textContent = active ? 'Measuring…' : ['Drop a paper strip','Drop the recorder','Release for recovery'][view] || '';
+      cancel.hidden = !active;
+      repeat.hidden = view!==3;
+      next.hidden = active || (!ready && view!==3);
+      next.textContent = view===3 ? 'Try another site' : ['Calibrate the recorder','Aim for the bay','Open the field report'][view];
+      renderLog();
+      dirty = true;
+    }
+    function messageFor(record) {
+      const field = site();
+      const drift = direction(record.drift);
+      const speed = record.speed.toFixed(2)+' m/s down';
+      if (view===0) return 'The paper drifted '+drift+'. The wind pushes in that direction.';
+      if (view===1) {
+        const other = record.canopy ? 'packed' : 'open';
+        const comparison = log()[other] ? ' Compare both rows before aiming for the bay.' : ' Now try the canopy '+other+'.';
+        return (record.canopy?'Open':'Packed')+' canopy · '+speed+' · drift '+drift+'.'+comparison;
+      }
+      const land = record.release+record.drift;
+      const reading = speed+' · landed '+landing(land)+'.';
+      if (passed(record,field)) return 'Recorder recovered. '+reading;
+      let help = '';
+      if (!inside(record,field)) help += ' Shift the release '+(land>0?'left':'right')+'.';
+      if (!gentle(record,field)) help += ' Try the open canopy and use its measured drift.';
+      return reading+help;
+    }
+    function begin() {
+      if (active || (!replaying && phase(log())>view) || view>=3) return;
+      const release = view===2 ? x : 0;
+      trial = createDrop(site(),view===0?'paper':'recorder',release,view>0 && canopy);
+      active = true;
+      preview = false;
+      accumulator = 0;
+      result.textContent = 'Released. Read the speed and drift at first contact.';
+      render();
+      if (matchMedia('(max-width: 700px)').matches && plot.getBoundingClientRect().bottom>window.innerHeight) {
+        q('.recovery-instrument').scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    function complete() {
+      active = false;
+      const record = {...trial.record,trail:trial.object.trail.map(({x,y})=>({x,y}))};
+      const data = log();
+      if (view===0) data.probe = record;
+      else if (view===1) data[record.canopy?'open':'packed'] = record;
+      else {
+        data.last = record;
+        if (passed(record,site())) {
+          data.recovered = record;
+          replaying = false;
+        }
+      }
+      persist();
+      result.textContent = messageFor(record);
+      render();
+    }
+    function frame(dt) {
+      if (active) {
+        accumulator += dt;
+        while (accumulator>=STEP && !trial.record) {
+          trial.world.update(STEP);
+          accumulator -= STEP;
+        }
+        if (trial.record) complete();
+        dirty = true;
+      }
+      const previous = view===3 ? log().recovered : view===2 && !preview ? log().last : null;
+      const release = trial?.object.startX ?? previous?.release ?? (view===2?x:0);
+      if (dirty && draw(plot,site(),view,release,canopy,trial,previous)) dirty = false;
+    }
+
+    siteSelect.onchange = () => {
+      state.site = siteSelect.value;
+      persist();
+      resetView();
+    };
+    for (const radio of radios) radio.onchange = () => {
+      canopy = radio.value==='open';
+      if (view===2) { log().canopy = canopy; persist(); }
+      trial = null;
+      preview = true;
+      dirty = true;
+    };
+    offset.oninput = () => {
+      x = Number(offset.value);
+      log().release = x;
+      trial = null;
+      preview = true;
+      renderOffset();
+    };
+    offset.onchange = persist;
+    run.onclick = begin;
+    cancel.onclick = () => {
+      active = false;
+      trial = null;
+      result.textContent = 'Drop cancelled. The saved readings are still available.';
+      render();
+      run.focus({preventScroll:true});
+    };
+    repeat.onclick = () => {
+      view = 2;
+      replaying = true;
+      preview = true;
+      trial = null;
+      result.textContent = 'Your calibration is saved. Choose a release point for another landing.';
+      render();
+      offset.focus({preventScroll:true});
+    };
+    next.onclick = () => {
+      if (view===3) {
+        const order = Object.keys(sites);
+        state.site = order[(order.indexOf(state.site)+1)%order.length];
+        persist();
+      }
+      resetView();
+      q('#recovery-instruction-title').setAttribute('tabindex','-1');
+      q('#recovery-instruction-title').focus({preventScroll:true});
+      q('.recovery-controls').scrollIntoView({block:'nearest',behavior:'instant'});
+    };
+    new ResizeObserver(()=>{dirty=true;}).observe(plot);
+    resetView();
+    Art.icons(root);
+    return {frame};
+  }
+
+  function draw(canvas,site,stage,release,canopy,trial,landed) {
+    const fitted = Art.fit(canvas);
+    if (!fitted) return false;
+    const {ctx,width:w,height:h} = fitted;
+    const border = 27;
+    const floor = h-31;
+    const seenX = trial?.object.x ?? (landed ? landed.release+landed.drift : release);
+    const span = Math.ceil(Math.max(12,Math.abs(release)+1,Math.abs(seenX)+1)/4)*4;
+    const x = distance => w/2+distance*(w-2*border)/(2*span);
+    const y = height => floor-height*(h-66)/7;
+    const left = '#655749';
+    ctx.fillStyle = '#f1e4cc';
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = site.ridge;
+    ctx.beginPath();
+    ctx.moveTo(0,floor-14);
+    for (let i=1;i<=8;i++) ctx.lineTo(w*i/8,floor-17-(i%3)*8-(i%2)*5);
+    ctx.lineTo(w,floor); ctx.lineTo(0,floor); ctx.fill();
+    ctx.fillStyle = site.ground;
+    ctx.fillRect(0,floor,w,h-floor);
+    ctx.fillStyle = '#e0e9cf';
+    ctx.fillRect(x(-site.bay),floor-6,x(site.bay)-x(-site.bay),8);
+    line(0,floor,x(-site.bay),floor,left);
+    line(x(site.bay),floor,w,floor,left);
+    line(x(-site.bay),floor-6,x(site.bay),floor-6,'#405845');
+    ctx.font = '11px Courier New, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#3f3429';
+    const ticks = w<360 ? span/2 : 4;
+    for (let metre=-span;metre<=span;metre+=ticks) {
+      line(x(metre),floor,x(metre),floor+4,left);
+      ctx.fillText(metre+'m',x(metre),h-8);
+    }
+    for (const metre of [2,4,6]) {
+      line(border-5,y(metre),w-border+5,y(metre),'#d6ba93');
+      ctx.fillText(metre+'m',15,y(metre)-3);
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#405845';
+    ctx.fillText('BAY',x(0),floor+13);
+    ctx.setLineDash([3,4]);
+    line(x(release),y(site.height),x(release),floor,'#8d6d50');
+    ctx.setLineDash([]);
+    line(x(release)-8,y(site.height),x(release)+8,y(site.height),'#8d6d50');
+    const trail = trial?.object.trail ?? landed?.trail ?? [];
+    if (trail.length) {
+      ctx.fillStyle = '#96482e';
+      ctx.globalAlpha = .54;
+      for (const point of trail) dot(x(point.x),y(point.y),2);
+      ctx.globalAlpha = 1;
+    }
+    const yNow = trial?.object.y ?? (landed ? 0 : site.height);
+    ctx.save();
+    ctx.translate(x(seenX),y(yNow)-6);
+    ctx.strokeStyle = '#50392b';
+    ctx.lineWidth = 1.5;
+    if (stage===0) {
+      ctx.rotate(trial ? Math.sin(trial.object.age*10)*.38 : -.3);
+      ctx.fillStyle = '#fcf2d4';
+      ctx.fillRect(-8,-2,16,4);
+      ctx.strokeRect(-8,-2,16,4);
+    } else {
+      if ((trial?.object.canopy ?? landed?.canopy ?? canopy) && yNow>0) {
+        ctx.beginPath();
+        ctx.moveTo(-18,-20);
+        ctx.quadraticCurveTo(0,-44,18,-20);
+        ctx.closePath();
+        ctx.fillStyle = '#b95d40';
+        ctx.fill(); ctx.stroke();
+        line(-18,-20,-5,-5,'#50392b');
+        line(18,-20,5,-5,'#50392b');
+      }
+      ctx.fillStyle = '#ecbd63';
+      ctx.fillRect(-7,-5,14,10);
+      ctx.strokeRect(-7,-5,14,10);
+      ctx.fillStyle = '#405845';
+      dot(3,0,1.5);
+    }
+    ctx.restore();
+    return true;
+
+    function line(x1,y1,x2,y2,color) {
+      ctx.strokeStyle = color;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    function dot(px,py,r) {
+      ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill();
+    }
+  }
+
+  return {init,read,sites,phase,createDrop,passed};
+})();
+  </script>
+  <script>
+'use strict';
+
 (() => {
   const {laws, planets, parts, inks, World, clamp, format} = Physics;
   const byId = id => document.getElementById(id);
@@ -2353,12 +2860,22 @@ const FieldQuiz = (() => {
   const storageKey = 'doodle-universe.1';
   const canvas = byId('field-canvas');
   const compareCanvas = byId('compare-canvas');
+  const nearViewport = new Set([canvas,compareCanvas]);
+  const fieldVisibility = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (entry.isIntersecting) nearViewport.add(entry.target);
+      else nearViewport.delete(entry.target);
+    }
+  },{rootMargin:'100px'});
+  fieldVisibility.observe(canvas);
+  fieldVisibility.observe(compareCanvas);
   const drawing = byId('drawing');
   const dialog = byId('dialog');
   const progress = readProgress();
   const bench = DropBench.init(byId('bench-page'),progress.benchLog,persist);
   const quiz = FieldQuiz.init(byId('quiz-page'),progress.quiz,persist);
-  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz']]);
+  const recovery = Recovery.init(byId('recovery-page'),progress.recovery,persist);
+  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery']]);
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -2413,6 +2930,7 @@ const FieldQuiz = (() => {
       activeCreature: cleanCreature(stored.activeCreature),
       benchLog: DropBench.readLog(stored.benchLog),
       quiz: FieldQuiz.read(stored.quiz),
+      recovery: Recovery.read(stored.recovery),
       tourSeen: stored.tourSeen === true,
       muted: stored.muted !== false,
       discoveries: object(stored.discoveries),
@@ -2449,7 +2967,8 @@ const FieldQuiz = (() => {
     byId('lab-page').hidden = page !== 'lab';
     byId('bench-page').hidden = page !== 'bench';
     byId('quiz-page').hidden = page !== 'quiz';
-    byId('mode-page').hidden = ['lab','bench','quiz'].includes(page);
+    byId('recovery-page').hidden = page !== 'recovery';
+    byId('mode-page').hidden = ['lab','bench','quiz','recovery'].includes(page);
     const route = routes.get(location.hash);
     if (route && page !== route) clearFragment();
     for (const button of document.querySelectorAll('[data-page]')) {
@@ -2463,8 +2982,10 @@ const FieldQuiz = (() => {
     } else if (page === 'quiz') {
       quiz.open(location.hash==='#demo');
       byId('quiz-title').focus({preventScroll:true});
+    } else if (page === 'recovery') {
+      byId('recovery-title').focus({preventScroll:true});
     } else renderMode(page);
-    if (scroll) window.scrollTo(0,0);
+    if (scroll) window.scrollTo({top:0,behavior:'instant'});
   }
   for (const button of document.querySelectorAll('[data-page]')) {
     button.onclick = () => {
@@ -2478,7 +2999,7 @@ const FieldQuiz = (() => {
     if (assignment) leaveAssignment();
     selectPage('lab');
   };
-  for (const page of ['bench','quiz']) {
+  for (const page of ['bench','quiz','recovery']) {
     byId(page+'-link').onclick = event => {
       if (location.hash !== '#'+page || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -2674,7 +3195,8 @@ const FieldQuiz = (() => {
     const message = world.action(action,sample);
     if (!message) return;
     if (comparison) second.action(action,sample);
-    say(message);
+    const needsMotion = ['jump','push','drop','launch','pour'].includes(action) && !message.startsWith('Land');
+    say(message+(paused && needsMotion ? ' Press Play to see it move.' : ''));
     if (!(action === 'chute' && !world.shape.chute) && !(action === 'jump' && world.down === false && message.startsWith('Land'))) tone(action);
     if (assignment?.type === 'mystery') collectEvidence(action);
   }
@@ -2931,6 +3453,7 @@ const FieldQuiz = (() => {
     '<ul class="model-list"><li>Positions are in metres, time in seconds, mass in kilograms, and force in newtons. Gravity is constant across each small test field.</li>' +
     '<li>Earth, Moon, Mars and Jupiter use representative surface or cloud-top gravity. Other preset conditions are playable samples. The gas behaves like air on each world. The Moon day is shortened, and Jupiter has a fictional solid platform.</li>' +
     '<li>Air density is specified at 15 °C. The model adjusts it with absolute temperature at fixed pressure within each preset. Drag grows with area and relative airspeed squared. Wings give upward lift from horizontal airflow. Real wings also depend on angle, shape and stall.</li>' +
+    '<li>The Weather drop recorder uses a larger effective drag area when its canopy is open. The canopy stays in the chosen position for the whole drop, and wind stays steady at each site.</li>' +
     '<li>Ground resistance uses a single coefficient for static and sliding friction. The sketch and parts are drawn to scale together, while collisions treat the creature as one point at foot level.</li>' +
     '<li>The water cup is modelled at standard pressure with immediate freezing at 0 °C and boiling at 100 °C. Vapour uses simplified buoyancy and dispersal. Real phase changes depend on pressure, energy and time.</li>' +
     '<li>Sound ripples are slowed down so you can see them. The evidence receiver models air as an ideal gas, with no absorption or wind along its short calibrated path.</li>' +
@@ -2950,6 +3473,10 @@ const FieldQuiz = (() => {
   function animate(now) {
     const dt = clamp((now-lastFrame)/1000,0,.045);
     lastFrame = now;
+    if (dialog.open || document.hidden) {
+      requestAnimationFrame(animate);
+      return;
+    }
     if (currentPage === 'lab') {
       if (!paused) {
         accumulator += dt * (slow ? .25 : 1);
@@ -2966,14 +3493,15 @@ const FieldQuiz = (() => {
       cameraStep(firstCamera,world,dt,ppm,sceneHeight);
       const showDial = assignment?.type === 'mystery' && (assignment.dayStart !== null ||
         Boolean(assignment.drafts.day || assignment.notes.notes.day));
-      Art.world(canvas,world,firstCamera,byId('scale').firstElementChild,showDial);
+      if (nearViewport.has(canvas)) Art.world(canvas,world,firstCamera,byId('scale').firstElementChild,showDial);
       if (comparison) {
         cameraStep(secondCamera,second,dt,ppm,sceneHeight);
-        Art.world(compareCanvas,second,secondCamera,byId('scale-b').firstElementChild);
+        if (nearViewport.has(compareCanvas)) Art.world(compareCanvas,second,secondCamera,byId('scale-b').firstElementChild);
       }
       if (now-lastReadings > 95) { showReadings(); lastReadings = now; }
     } else if (currentPage === 'bench') bench.frame(dt);
     else if (currentPage === 'quiz') quiz.frame(dt);
+    else if (currentPage === 'recovery') recovery.frame(dt);
     requestAnimationFrame(animate);
   }
 
@@ -3291,7 +3819,7 @@ const FieldQuiz = (() => {
     if (entry) startMystery(entry);
     else {
       if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
-      if (currentPage === 'bench' || currentPage === 'quiz') selectPage('lab');
+      if (['bench','quiz','recovery'].includes(currentPage)) selectPage('lab');
       if (hasMystery) notify('This mystery link is incomplete or invalid.');
     }
   }

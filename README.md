@@ -1,8 +1,12 @@
 # Doodle Universe
 
-**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Try one live question](https://harshit8138.github.io/doodle-universe/#demo)** · [Get the standalone index.html](index.html)
+**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Weather drop](https://harshit8138.github.io/doodle-universe/#recovery)** · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
 
 Draw a creature, give it wings or a parachute, and see which parts help under different laws. Start with Pip on Mars, or make a creature of your own.
+
+## Bring down a weather recorder
+
+The bay is marked, but the wind can carry the recorder several metres past it. In **Weather drop**, start with a paper strip to find the wind direction. Test the recorder with its canopy packed and open, then use the drift you measured to choose a release point. The canopy slows the fall and can push the landing farther off target. The three sites give you different winds and bay widths. Readings and completed landings stay in your field report, so you can return later or replay the landing.
 
 ## Start with a hunch
 
@@ -36,4 +40,4 @@ In the game, drag grows with the square of speed relative to the air. Each drop 
 
 The repository’s `index.html` contains the game, artwork, and sounds. To run it locally, open a terminal in the folder containing the file and run `python3 -m http.server 3000`. Visit `http://localhost:3000/`. If you’re using the editable source ZIP, extract the whole folder first.
 
-Saved creatures, worlds, progress, field marks, and bench readings stay in the current browser. Mystery links carry the laws and note in the URL fragment.
+Saved creatures, worlds, progress, the current quiz question, recovery reports, field marks, and bench readings stay in the current browser. Mystery links carry the laws and note in the URL fragment.
