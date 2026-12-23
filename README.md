@@ -1,8 +1,12 @@
 # Doodle Universe
 
-**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Weather drop](https://harshit8138.github.io/doodle-universe/#recovery)** · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
+**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Motion lab](https://harshit8138.github.io/doodle-universe/#motion)** · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
 
 Draw a creature, give it wings or a parachute, and see which parts help under different laws. Start with Pip on Mars, or make a creature of your own.
+
+## Find a mass without a scale
+
+Three carts have lost their labels. In the **Motion lab**, give an unmarked cart a known push for two seconds. Compare the slope of its velocity trace with the flat part after the push stops. Use the measured change in velocity and the force to work out the cart’s mass. Then test whether two different carts can accelerate at the same rate. The rail is level and frictionless, so the experiment isolates the push and the mass.
 
 ## Bring down a weather recorder
 
@@ -12,7 +16,9 @@ The bay is marked, but the wind can carry the recorder several metres past it. I
 
 If a spring pushes one falling ball sideways, does it hit the ground later? [Make a prediction and run both drops](https://harshit8138.github.io/doodle-universe/#demo). This one-question demo uses the same physics as the game.
 
-The [Field quiz](https://harshit8138.github.io/doodle-universe/#quiz) deals 129 scenarios across nine topics before recycling questions. A correct prediction earns a field mark for its topic. A missed answer gets a short explanation about the choice you made and a different question on that idea after another topic. Every question has a live test.
+The [Field quiz](https://harshit8138.github.io/doodle-universe/#quiz) deals 129 scenarios across nine topics before recycling questions. Say or write what you expect first. If you get stuck, a smaller counter-question helps you find the assumption to check. Then open the choices, compare with the live test, and revise how you would explain it to Pip. Correct predictions earn topic marks. Written explanations stay in your notebook.
+
+Open **Journal → Start your own test** when a result raises a new question. Write down one change, one measurement, and what the result made you reconsider.
 
 **Quick tour** is available on the first visit and in the footer. Its three stops take you to a jump with Pip, a controlled pair of drops, and a one-question experiment.
 
@@ -38,6 +44,10 @@ In the game, drag grows with the square of speed relative to the air. Each drop 
 
 ## Run your own copy
 
-The repository’s `index.html` contains the game, artwork, and sounds. To run it locally, open a terminal in the folder containing the file and run `python3 -m http.server 3000`. Visit `http://localhost:3000/`. If you’re using the editable source ZIP, extract the whole folder first.
+The repository’s `index.html` contains the game, artwork, and sounds. It can play by itself. To run the installable app locally, put `index.html`, `manifest.webmanifest`, `sw.js`, and both icon PNGs in one folder, then serve it with `python3 -m http.server 3000`. Visit `http://localhost:3000/`. The hosted app installs from the browser menu and works offline after the first successful load.
 
-Saved creatures, worlds, progress, the current quiz question, recovery reports, field marks, and bench readings stay in the current browser. Mystery links carry the laws and note in the URL fragment.
+Use **Notebook & install** to set a local nickname, export a JSON save, or preview and import a notebook. Import keeps a previous copy on the device. Export a file before switching devices or clearing browser data. The app asks the browser for persistent storage only when you choose it. Mystery links carry the laws and note in the URL fragment. The nickname and quiz explanations stay out of those links.
+
+## API decision
+
+The game checks predictions with its simulator and runs its coaching prompts on the device. This lets a judge start immediately and keeps explanations available offline. Inception Labs documents free starter tokens with an account and API key. CodeCraft API advertises a free tier alongside paid plans and asks users to sign up and create a key. Public API documentation for the exact names NaraRouter and BluesMind could not be verified. A hosted coach would need a server to protect its key and a decision about where learner text goes. [Inception Labs quick start](https://docs.inceptionlabs.ai/get-started) · [CodeCraft API](https://codecraftapi.com/)

@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f0e4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="description" content="Draw a creature, test planetary laws, and check your predictions with live experiments.">
   <title>Doodle Universe · Planet Lab</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e2b752' stroke='%2329221b' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' transform='rotate(-26 16 16)' fill='none' stroke='%2329221b' stroke-width='2'/%3E%3C/svg%3E">
@@ -465,6 +467,68 @@ dialog::backdrop { background: #29231cb0; }
   .recovery-log { padding: 7px; }
   .recovery-log th,.recovery-log td { padding: 4px; }
 }
+
+.notebook-byline { margin: -18px 0 15px; }
+.notebook-byline button { overflow-wrap: anywhere; }
+.notebook-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 8px; }
+.notebook-actions .button { min-height: 36px; }
+#notebook-preview { margin-bottom: 6px; color: var(--ink); font-weight: 700; }
+#notebook-confirm, #notebook-cancel { margin-block: 5px; }
+.quiz-thinking { margin: 8px 0 12px; }
+.quiz-thinking label, .motion-explain label { display: block; font-weight: 700; margin-bottom: 5px; }
+.quiz-thinking textarea, .motion-explain textarea { display: block; width: 100%; resize: vertical; }
+.quiz-thinking details { margin-top: 7px; }
+.quiz-thinking summary, .quiz-options summary, .motion-explain summary, .motion-hint summary { cursor: pointer; color: var(--rust-dark); font-weight: 700; }
+.quiz-thinking details p { margin-top: 5px; line-height: 1.4; }
+.quiz-options summary { margin-block: 6px; min-height: 32px; padding-block: 5px; }
+.quiz-options[open] summary { margin-bottom: 5px; }
+.quiz-rewrite { margin-top: 7px; }
+.quiz-thoughts p { border-top: 1px solid var(--rule); margin-top: 7px; padding-top: 7px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+
+.motion-heading { flex-wrap: wrap; }
+.motion-sheet { display: grid; grid-template-columns: minmax(295px,.95fr) minmax(0,1.6fr); background: var(--paper-light); border: 1px solid var(--ink); box-shadow: 4px 4px 0 #34291f20; }
+.motion-controls { min-width: 0; padding: 16px; border-right: 1px solid var(--ink); }
+.motion-controls h2, .motion-notebook h2 { font: bold 29px/1.1 var(--serif); letter-spacing: -.03em; }
+.motion-select { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); gap: 4px; margin: -3px 0 13px; }
+.motion-select button { min-height: 38px; font-weight: 700; padding: 5px 9px; background: none; border: 0; border-bottom: 3px solid transparent; }
+.motion-select button[aria-pressed=true] { border-bottom-color: var(--rust); color: var(--rust-dark); background: #f4e5ca; }
+.motion-model { line-height: 1.45; margin: 7px 0 12px; color: var(--muted); }
+.motion-field { display: flex; justify-content: space-between; gap: 5px; font-weight: 700; }
+.motion-action { margin: 6px 0 13px; }
+.motion-estimate { display: grid; gap: 5px; font-weight: 700; }
+.motion-estimate > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.motion-estimate input { width: 80px; padding: 7px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-light); }
+.motion-hint { margin-top: 10px; }
+.motion-hint p, .motion-explain p { line-height: 1.45; margin-top: 5px; }
+.motion-instrument { min-width: 0; background: #f5ebd8; }
+.motion-instrument-title { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; align-items: center; padding: 9px 11px; }
+.motion-instrument-title h2 { font: bold 21px var(--serif); }
+.motion-instrument-title span { font: bold 12px var(--mono); color: var(--rust-dark); }
+.motion-plot { display: block; width: 100%; height: clamp(192px,29vw,300px); border-block: 1px solid var(--rule); }
+.motion-readouts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0; border-bottom: 1px solid var(--rule); }
+.motion-readouts div { min-width: 0; padding: 7px 9px; }
+.motion-readouts div + div { border-left: 1px solid var(--rule); }
+.motion-readouts dt { color: var(--muted); font-size: 12px; }
+.motion-readouts dd { margin: 3px 0 0; font: bold 13px var(--mono); color: var(--rust-dark); }
+.motion-result { min-height: 29px; padding: 7px 10px; line-height: 1.45; }
+.motion-notebook { margin-top: 16px; padding: 13px; background: var(--paper-light); border: 1px solid var(--rule); }
+.motion-labels { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 8px 0; font-family: var(--mono); color: var(--rust-dark); }
+#motion-unlock { margin: 9px 0; border-left: 4px solid var(--sage); padding-left: 8px; line-height: 1.4; }
+.motion-explain { border-top: 1px solid var(--rule); padding-top: 8px; }
+.motion-explain label { margin-top: 7px; }
+.motion-explain .button { margin: 5px 0; }
+@media (max-width: 700px) {
+  .motion-sheet { grid-template-columns: minmax(0,1fr); }
+  .motion-controls { border-right: none; border-bottom: 1px solid var(--ink); padding: 12px; }
+  .motion-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .motion-readouts div:nth-child(3) { border-left: 0; }
+  .motion-readouts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .motion-plot { height: clamp(190px,48vw,246px); }
+}
+.investigation { padding: 10px 12px; margin-bottom: 13px; background: var(--paper-light); border: 1px solid var(--rule); }
+.investigation summary { cursor: pointer; font-weight: 700; color: var(--rust-dark); }
+.investigation form { margin-top: 10px; }
+.investigation input, .investigation textarea { min-width: 0; width: 100%; resize: vertical; }
   </style>
 </head>
 <body>
@@ -489,12 +553,14 @@ dialog::backdrop { background: #29231cb0; }
           <h1>Planet Lab<span>.</span></h1>
           <p>Build a creature. Change the laws. See what happens.</p>
         </div>
-        <div class="heading-actions"><a class="button solid recovery-link" id="recovery-link" href="#recovery"><span data-icon="chute"></span> Weather drop</a>
+        <div class="heading-actions"><a class="button solid" id="motion-link" href="#motion"><span data-icon="push"></span> Motion lab</a>
+        <a class="button outline recovery-link" id="recovery-link" href="#recovery"><span data-icon="chute"></span> Weather drop</a>
         <a class="button outline bench-link" id="bench-link" href="#bench"><span data-icon="drop"></span> Drop bench</a>
         <a class="button outline quiz-link" id="quiz-link" href="#quiz"><span data-icon="quiz"></span> Field quiz</a>
         <button type="button" class="button outline laws-link" id="laws-link"><span data-icon="sliders"></span> Planet laws <span aria-hidden="true" class="down-arrow">↓</span></button>
         <button type="button" class="button outline build-link" id="build-link"><span data-icon="pencil"></span> Creature Lab <span aria-hidden="true" class="down-arrow">↓</span></button></div>
       </div>
+      <div class="notebook-byline"><button type="button" class="text-button" id="notebook-name">Name your notebook</button></div>
       <div id="first-tour" class="first-tour" hidden>
         <p><strong>First time in the lab?</strong> Try a jump, a paired drop, and one prediction.</p>
         <div><button type="button" id="start-tour" class="text-button">Quick tour</button>
@@ -597,8 +663,9 @@ dialog::backdrop { background: #29231cb0; }
     <section id="bench-page" aria-labelledby="bench-title" hidden></section>
     <section id="quiz-page" aria-labelledby="quiz-title" hidden></section>
     <section id="recovery-page" aria-labelledby="recovery-title" hidden></section>
+    <section id="motion-page" aria-labelledby="motion-title" hidden></section>
     <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span>
-      <div class="footer-links"><button type="button" id="quick-tour" class="text-button">Quick tour</button><button type="button" id="model-notes" class="text-button">Model notes</button></div>
+      <div class="footer-links"><button type="button" id="quick-tour" class="text-button">Quick tour</button><button type="button" id="model-notes" class="text-button">Model notes</button><button type="button" id="notebook-open" class="text-button">Notebook &amp; install</button></div>
       <span>Progress saved on this device</span></footer>
   </main>
   <dialog id="dialog"><div id="dialog-body"></div></dialog>
@@ -2084,6 +2151,17 @@ const QuizCases = (() => {
 
 const FieldQuiz = (() => {
   const {cases,byId,demo,marks,createTrial,startTrial,stepTrial,measure} = QuizCases;
+  const probes = {
+    freefall:'What would have to change for the lighter sample to land first?',
+    sideways:'Look only at height. What part of the sideways shove changes that?',
+    gravity:'If both balls fall the same distance, what makes their clocks disagree?',
+    height:'Would a falling ball cover the same distance in its first and second seconds?',
+    wind:'What could actually push the paper sideways in each tube?',
+    canopy:'Picture the open fabric. What would it press against in each test?',
+    friction:'Both copies start at the same speed. What could make one stop sooner?',
+    sound:'What would pass the pressure change from Pip to the microphone?',
+    water:'Where is each cup relative to freezing? What did the two cups have in common?'
+  };
   const step = 1/120;
 
   function read(saved) {
@@ -2105,10 +2183,13 @@ const FieldQuiz = (() => {
       const order = saved.current.order;
       const validOrder = Array.isArray(order) && order.length===options.length &&
         options.every(option=>order.includes(option));
-      current = {id,order:validOrder?order:options,answer:options.includes(saved.current.answer)?saved.current.answer:''};
+      current = {id,order:validOrder?order:options,answer:options.includes(saved.current.answer)?saved.current.answer:'',
+        reason:typeof saved.current.reason==='string'?saved.current.reason.slice(0,380):''};
       if (!seen.includes(id)) seen.push(id);
     }
-    return {seen,earned,reviews,answered,current,last:current?.id ?? (Object.hasOwn(byId,saved?.last)?saved.last:null)};
+    const thoughts = Object.fromEntries(Object.keys(marks).flatMap(topic=>typeof saved?.thoughts?.[topic]==='string' ?
+      [[topic,saved.thoughts[topic].slice(0,380)]] : []));
+    return {seen,earned,reviews,answered,current,thoughts,last:current?.id ?? (Object.hasOwn(byId,saved?.last)?saved.last:null)};
   }
 
   function deal(state,random=Math.random) {
@@ -2161,7 +2242,15 @@ const FieldQuiz = (() => {
           <div class="quiz-topic"></div>
           <h2 id="quiz-question-title" tabindex="-1"></h2>
           <p class="quiz-question"></p>
-          <div class="quiz-answers" role="group" aria-label="Choose a prediction"></div>
+          <div class="quiz-thinking">
+            <label for="quiz-reason">What do you think will happen? Why?</label>
+            <textarea id="quiz-reason" rows="2" maxlength="380" placeholder="Say it aloud or put one sentence here"></textarea>
+            <details><summary>Ask me a smaller question</summary><p id="quiz-probe"></p></details>
+          </div>
+          <details class="quiz-options">
+            <summary>Compare my prediction</summary>
+            <div class="quiz-answers" role="group" aria-label="Choose a prediction"></div>
+          </details>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
           <div class="quiz-nextline">
             <button type="button" class="button solid" id="quiz-watch" hidden>Watch the test</button>
@@ -2183,10 +2272,13 @@ const FieldQuiz = (() => {
       <details class="quiz-notes">
         <summary></summary>
         <ul aria-label="Earned field marks"></ul>
+        <div class="quiz-thoughts"></div>
       </details>`;
 
     const q = selector => root.querySelector(selector);
     const answers = q('.quiz-answers');
+    const options = q('.quiz-options');
+    const reason = q('#quiz-reason');
     const feedback = q('.quiz-feedback');
     const next = q('#quiz-next');
     const watch = q('#quiz-watch');
@@ -2205,6 +2297,7 @@ const FieldQuiz = (() => {
     let finished = false;
     let accumulator = 0;
     let dirty = true;
+    let writing = 0;
 
     function planLabel(config) {
       if (question.action==='drop') {
@@ -2223,6 +2316,13 @@ const FieldQuiz = (() => {
       q('.quiz-notes ul').innerHTML = state.earned.length
         ? state.earned.map(topic=>'<li>'+marks[topic]+'</li>').join('')
         : '<li>A correct prediction earns a mark for that topic.</li>';
+      q('.quiz-thoughts').replaceChildren(...Object.entries(state.thoughts).map(([topic,text])=>{
+        const item = document.createElement('p');
+        const label = document.createElement('strong');
+        label.textContent = marks[topic]+' · ';
+        item.append(label,text);
+        return item;
+      }));
     }
 
     function present(focus = true) {
@@ -2235,6 +2335,11 @@ const FieldQuiz = (() => {
       q('.quiz-topic').textContent = marks[question.topic];
       q('#quiz-question-title').textContent = question.title;
       q('.quiz-question').textContent = question.prompt;
+      q('.quiz-thinking').hidden = inDemo;
+      q('.quiz-thinking details').open = false;
+      q('#quiz-probe').textContent = probes[question.topic];
+      reason.value = !inDemo ? state.current.reason : '';
+      options.open = inDemo || Boolean(state.current?.answer);
       q('#quiz-intro').textContent = inDemo
         ? 'One question. Make a prediction and watch the two tracks.'
         : 'Make a prediction, then run the test yourself.';
@@ -2320,6 +2425,12 @@ const FieldQuiz = (() => {
         : 'Look at what changed';
       detail.textContent = correct ? question.explain : option.tip+' '+question.explain;
       feedback.append(title,detail);
+      if (!inDemo && reason.value.trim()) {
+        const nudge = document.createElement('p');
+        nudge.className = 'quiz-rewrite';
+        nudge.textContent = 'With the reading in front of you, try explaining the cause to Pip in one sentence.';
+        feedback.append(nudge);
+      }
       next.textContent = inDemo ? 'Continue to field quiz' : 'Next question';
       showNextActions();
       skip.hidden = true;
@@ -2337,7 +2448,7 @@ const FieldQuiz = (() => {
 
     function newQuestion() {
       const next = deal(state);
-      state.current = {id:next.id,order:shuffled(next.options).map(option=>option.id),answer:''};
+      state.current = {id:next.id,order:shuffled(next.options).map(option=>option.id),answer:'',reason:''};
       return next;
     }
 
@@ -2355,6 +2466,16 @@ const FieldQuiz = (() => {
 
     next.onclick = advance;
     skip.onclick = advance;
+    reason.oninput = () => {
+      if (inDemo) return;
+      state.current.reason = reason.value;
+      const text = reason.value.trim();
+      if (text) state.thoughts[question.topic] = text;
+      else delete state.thoughts[question.topic];
+      window.clearTimeout(writing);
+      writing = window.setTimeout(()=>{writing=0;persist();showLog();},250);
+    };
+    window.addEventListener('pagehide',()=>{if (writing) persist();});
     watch.onclick = () => run.click();
     function showNextActions() {
       const encourageEvidence = answered && !finished && !running;
@@ -2849,6 +2970,451 @@ const Recovery = (() => {
   <script>
 'use strict';
 
+const MotionLab = (() => {
+  const crates = {A:4,B:6,C:3};
+  const PUSH = 2;
+  const END = 3.5;
+
+  function advance(cart,dt,mass,force) {
+    const elapsed = Math.max(0,Math.min(END-cart.t,dt));
+    const pushTime = Math.min(elapsed,Math.max(0,PUSH-cart.t));
+    const a = force/mass;
+    cart.x += cart.v*pushTime+.5*a*pushTime*pushTime;
+    cart.v += a*pushTime;
+    cart.x += cart.v*(elapsed-pushTime);
+    cart.t += elapsed;
+  }
+
+  function read(saved) {
+    const select = Object.hasOwn(crates,saved?.crate) ? saved.crate : 'A';
+    const solved = Array.isArray(saved?.solved) ? [...new Set(saved.solved.filter(id=>Object.hasOwn(crates,id)))] : [];
+    const results = Object.fromEntries(Object.keys(crates).map(id=>{
+      const r = saved?.results?.[id];
+      const valid = r && Number.isInteger(r.force) && Math.abs(r.force)<=12 && Number.isFinite(r.velocity) &&
+        Math.abs(r.velocity-r.force*PUSH/crates[id])<.001;
+      return [id,valid?{force:r.force,velocity:r.velocity}:null];
+    }));
+    return {crate:select,solved,results,explanation:typeof saved?.explanation==='string'?saved.explanation.slice(0,400):''};
+  }
+
+  const f = (value,precision=2)=>Number((Math.abs(value)<.0001?0:value).toFixed(precision)).toString();
+  const model = 'The rail is level and frictionless. The push is the only force along it.';
+
+  function init(root,state,persist) {
+    root.innerHTML = `
+      <div class="heading mode-heading motion-heading">
+        <div><h1 id="motion-title" tabindex="-1">The unmarked carts<span>.</span></h1>
+        <p>Three carts lost their mass labels. Push each one, read the instruments, and put the labels back.</p></div>
+        <button type="button" class="button outline" id="motion-exit">Back to Planet Lab</button>
+      </div>
+      <article class="motion-sheet">
+        <div class="motion-controls">
+          <div class="motion-select" role="group" aria-label="Cart selection">
+            <button type="button" data-cart="A">Cart A</button>
+            <button type="button" data-cart="B">Cart B</button>
+            <button type="button" data-cart="C">Cart C</button>
+          </div>
+          <h2>Give it a push</h2>
+          <p class="motion-model">${model} Push left or right for 2 seconds, then watch what the cart does when the push is off.</p>
+          <label class="motion-field" for="motion-force">Net force <output for="motion-force"></output></label>
+          <input type="range" id="motion-force" min="-12" max="12" step="1" value="8">
+          <div class="motion-action"><button type="button" class="button solid" id="motion-run"><span data-icon="push"></span> Run the push</button></div>
+          <form class="motion-estimate">
+            <label for="motion-mass">What mass fits the reading?</label>
+            <div><input type="number" id="motion-mass" name="mass" min=".1" max="30" step=".1" inputmode="decimal" required>
+              <span>kg</span><button type="submit" class="button outline">Check label</button></div>
+          </form>
+          <details class="motion-hint"><summary>How to work it out</summary>
+            <p>Measure how much velocity changed in 2 s to find the acceleration. Divide the push in newtons by that acceleration to get the mass in kilograms.</p>
+            <p><strong>Mass</strong> tells how hard it is to change the cart’s motion. <strong>Velocity</strong> is speed with a direction. <strong>Acceleration</strong> tells how much velocity changes each second.</p>
+          </details>
+        </div>
+        <section class="motion-instrument" aria-label="Track and velocity graph">
+          <div class="motion-instrument-title"><h2>Track and trace</h2><span id="motion-stage">Ready at 0 m</span></div>
+          <canvas role="img" class="motion-plot" aria-label="A moving cart on a marked rail, with a graph of its signed velocity underneath"></canvas>
+          <dl class="motion-readouts">
+            <div><dt>Time</dt><dd>0 s</dd></div><div><dt>Velocity</dt><dd>0 m/s</dd></div>
+            <div><dt>Acceleration</dt><dd>0 m/s²</dd></div><div><dt>Force now</dt><dd>0 N</dd></div>
+          </dl>
+          <p id="motion-result" class="motion-result" role="status"></p>
+        </section>
+      </article>
+      <section class="motion-notebook" aria-labelledby="motion-notebook-title">
+        <h2 id="motion-notebook-title">Missing labels</h2>
+        <ol class="motion-labels"></ol>
+        <p id="motion-unlock" hidden></p>
+        <details class="motion-explain">
+          <summary>Explain the coast to Pip</summary>
+          <p>Pip says, “Once the push stops, the cart should stop too.” What would you show him from the graph?</p>
+          <label for="motion-note">Your explanation</label>
+          <textarea id="motion-note" rows="3" maxlength="400"></textarea>
+          <button type="button" class="button outline" id="motion-save-note">Save explanation</button>
+          <details><summary>Check your explanation</summary>
+            <p>Look at what changes in each half of the graph. During the push, the line slopes because velocity is changing. When the push ends, the line goes flat at the velocity the cart has reached. Zero net force means zero acceleration.</p>
+          </details>
+        </details>
+      </section>`;
+    const q = selector=>root.querySelector(selector);
+    const canvas = q('.motion-plot');
+    const force = q('#motion-force');
+    const go = q('#motion-run');
+    const check = q('.motion-estimate');
+    const input = q('#motion-mass');
+    const note = q('#motion-note');
+    const message = q('#motion-result');
+    const pick = Array.from(root.querySelectorAll('[data-cart]'));
+    const values = Array.from(root.querySelectorAll('.motion-readouts dd'));
+    let cart = {t:0,x:0,v:0};
+    let trialForce = 0;
+    let active = false;
+    let dirty = true;
+    let lastReadings = '';
+
+    function prompt(text) { message.textContent = text; }
+    function labelForce() {
+      q('.motion-field output').textContent = force.value+' N';
+      force.style.setProperty('--progress',(Number(force.value)+12)/24*100+'%');
+    }
+    function renderLabels() {
+      q('.motion-labels').replaceChildren(...Object.entries(crates).map(([id,mass])=>{
+        const entry = document.createElement('li');
+        entry.textContent = 'Cart '+id+' · '+(state.solved.includes(id)?mass+' kg':'label missing');
+        return entry;
+      }));
+      const finished = state.solved.length===3;
+      const unlock = q('#motion-unlock');
+      unlock.hidden = !finished;
+      if (!finished) return;
+      const ids = Object.keys(crates);
+      const match = ids.flatMap((a,i)=>ids.slice(i+1).map(b=>[a,b])).find(([a,b])=>{
+        const first = state.results[a], second = state.results[b];
+        return first?.force && second?.force && Math.abs(first.velocity-second.velocity)<.01;
+      });
+      const code = 'Rack code '+Object.values(crates).join('')+'. ';
+      if (match) {
+        const [a,b] = match;
+        const first = state.results[a], second = state.results[b];
+        unlock.textContent = code+'Matched traces. Cart '+a+' at '+first.force+' N and cart '+b+' at '+second.force+
+          ' N both changed velocity by '+f(first.velocity)+' m/s in 2 s. Both pushes gave the same force per kilogram.';
+      } else {
+        unlock.textContent = code+'Try another test. Can you make two different carts accelerate at the same rate? Change the push to match their velocity traces.';
+      }
+    }
+    function setRunning(running) {
+      active = running;
+      go.disabled = running;
+      force.disabled = running;
+      for (const button of pick) button.disabled = running;
+      input.disabled = running;
+      check.querySelector('button').disabled = running;
+    }
+    function selectCart() {
+      for (const button of pick) button.setAttribute('aria-pressed',button.dataset.cart===state.crate);
+      cart = {t:0,x:0,v:0};
+      trialForce = 0;
+      input.value = '';
+      const old = state.results[state.crate];
+      prompt(old ? 'Last test · '+old.force+' N changed velocity by '+f(old.velocity)+' m/s in 2 s.' : '');
+      dirty = true;
+    }
+    for (const button of pick) button.onclick = () => {
+      state.crate = button.dataset.cart;
+      persist();
+      selectCart();
+    };
+    force.oninput = labelForce;
+    go.onclick = () => {
+      cart = {t:0,x:0,v:0};
+      trialForce = Number(force.value);
+      setRunning(true);
+      prompt(trialForce ? '' : 'No push. Watch the readings for a moment.');
+      if (matchMedia('(max-width: 700px)').matches && canvas.getBoundingClientRect().bottom>window.innerHeight) {
+        q('.motion-instrument').scrollIntoView({block:'start',behavior:'instant'});
+      }
+    };
+    check.onsubmit = event => {
+      event.preventDefault();
+      const result = state.results[state.crate];
+      if (!result?.force) {
+        prompt('Run a test with a nonzero push first. With no net force, every cart here has zero acceleration.');
+        return;
+      }
+      const mass = Number(input.value);
+      const measured = result.force/(result.velocity/PUSH);
+      if (Math.abs(mass-measured)>.05) {
+        prompt('The last push was '+result.force+' N. Velocity changed by '+f(result.velocity)+' m/s in 2 s. Divide the velocity change by 2 first, then divide the force by that acceleration.');
+        return;
+      }
+      if (!state.solved.includes(state.crate)) state.solved.push(state.crate);
+      persist();
+      renderLabels();
+      prompt('Cart '+state.crate+' has a mass of '+f(measured)+' kg. '+result.force+' N ÷ '+f(result.velocity/PUSH)+' m/s² gives '+f(measured)+' kg.');
+    };
+    note.value = state.explanation;
+    note.onchange = () => { state.explanation=note.value; persist(); };
+    q('#motion-save-note').onclick = () => {
+      state.explanation = note.value;
+      persist();
+      q('#motion-save-note').textContent = 'Explanation saved';
+    };
+    note.oninput = () => { q('#motion-save-note').textContent='Save explanation'; };
+
+    function frame(dt) {
+      const mass = crates[state.crate];
+      if (active) {
+        advance(cart,dt,mass,trialForce);
+        if (cart.t>=END-.00001) {
+          setRunning(false);
+          const result = {force:trialForce,velocity:cart.v};
+          state.results[state.crate] = result;
+          persist();
+          renderLabels();
+          if (trialForce) {
+            prompt(trialForce+' N changed velocity by '+f(result.velocity)+' m/s in 2 s. Then acceleration fell to zero and velocity held steady. Use the push reading to find the mass.');
+          } else prompt('With zero net force the cart stayed at rest. Try a nonzero push to measure its mass.');
+        }
+        dirty = true;
+      }
+      if (!dirty) return;
+      const movingForce = active && cart.t<PUSH ? trialForce : 0;
+      const items = [f(cart.t,1)+' s',f(cart.v,1)+' m/s',f(movingForce/mass,1)+' m/s²',movingForce+' N'];
+      const text = items.join('|');
+      if (text!==lastReadings) {
+        items.forEach((item,i)=>{values[i].textContent=item;});
+        lastReadings = text;
+      }
+      q('#motion-stage').textContent = cart.t===0 ? 'Ready at 0 m' : cart.t<PUSH ? 'Push on' : 'Push off';
+      if (draw(canvas,cart,trialForce,mass,state.crate)) dirty = false;
+    }
+
+    new ResizeObserver(()=>{dirty=true;}).observe(canvas);
+    selectCart();
+    labelForce();
+    renderLabels();
+    Art.icons(root);
+    return {frame};
+  }
+
+  function draw(canvas,cart,force,mass,crate) {
+    const block = Art.fit(canvas);
+    if (!block) return false;
+    const {ctx,width:w,height:h} = block;
+    const axis = h*.30;
+    const left = 30, right = w-19;
+    const tx = t=>left+t/END*(right-left);
+    const px = metres=>w/2+metres/34*(w/2-23);
+    const vTop = axis+56, vBottom = h-22;
+    const vMid = (vTop+vBottom)/2;
+    const vy = velocity=>vMid-velocity/12*(vBottom-vTop)/2;
+    const ink = '#524638', rust = '#9a422a', sage = '#3c6050';
+    ctx.fillStyle='#f0e4cc'; ctx.fillRect(0,0,w,h);
+    ctx.font='11px Courier New, monospace';
+    ctx.fillStyle=ink; ctx.textAlign='center';
+    line(left,axis,right,axis,ink);
+    const spacing = w<400?16:8;
+    for (let i=-32;i<=32;i+=spacing) {
+      line(px(i),axis,px(i),axis+5,ink);
+      ctx.fillText(i+' m',px(i),axis+19);
+    }
+    const x = px(cart.x);
+    ctx.fillStyle='#dab15b'; ctx.fillRect(x-17,axis-20,34,14);
+    ctx.strokeStyle=ink; ctx.strokeRect(x-17,axis-20,34,14);
+    ctx.fillStyle=ink; ctx.fillText(crate,x,axis-9);
+    dot(x-10,axis-4,3.8); dot(x+10,axis-4,3.8);
+    if (cart.t>0&&cart.t<PUSH&&force) {
+      const sign=Math.sign(force);
+      line(x,axis-34,x+29*sign,axis-34,rust);
+      line(x+29*sign,axis-34,x+22*sign,axis-38,rust);
+      line(x+29*sign,axis-34,x+22*sign,axis-30,rust);
+    }
+    ctx.fillStyle='#e3e8d4';ctx.fillRect(tx(PUSH),vTop,right-tx(PUSH),vBottom-vTop);
+    for (const level of [-10,0,10]) {
+      line(left,vy(level),right,vy(level),level===0?ink:'#d0bea0');
+      ctx.fillStyle=ink;ctx.fillText(level,left-15,vy(level)+3);
+    }
+    ctx.textAlign='left';ctx.fillStyle=ink;
+    ctx.fillText('Velocity (m/s)',left,vTop-8);
+    ctx.textAlign='center';
+    for (const t of [0,1,2,3]) {
+      line(tx(t),vBottom,tx(t),vBottom+4,ink);
+      ctx.fillText(t+' s',tx(t),h-7);
+    }
+    ctx.setLineDash([3,4]);line(tx(PUSH),vTop,tx(PUSH),vBottom,sage);ctx.setLineDash([]);
+    const a=force/mass;
+    const pushed=Math.min(cart.t,PUSH);
+    ctx.lineWidth=2;
+    line(tx(0),vy(0),tx(pushed),vy(a*pushed),rust);
+    if(cart.t>PUSH) line(tx(PUSH),vy(a*PUSH),tx(cart.t),vy(cart.v),sage);
+    ctx.lineWidth=1;ctx.fillStyle=rust;dot(tx(cart.t),vy(cart.v),3.3);
+    return true;
+
+    function line(x1,y1,x2,y2,color) {
+      ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    function dot(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  }
+
+  return {read,init,advance};
+})();
+  </script>
+  <script>
+'use strict';
+
+const Notebook = (() => {
+  const FORMAT = 'doodle-universe-field-save';
+  const SAVE_VERSION = 1;
+  const LIMIT = 6*1024*1024;
+  const object = value => value!==null && typeof value==='object' && !Array.isArray(value);
+  const name = value => typeof value==='string' ? value.trim().replace(/\s+/g,' ').slice(0,36) : '';
+
+  function wrap(progress) {
+    return {format:FORMAT,version:SAVE_VERSION,savedAt:new Date().toISOString(),data:progress};
+  }
+
+  function parse(text) {
+    const file = JSON.parse(text);
+    if (!object(file) || file.format!==FORMAT) throw new Error('Choose a Doodle Universe save file.');
+    if (file.version!==SAVE_VERSION) throw new Error('This save uses a different format version.');
+    const data = file.data;
+    if (!object(data) || !Array.isArray(data.creatures) || !Array.isArray(data.planets) ||
+      !Array.isArray(data.activeCreature?.strokes) || !object(data.activeCreature.parts)) {
+      throw new Error('This save is missing part of the notebook.');
+    }
+    return data;
+  }
+
+  function create({dialog,openDialog,progress,normalise,persist,key,onName,onReplace}) {
+    const previousKey = key+'.before-import';
+    let installEvent = null;
+    const q = selector=>dialog.querySelector(selector);
+    const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+
+    window.addEventListener('beforeinstallprompt',event=>{
+      event.preventDefault();
+      installEvent = event;
+      const button = q('#notebook-install');
+      if (button) button.textContent = 'Install Doodle Universe';
+    });
+
+    function saveFile() {
+      const file = new Blob([JSON.stringify(wrap(progress),null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'doodle-universe-notebook-'+new Date().toISOString().slice(0,10)+'.json';
+      link.click();
+      window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+    }
+    function restore(raw) {
+      const candidate = normalise(raw);
+      openDialog('Review this notebook',
+        '<p class="muted" id="notebook-preview"></p><p class="muted">Replace this device’s notebook with this copy. The current notebook will be saved as the previous copy first.</p>'+
+        '<div class="assignment-actions"><button type="button" id="notebook-confirm" class="button solid">Use this notebook</button>'+
+        '<button type="button" id="notebook-cancel" class="button outline">Back</button></div>'+
+        '<p class="muted" id="notebook-error" role="status"></p>');
+      q('#notebook-preview').textContent = (candidate.name || 'Unnamed notebook')+' · '+candidate.creatures.length+
+        ' saved creatures · '+candidate.planets.length+' saved planets';
+      q('#notebook-cancel').onclick = open;
+      q('#notebook-confirm').onclick = () => {
+        try {
+          const replacement = JSON.stringify(candidate);
+          let current = progress;
+          const latest = localStorage.getItem(key);
+          try { if (latest) current = normalise(JSON.parse(latest)); } catch { /* Preserve the open copy if the stored one is broken. */ }
+          localStorage.setItem(previousKey,JSON.stringify(wrap(current)));
+          localStorage.setItem(key,replacement);
+          onReplace();
+          location.reload();
+        } catch {
+          q('#notebook-error').textContent = 'This browser could not write the replacement. The current notebook is still open.';
+        }
+      };
+    }
+    async function loadFile(file) {
+      const status = q('#notebook-state');
+      if (!file) return;
+      if (file.size>LIMIT) {
+        status.textContent = 'This file is too large for a notebook export.';
+        return;
+      }
+      try {
+        const raw = parse(await file.text());
+        if (dialog.open && status.isConnected) restore(raw);
+      }
+      catch (error) { status.textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message; }
+    }
+    async function install() {
+      const status = q('#notebook-state');
+      if (isInstalled()) { status.textContent = 'This copy is already open as an installed app.'; return; }
+      if (installEvent) {
+        const choice = installEvent;
+        installEvent = null;
+        try {
+          await choice.prompt();
+          const result = await choice.userChoice;
+          status.textContent = result.outcome==='accepted' ? 'The browser accepted the install.' : 'You can install from the browser menu later.';
+        } catch { status.textContent = 'Open the hosted game and use the browser menu to install it.'; }
+        return;
+      }
+      status.textContent = location.protocol==='file:' ?
+        'Open the hosted game to install it.' :
+        'Use Install app in your browser menu. On iPhone or iPad, open Share in Safari and choose Add to Home Screen.';
+    }
+    async function keep() {
+      const status = q('#notebook-state');
+      try {
+        const kept = await navigator.storage?.persist?.();
+        status.textContent = kept ? 'The browser granted persistent storage. Export a copy before switching devices.' :
+          'This browser did not grant persistent storage. Export a save file for a separate copy.';
+      } catch { status.textContent = 'Persistent storage is unavailable here. The export gives you a separate copy.'; }
+    }
+
+    function open() {
+      let previous = null;
+      try { previous = localStorage.getItem(previousKey); } catch { /* Storage can be disabled. */ }
+      openDialog('Your notebook',
+        '<form class="dialog-form notebook-name-form"><label>What should we call you?<input type="text" name="nickname" maxlength="36" autocomplete="off" placeholder="A first name or nickname"></label>'+
+        '<p class="muted">Your name appears on this device’s notebook and in the save file.</p>'+
+        '<button type="submit" class="button solid">Save name</button></form>'+
+        '<section class="notebook-actions" aria-label="Notebook files and install">'+
+        '<button type="button" class="button outline" id="notebook-export">Export notebook</button>'+
+        '<button type="button" class="button outline" id="notebook-pick">Import notebook</button>'+
+        '<input type="file" id="notebook-import" accept=".json,application/json" hidden>'+
+        '<button type="button" class="button outline" id="notebook-previous"'+(previous?'':' hidden')+'>Review previous copy</button>'+
+        '<button type="button" class="button outline" id="notebook-install">'+(installEvent?'Install Doodle Universe':'Install help')+'</button>'+
+        '<button type="button" class="text-button" id="notebook-keep">Request persistent storage</button></section>'+
+        '<p class="muted" id="notebook-state" role="status"></p>');
+      const form = q('.notebook-name-form');
+      form.elements.nickname.value = progress.name;
+      form.onsubmit = event => {
+        event.preventDefault();
+        const previousName = progress.name;
+        progress.name = name(form.elements.nickname.value);
+        if (persist()) {
+          q('#notebook-state').textContent = 'Name saved on this device.';
+          onName();
+        } else progress.name = previousName;
+      };
+      q('#notebook-export').onclick = saveFile;
+      q('#notebook-pick').onclick = () => q('#notebook-import').click();
+      q('#notebook-import').onchange = event=>loadFile(event.currentTarget.files[0]);
+      q('#notebook-previous').onclick = () => {
+        try { restore(parse(previous)); }
+        catch { q('#notebook-state').textContent = 'The previous copy could not be read.'; }
+      };
+      q('#notebook-install').onclick = install;
+      q('#notebook-keep').onclick = keep;
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) q('#notebook-state').textContent = 'This site is ready to reopen offline.';
+    }
+    return {open};
+  }
+
+  return {create,name,parse,wrap};
+})();
+  </script>
+  <script>
+'use strict';
+
 (() => {
   const {laws, planets, parts, inks, World, clamp, format} = Physics;
   const byId = id => document.getElementById(id);
@@ -2871,11 +3437,16 @@ const Recovery = (() => {
   fieldVisibility.observe(compareCanvas);
   const drawing = byId('drawing');
   const dialog = byId('dialog');
+  let diskSnapshot = null;
+  let replacingNotebook = false;
   const progress = readProgress();
   const bench = DropBench.init(byId('bench-page'),progress.benchLog,persist);
   const quiz = FieldQuiz.init(byId('quiz-page'),progress.quiz,persist);
   const recovery = Recovery.init(byId('recovery-page'),progress.recovery,persist);
-  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery']]);
+  const motion = MotionLab.init(byId('motion-page'),progress.motion,persist);
+  const notebook = Notebook.create({dialog,openDialog,progress,normalise:cleanProgress,persist,key:storageKey,
+    onName:syncName,onReplace:()=>{replacingNotebook=true;}});
+  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery'],['#motion','motion']]);
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -2899,6 +3470,14 @@ const Recovery = (() => {
   const secondCamera = { x: 0, y: 0 };
 
   function readProgress() {
+    try {
+      diskSnapshot = localStorage.getItem(storageKey);
+      return cleanProgress(JSON.parse(diskSnapshot || '{}'));
+    }
+    catch { return cleanProgress({}); }
+  }
+
+  function cleanProgress(input) {
     const object = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const elements = value => Array.isArray(value) ? value : [];
     const cleanText = (value, max = 32) => typeof value === 'string' ? value.slice(0,max) : '';
@@ -2921,8 +3500,7 @@ const Recovery = (() => {
         typeof item?.id === 'string' && item.id && typeof item.name === 'string' && item.name && item.data
           ? [{id:item.id,name:cleanText(item.name),data:clean(item.data)}] : []);
     }
-    let stored = {};
-    try { stored = object(JSON.parse(localStorage.getItem(storageKey) || '{}')); } catch { /* Start with a clean journal. */ }
+    const stored = object(input);
     return {
       creatures: slots(stored.creatures,cleanCreature).slice(0,5),
       planets: slots(stored.planets,data=>({...Physics.normalizeLaws(data),
@@ -2931,6 +3509,10 @@ const Recovery = (() => {
       benchLog: DropBench.readLog(stored.benchLog),
       quiz: FieldQuiz.read(stored.quiz),
       recovery: Recovery.read(stored.recovery),
+      motion: MotionLab.read(stored.motion),
+      name: Notebook.name(stored.name),
+      investigation: Object.fromEntries(['wonder','change','measure','explain'].map(field=>
+        [field,cleanText(stored.investigation?.[field],450)])),
       tourSeen: stored.tourSeen === true,
       muted: stored.muted !== false,
       discoveries: object(stored.discoveries),
@@ -2947,7 +3529,17 @@ const Recovery = (() => {
     toastTimer = setTimeout(() => { byId('toast').textContent = ''; }, 3600);
   }
   function persist() {
-    try { localStorage.setItem(storageKey, JSON.stringify(progress)); return true; }
+    if (replacingNotebook) return false;
+    try {
+      if (localStorage.getItem(storageKey)!==diskSnapshot) {
+        notify('Another tab saved this notebook. Export this tab’s changes or reload for the newer copy.');
+        return false;
+      }
+      const next = JSON.stringify(progress);
+      localStorage.setItem(storageKey,next);
+      diskSnapshot = next;
+      return true;
+    }
     catch { notify('Device storage is unavailable. Keep this tab open to retain progress.'); return false; }
   }
   function openDialog(title, body) {
@@ -2968,7 +3560,8 @@ const Recovery = (() => {
     byId('bench-page').hidden = page !== 'bench';
     byId('quiz-page').hidden = page !== 'quiz';
     byId('recovery-page').hidden = page !== 'recovery';
-    byId('mode-page').hidden = ['lab','bench','quiz','recovery'].includes(page);
+    byId('motion-page').hidden = page !== 'motion';
+    byId('mode-page').hidden = ['lab','bench','quiz','recovery','motion'].includes(page);
     const route = routes.get(location.hash);
     if (route && page !== route) clearFragment();
     for (const button of document.querySelectorAll('[data-page]')) {
@@ -2984,6 +3577,8 @@ const Recovery = (() => {
       byId('quiz-title').focus({preventScroll:true});
     } else if (page === 'recovery') {
       byId('recovery-title').focus({preventScroll:true});
+    } else if (page === 'motion') {
+      byId('motion-title').focus({preventScroll:true});
     } else renderMode(page);
     if (scroll) window.scrollTo({top:0,behavior:'instant'});
   }
@@ -2999,7 +3594,7 @@ const Recovery = (() => {
     if (assignment) leaveAssignment();
     selectPage('lab');
   };
-  for (const page of ['bench','quiz','recovery']) {
+  for (const page of ['bench','quiz','recovery','motion']) {
     byId(page+'-link').onclick = event => {
       if (location.hash !== '#'+page || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -3010,6 +3605,11 @@ const Recovery = (() => {
       byId(page+'-link').focus({preventScroll:true});
     };
   }
+  function syncName() {
+    byId('notebook-name').textContent = progress.name ? 'Notebook of '+progress.name : 'Name your notebook';
+  }
+  byId('notebook-name').onclick = notebook.open;
+  byId('notebook-open').onclick = notebook.open;
 
   function syncTour() {
     byId('first-tour').hidden = progress.tourSeen || Boolean(assignment);
@@ -3440,6 +4040,8 @@ const Recovery = (() => {
       [Physics.density(p).toFixed(3)+' kg/m³ · air','¹ The slider sets density at 15 °C. Cold air is denser at equal pressure.'],
       [world.drag.toFixed(2)+' N · drag','Drag opposes motion relative to the air.'],
       [world.lift.toFixed(2)+' N · wing lift','Moving air over larger wings produces more upward force.'],
+      [world.vx.toFixed(1)+' m/s · horizontal velocity','Positive moves right. Negative moves left.'],
+      [world.vy.toFixed(1)+' m/s · vertical velocity','Positive moves up. Negative moves down.'],
       [p.air ? Physics.soundSpeed(p.temp).toFixed(1)+' m/s · sound' : 'No sound propagation','Sound travels as pressure waves through matter.'],
       [(world.ax).toFixed(2)+' m/s² · horizontal acceleration','Net horizontal force divided by mass.'],
       [(world.ay).toFixed(2)+' m/s² · vertical acceleration','Upward is positive. On the ground the surface supports the creature.'],
@@ -3502,6 +4104,7 @@ const Recovery = (() => {
     } else if (currentPage === 'bench') bench.frame(dt);
     else if (currentPage === 'quiz') quiz.frame(dt);
     else if (currentPage === 'recovery') recovery.frame(dt);
+    else if (currentPage === 'motion') motion.frame(dt);
     requestAnimationFrame(animate);
   }
 
@@ -3581,6 +4184,17 @@ const Recovery = (() => {
   function modeHeader(title, subtitle, action = '') {
     return '<div class="heading mode-heading"><div><h1>' + title + '<span>.</span></h1><p>' + subtitle + '</p></div>' + action + '</div>';
   }
+  function investigationForm(section) {
+    const form = section.querySelector('#investigation-form');
+    for (const field of ['wonder','change','measure','explain']) form.elements[field].value = progress.investigation[field];
+    form.onsubmit = event => {
+      event.preventDefault();
+      for (const field of ['wonder','change','measure','explain']) {
+        progress.investigation[field] = form.elements[field].value.slice(0,450);
+      }
+      if (persist()) form.querySelector('output').textContent = 'Investigation saved';
+    };
+  }
   function renderMode(page) {
     const section = byId('mode-page');
     if (page === 'missions') {
@@ -3596,12 +4210,20 @@ const Recovery = (() => {
       }).join('');
     } else if (page === 'journal') {
       const count = discoveries.filter(d=>progress.discoveries[d.id]).length;
-      section.innerHTML = modeHeader('Field journal',count + ' of 30 discoveries logged') + '<ul class="journal-list">' +
+      section.innerHTML = modeHeader('Field journal',count + ' of 30 discoveries logged') +
+        '<details class="investigation"><summary>Start your own test</summary><form id="investigation-form" class="dialog-form">' +
+        '<label>What are you wondering?<input type="text" name="wonder" maxlength="450" placeholder="Would Pip jump higher if I only changed gravity?"></label>' +
+        '<label>One thing I’ll change<input type="text" name="change" maxlength="450" placeholder="Gravity"></label>' +
+        '<label>What I’ll measure<input type="text" name="measure" maxlength="450" placeholder="Peak height of the jump"></label>' +
+        '<label>What the evidence changed<textarea name="explain" rows="2" maxlength="450"></textarea></label>' +
+        '<div class="assignment-actions"><button type="submit" class="button solid">Keep this investigation</button><output></output></div></form></details>' +
+        '<ul class="journal-list">' +
         discoveries.map(d => {
           const found = progress.discoveries[d.id];
           return '<li' + (found ? ' class="unlocked"' : '') + '><h3>' + (found ? d.name : 'Clue ' + d.id) + '</h3><p>' +
             (found ? d.note : d.clue) + '</p></li>';
         }).join('') + '</ul>';
+      investigationForm(section);
     } else if (page === 'records') {
       section.innerHTML = modeHeader('Records','Personal bests from the test field') + '<ul class="record-list">' +
         records.map(record=>{
@@ -3819,14 +4441,17 @@ const Recovery = (() => {
     if (entry) startMystery(entry);
     else {
       if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
-      if (['bench','quiz','recovery'].includes(currentPage)) selectPage('lab');
+      if (['bench','quiz','recovery','motion'].includes(currentPage)) selectPage('lab');
       if (hasMystery) notify('This mystery link is incomplete or invalid.');
     }
   }
 
-  makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); syncTour(); Art.icons();
+  makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); syncTour(); syncName(); Art.icons();
   window.addEventListener('hashchange',openShared);
   openShared();
+  if ('serviceWorker' in navigator && location.protocol!=='file:') {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
   requestAnimationFrame(animate);
 })();
   </script>
