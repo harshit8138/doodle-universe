@@ -1,10 +1,38 @@
 # Doodle Universe
 
-**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Moon lab](https://harshit8138.github.io/doodle-universe/#moon)** · [Motion lab](https://harshit8138.github.io/doodle-universe/#motion) · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
+**[Play The Secret Second](https://harshit8138.github.io/doodle-universe/)** · [Find the impostor](https://harshit8138.github.io/doodle-universe/#impostor) · [Make it gigantic](https://harshit8138.github.io/doodle-universe/#giant) · [Hide a drawing](https://harshit8138.github.io/doodle-universe/#hide)
 
-Draw a creature, give it wings or a parachute, and see which parts help under different laws. Start with Pip on Mars, or make a creature of your own.
+I made this for my younger brother. He likes cracking codes, catching mistakes and watching experiments get scaled up. So I hid a word in a drawing he hasn’t made yet.
 
-Switch between **English** and **Hinglish** from the header. Hinglish uses English letters throughout. The lab saves your choice on this browser and keeps your experiment, creature, and notebook in place when you switch.
+## A drawing with a second life
+
+Draw on the dotted paper, or launch the rocket. Try to catch two different pictures in one flight. If one flashes past, drag the time ruler backwards. Type the four letters you find to change a law of nature.
+
+- **Follow a dot.** Tap any speck of ink. Can you find one that is still rising when another is falling?
+- **Find the impostor.** Watch five launches. One dot gets a hidden push. Identify the dot and the instant of the push. The marks are 0.2 seconds apart. Use the sideways velocity reading to check your idea. There are 50 combinations of dot, time and direction.
+- **Make it gigantic.** The desk drawing is 20 cm wide. The stadium drawing is 20 m wide. Their clocks run at different speeds. Find a launch speed that gets the two pictures to line up.
+- **Hide a drawing.** Sketch something only the other player will recognise. Seal the drawing and pass the phone, or make a link. The next player gets fresh paper. After the reveal, save both pictures on one postcard.
+
+<details>
+<summary>How can the same dots draw two pictures?</summary>
+
+The game samples each drawing at 1,080 points. It pairs each point in the first drawing with one point in the second. For each pair it works backwards to find the starting position and velocity that hit those two spots one second apart. After launch, every point follows the free-fall equations, with upward positive.
+
+- x(t) = x₀ + vₓt
+- y(t) = y₀ + vᵧt − ½gt²
+
+The ink travels in a vacuum with no collisions and uniform gravity. At the same time in two flights, changing gravity shifts every dot by the same distance. After two seconds, the difference between Earth gravity and zero gravity is ½ × 9.81 × 2² = 19.62 metres. The gaps between dots can change as time passes. They match when you compare the two flights at the same instant.
+
+The camera zooms to keep the ink in view. The desk and stadium have separate rulers. The impostor tracks exaggerate sideways motion so a small push is visible.
+</details>
+
+## Open the notebook
+
+Use **Notebook index** to reach every experiment. In [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab), start with Pip on Mars, or draw your own creature. Give it wings or a parachute and see which parts help under different laws.
+
+The header switches between **English** and **Hinglish**. Instructions and clues use a light mix of Hindi in English letters and English. Controls, units and science terms stay in English.
+
+[Moon lab](https://harshit8138.github.io/doodle-universe/#moon) · [Motion lab](https://harshit8138.github.io/doodle-universe/#motion) · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo)
 
 ## Catch the Moon looking the same twice
 
@@ -28,7 +56,7 @@ The [Field quiz](https://harshit8138.github.io/doodle-universe/#quiz) deals 129 
 
 Open **Journal → Start your own test** when a result raises a new question. Write down one change, one measurement, and what the result made you reconsider.
 
-**Quick tour** is available on the first visit and in the footer. Its three stops take you to a jump with Pip, a controlled pair of drops, and a one-question experiment.
+**Quick tour** is available on the first visit to Planet Lab and in the footer. Its three stops take you to a jump with Pip, a controlled pair of drops, and a one-question experiment.
 
 ## Three things worth trying
 
@@ -52,10 +80,10 @@ In the game, drag grows with the square of speed relative to the air. Each drop 
 
 ## Run your own copy
 
-The repository’s `index.html` contains the game, artwork, and sounds. It can play by itself. To run the installable app locally, put `index.html`, `manifest.webmanifest`, `sw.js`, and both icon PNGs in one folder, then serve it with `python3 -m http.server 3000`. Visit `http://localhost:3000/`. The hosted app installs from the browser menu and works offline after the first successful load.
+The [standalone index.html](https://raw.githubusercontent.com/harshit8138/doodle-universe/main/index.html) contains the game, artwork, and sounds. Save the file and open it in a browser to play. The editable source archive also needs its neighbouring CSS and JavaScript files. To run the installable app locally, put `index.html`, `manifest.webmanifest`, `sw.js`, and both icon PNGs in one folder, then serve it with `python3 -m http.server 3000`. Visit `http://localhost:3000/`. The hosted app installs from the browser menu and works offline after the first successful load.
 
 Use **Notebook & install** to set a local nickname, export a JSON save, or preview and import a notebook. Import keeps a previous copy on the device. Export a file before switching devices or clearing browser data. The app asks the browser for persistent storage only when you choose it. Mystery links carry the laws and note in the URL fragment. The nickname and quiz explanations stay out of those links.
 
-## API decision
+Your regular sketch is saved in the notebook. A hidden drawing and the guest’s sketch stay temporary. A drawing link includes a compressed single-colour sketch in the URL fragment. Anyone who gets the link can see the drawing. Leave names and private information out of drawings, postcards and mystery messages.
 
-The game checks predictions with its simulator and runs its coaching prompts on the device. This lets a judge start immediately and keeps explanations available offline. Inception Labs documents free starter tokens with an account and API key. CodeCraft API advertises a free tier alongside paid plans and asks users to sign up and create a key. Public API documentation for the exact names NaraRouter and BluesMind could not be verified. A hosted coach would need a server to protect its key and a decision about where learner text goes. [Inception Labs quick start](https://docs.inceptionlabs.ai/get-started) · [CodeCraft API](https://codecraftapi.com/)
+The game runs locally with plain HTML, CSS and JavaScript. There are no accounts, analytics scripts, external assets or API keys. The optional science links open other sites and require an internet connection.
