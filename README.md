@@ -1,8 +1,16 @@
 # Doodle Universe
 
-**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Motion lab](https://harshit8138.github.io/doodle-universe/#motion)** · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
+**[Play Doodle Universe](https://harshit8138.github.io/doodle-universe/)** · **[Moon lab](https://harshit8138.github.io/doodle-universe/#moon)** · [Motion lab](https://harshit8138.github.io/doodle-universe/#motion) · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo) · [Get the standalone index.html](index.html)
 
 Draw a creature, give it wings or a parachute, and see which parts help under different laws. Start with Pip on Mars, or make a creature of your own.
+
+Switch between **English** and **Hinglish** from the header. Hinglish uses English letters throughout. The lab saves your choice on this browser and keeps your experiment, creature, and notebook in place when you switch.
+
+## Catch the Moon looking the same twice
+
+In the **Moon lab**, move the Moon through a 29.5-day phase cycle. The orbit diagram shows which half the Sun lights, and the Earth view shows how much of that half we can see. Save two half-lit views and compare which side is bright in the diagram. Earth's shadow is involved in a lunar eclipse. During ordinary phases, what changes is how much of the sunlit half faces us.
+
+The Moon lab's **Science trails** link to NASA footage and interactive PhET experiments. Try bending a light ray, follow a wave, or look for what happens to a star's brightness when a planet crosses in front of it. Each link has a question to take with you.
 
 ## Find a mass without a scale
 

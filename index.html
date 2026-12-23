@@ -228,13 +228,15 @@ dialog::backdrop { background: #29231cb0; }
   .lab-grid, .workshop-grid { gap: 17px; }
   .laws { padding-inline: 13px; }
 }
-@media (max-width: 720px) {
-  .mast-inner, .shell { padding-inline: 15px; }
+@media (max-width: 840px) {
   .mast-inner { flex-wrap: wrap; gap: 0 10px; padding-top: 8px; }
   .brand { min-height: 43px; }
   .navigation { order: 3; flex: 1 0 100%; gap: 0; justify-content: space-between; }
   .navigation button { min-height: 40px; font-size: 13px; }
   .mute { width: 36px; height: 36px; }
+}
+@media (max-width: 720px) {
+  .mast-inner, .shell { padding-inline: 15px; }
   .heading { padding-top: 24px; margin-bottom: 17px; }
   .heading p { font-size: 14px; }
   .lab-grid, .workshop-grid { grid-template-columns: minmax(0,1fr); }
@@ -529,6 +531,44 @@ dialog::backdrop { background: #29231cb0; }
 .investigation summary { cursor: pointer; font-weight: 700; color: var(--rust-dark); }
 .investigation form { margin-top: 10px; }
 .investigation input, .investigation textarea { min-width: 0; width: 100%; resize: vertical; }
+
+.mast-tools { display: flex; align-items: center; gap: 7px; }
+.mast-tools select { min-height: 36px; padding: 5px 6px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-light); font-size: 13px; }
+.moon-heading { flex-wrap: wrap; }
+.moon-sheet { display: grid; grid-template-columns: minmax(265px,.85fr) minmax(0,1.65fr); background: var(--paper-light); border: 1px solid var(--ink); box-shadow: 4px 4px 0 #34291f20; }
+.moon-controls { min-width: 0; padding: 18px; border-right: 1px solid var(--ink); }
+.moon-controls h2, .moon-notes h2, .science-trails h2 { font: bold clamp(23px,3vw,32px)/1.1 var(--serif); letter-spacing: -.03em; }
+.moon-controls p { margin-top: 6px; line-height: 1.45; }
+.moon-controls label { display: flex; justify-content: space-between; gap: 7px; font-weight: 700; margin-top: 16px; }
+.moon-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.moon-task { margin-top: 15px; padding: 10px; border-left: 3px solid var(--sage); background: #e9ecda; }
+.moon-task p:last-child:not(:empty) { padding-top: 6px; border-top: 1px solid #b1b39f; }
+.moon-observatory { min-width: 0; background: #f5ebd8; }
+.moon-captions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.moon-captions h2 { font: bold 18px/1.1 var(--serif); padding: 9px; }
+.moon-captions h2 + h2 { border-left: 1px solid var(--rule); }
+.moon-chart { display: block; width: 100%; height: clamp(167px,28vw,280px); border-block: 1px solid var(--rule); }
+.moon-reading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; border-bottom: 1px solid var(--rule); padding: 8px 10px; }
+.moon-reading span { color: var(--rust-dark); font-family: var(--mono); }
+.moon-model { padding: 8px 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.moon-notes, .science-trails { margin-top: 18px; padding: 13px; border: 1px solid var(--rule); background: var(--paper-light); }
+.moon-notes ul { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 9px 0 0; font-size: 13px; }
+.science-trails ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.science-trails li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; border-top: 1px solid var(--rule); padding: 8px 0; }
+.science-trails p { margin-top: 3px; line-height: 1.4; }
+.science-trails a { color: var(--rust-dark); font-weight: 700; }
+@media (max-width: 700px) {
+  .moon-sheet { grid-template-columns: minmax(0,1fr); }
+  .moon-controls { border-right: none; border-bottom: 1px solid var(--ink); padding: 12px; }
+  .moon-captions h2 { font-size: 15px; }
+  .moon-chart { height: clamp(156px,42vw,245px); }
+}
+@media (max-width: 390px) {
+  .mast-tools { gap: 4px; }
+  .mast-tools select { min-height: 32px; padding: 4px; font-size: 12px; }
+  .brand { font-size: 19px; gap: 7px; }
+  .brand-mark { width: 27px; height: 27px; }
+}
   </style>
 </head>
 <body>
@@ -542,7 +582,10 @@ dialog::backdrop { background: #29231cb0; }
         <button type="button" data-page="journal">Journal</button>
         <button type="button" data-page="records">Records</button>
       </nav>
-      <button type="button" id="mute" class="icon-button mute" aria-label="Sound off" aria-pressed="false" title="Toggle sound"><span data-icon="mute"></span></button>
+      <div class="mast-tools">
+        <select id="interface-language" aria-label="Language"><option value="en">English</option><option value="hi-Latn">Hinglish</option></select>
+        <button type="button" id="mute" class="icon-button mute" aria-label="Sound off" aria-pressed="false" title="Toggle sound"><span data-icon="mute"></span></button>
+      </div>
     </div>
   </header>
   <main class="shell">
@@ -553,7 +596,8 @@ dialog::backdrop { background: #29231cb0; }
           <h1>Planet Lab<span>.</span></h1>
           <p>Build a creature. Change the laws. See what happens.</p>
         </div>
-        <div class="heading-actions"><a class="button solid" id="motion-link" href="#motion"><span data-icon="push"></span> Motion lab</a>
+        <div class="heading-actions"><a class="button solid" id="moon-link" href="#moon"><span data-icon="orbit"></span> Moon lab</a>
+        <a class="button outline" id="motion-link" href="#motion"><span data-icon="push"></span> Motion lab</a>
         <a class="button outline recovery-link" id="recovery-link" href="#recovery"><span data-icon="chute"></span> Weather drop</a>
         <a class="button outline bench-link" id="bench-link" href="#bench"><span data-icon="drop"></span> Drop bench</a>
         <a class="button outline quiz-link" id="quiz-link" href="#quiz"><span data-icon="quiz"></span> Field quiz</a>
@@ -664,12 +708,777 @@ dialog::backdrop { background: #29231cb0; }
     <section id="quiz-page" aria-labelledby="quiz-title" hidden></section>
     <section id="recovery-page" aria-labelledby="recovery-title" hidden></section>
     <section id="motion-page" aria-labelledby="motion-title" hidden></section>
+    <section id="moon-page" aria-labelledby="moon-title" hidden></section>
     <footer class="footer"><span><span data-icon="orbit"></span> Doodle Universe</span>
       <div class="footer-links"><button type="button" id="quick-tour" class="text-button">Quick tour</button><button type="button" id="model-notes" class="text-button">Model notes</button><button type="button" id="notebook-open" class="text-button">Notebook &amp; install</button></div>
       <span>Progress saved on this device</span></footer>
   </main>
   <dialog id="dialog"><div id="dialog-body"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+'use strict';
+
+const Language = (() => {
+  const key = 'doodle-universe.language';
+  const catalog = new Map();
+  const patterns = [];
+  const originals = new WeakMap();
+  const savedAttributes = new WeakMap();
+  const attributes = ['aria-label','title','placeholder'];
+  const ignored = 'script,style,[data-keep-text],.quiz-thoughts';
+  let current = 'en';
+  let select;
+  try { if (localStorage.getItem(key)==='hi-Latn') current = 'hi-Latn'; } catch { /* Use English when storage is unavailable. */ }
+
+  function pair(en,hi) {
+    if (typeof en==='string' && typeof hi==='string') catalog.set(en.trim(),hi);
+  }
+
+  function add(entries) {
+    for (const [en,hi] of Object.entries(entries)) pair(en,hi);
+  }
+
+  function rule(expression,replace) {
+    patterns.push([expression,replace]);
+  }
+
+  function translate(source) {
+    if (current==='en' || !source?.trim()) return source;
+    const text = source.trim();
+    let copy = catalog.get(text);
+    if (copy===undefined) {
+      for (const [expression,replace] of patterns) {
+        if (expression.test(text)) {
+          copy = text.replace(expression,replace);
+          break;
+        }
+      }
+    }
+    return copy===undefined ? source : source.replace(text,()=>copy);
+  }
+
+  function text(node) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(ignored) || !node.data.trim()) return;
+    const before = originals.get(node);
+    const source = before?.last===node.data ? before.source : node.data;
+    const last = translate(source);
+    if (last!==node.data) node.data = last;
+    if (source!==last) originals.set(node,{source,last});
+    else originals.delete(node);
+  }
+
+  function labels(node) {
+    if (node.closest(ignored)) return;
+    const saved = savedAttributes.get(node) || {};
+    for (const key of attributes) {
+      const value = node.getAttribute(key);
+      if (!value) continue;
+      const source = saved[key]?.last===value ? saved[key].source : value;
+      const last = translate(source);
+      if (last!==value) node.setAttribute(key,last);
+      if (source!==last) saved[key] = {source,last};
+      else delete saved[key];
+    }
+    if (Object.keys(saved).length) savedAttributes.set(node,saved);
+    else savedAttributes.delete(node);
+  }
+
+  function walk(root) {
+    if (root.nodeType===Node.TEXT_NODE) { text(root); return; }
+    if (root.nodeType!==Node.ELEMENT_NODE || root.closest(ignored)) return;
+    labels(root);
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(node) {
+        return node.nodeType===Node.ELEMENT_NODE && node.matches(ignored) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeType===Node.TEXT_NODE) text(node);
+      else if (attributes.some(name=>node.hasAttribute(name))) labels(node);
+    }
+  }
+
+  function set(locale) {
+    current = locale==='hi-Latn' ? locale : 'en';
+    select.value = current;
+    document.documentElement.lang = current;
+    try { localStorage.setItem(key,current); } catch { /* The active tab still keeps its language. */ }
+    walk(document.body);
+    document.dispatchEvent(new Event('languagechange'));
+  }
+
+  function start(control) {
+    select = control;
+    select.value = current;
+    select.onchange = ()=>set(select.value);
+    document.documentElement.lang = current;
+    if (current!=='en') walk(document.body);
+    const observer = new MutationObserver(records=>{
+      if (current==='en') return;
+      for (const record of records) {
+        if (record.type==='characterData') text(record.target);
+        else if (record.type==='attributes') labels(record.target);
+        else for (const node of record.addedNodes) walk(node);
+      }
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+  }
+
+  return {add,pair,rule,start,t:translate};
+})();
+  </script>
+  <script>
+'use strict';
+
+(() => {
+  function entries(text) {
+    for (const line of text.trim().split('\n')) {
+      const [en,hi] = line.split(' | ');
+      if (en && hi) Language.pair(en,hi);
+    }
+  }
+
+  entries(`
+Language | Bhasha
+Doodle Universe home | Doodle Universe ka home
+Game modes | Khel ke modes
+Free play | Khula khel
+Missions | Missions
+Mysteries | Rahasya
+Journal | Diary
+Field journal | Lab diary
+Records | Records
+Toggle sound | Sound on ya off karo
+Sound off | Sound band hai
+Sound on | Sound chalu hai
+EXPERIMENT STATION | EXPERIMENT KI LAB
+Planet Lab | Planet Lab
+Build a creature. Change the laws. See what happens. | Apna creature banao. Physics ke rules badlo. Phir dekho kya hota hai.
+Creature Lab | Creature banao
+Moon lab | Chaand ki lab
+Motion lab | Motion ki lab
+Weather drop | Weather recorder girao
+Drop bench | Drop test
+Field quiz | Socho aur test karo
+Planet laws | Planet ke rules
+First time in the lab? | Lab mein pehli baar?
+Try a jump, a paired drop, and one prediction. | Ek jump, do cheezon ka drop aur ek andaaza try karo.
+Quick tour | Chhota tour
+Dismiss quick tour | Tour ka message hatao
+Three stops in the lab | Lab mein teen chhote stops
+Send Pip up. | Pip ko jump karao.
+Start with one jump. Watch the dotted path turn back toward the ground. | Ek jump se shuru karo. Dotted raasta dekho, jo wapas zameen ki taraf mudta hai.
+Jump in Planet Lab | Planet Lab mein jump
+Change one thing. | Ek hi cheez badlo.
+Drop a ball and paper in vacuum. Keep the same height when you add air. | Vacuum mein ball aur paper girao. Hawa add karte waqt height wahi rakho.
+Open Drop bench | Drop test kholo
+Make a hunch testable. | Apne andaaze ko test karo.
+Does a ball pushed sideways spend longer in the air? Pick an answer and watch both tracks. | Side mein dhakka dene se ball zyada der hawa mein rahegi? Andaaza lagao aur dono raaste dekho.
+Try one question | Ek sawaal try karo
+Name your notebook | Notebook ko naam do
+Your notebook | Apni notebook
+Notebook & install | Notebook aur install
+Progress saved on this device | Progress isi device par save hai
+Model notes | Model kaise kaam karta hai
+Close | Band karo
+Open | Khula
+Packed | Band
+Live | Live
+LIVE | CHAL RAHA HAI
+PAUSED | RUKA HAI
+Experiment field | Test ka maidan
+Mars test field | Mars ka test maidan
+Uncharted test field | Anjaan planet ka maidan
+Uncharted world | Anjaan planet
+UNCHARTED | ANJAAN
+Reset experiment | Test phir se shuru karo
+Experiment reset. | Test shuru se set ho gaya.
+Slow | Dheere
+Quarter speed | Ek chauthai speed
+Pause | Rok do
+Play | Chalao
+HEIGHT | OONCHAI
+SPEED | SPEED
+TIME | WAQT
+Field tools | Test ke tools
+Drop sample | Kya giraoge?
+Ball | Ball
+Paper | Kagaz
+Jump | Koodo
+Push | Dhakka
+Drop | Girao
+Launch | Uchhalo
+Chute | Parachute
+Shout | Awaaz lagao
+Pour | Dalo
+Give the creature a horizontal impulse | Creature ko side mein dhakka do
+Drop the selected sample from 5 m | Chuni hui cheez 5 m se girao
+Launch the creature from 5 m with an angled spring | Spring se creature ko 5 m ki oonchai se uchhalo
+Deploy or stow an attached parachute | Laga hua parachute kholo ya band karo
+Send a sound pulse | Awaaz ki ek lehar bhejo
+Pour a sample of water | Thoda paani dalo
+Gravity | Gravity
+Gravity (m/s²) | Gravity (m/s²)
+Air density¹ | Hawa ki density¹
+Air density | Hawa ki density
+Air density (kg/m³) | Hawa ki density (kg/m³)
+Wind | Hawa ki chaal
+Wind (m/s) | Hawa ki chaal (m/s)
+Ground friction | Zameen ka friction
+Temperature | Temperature
+Temperature (°C) | Temperature (°C)
+Day length | Din ki lambai
+Day length (h) | Din ki lambai (h)
+Save planet | Planet save karo
+My planets | Mere planets
+Compare planets | Planets compare karo
+Second planet | Doosra planet
+Show the maths | Hisaab dekho
+Back to the test field | Maidan par lauto
+Back to test field | Maidan par lauto
+Back to Planet Lab | Planet Lab mein lauto
+Jupiter uses a fictional test platform. | Jupiter ke test ke liye ek kalpanik platform hai.
+Both planets receive the same field commands. | Dono planets par wahi test saath mein chalega.
+Land before jumping again. | Dobara jump karne se pehle zameen par aao.
+Takeoff from the surface. | Zameen se jump shuru.
+Released from the spring platform at 5 m. | Spring ne 5 m se chhoda.
+Horizontal push along the surface. | Zameen ke saath side mein dhakka.
+Horizontal push in midair. | Hawa mein side ka dhakka.
+Released a paper square at 5 m. | Kagaz ka tukda 5 m se chhoda.
+Released a test ball at 5 m. | Ball 5 m se chhodi.
+Attach a parachute in Creature Lab first. | Pehle Creature Lab mein parachute lagao.
+Canopy deployed. | Parachute khul gaya.
+Canopy stowed. | Parachute band hai.
+The listening post detected no sound in vacuum. | Vacuum mein receiver ko awaaz nahi mili.
+The sample formed ice crystals. | Sample se baraf ke crystals bane.
+The sample became water vapour. | Sample bhaap ban gaya.
+The sample stayed liquid. | Sample liquid paani hi raha.
+Press Play to see it move. | Harkat dekhne ke liye Chalao dabao.
+The body and attached parts add up. | Body aur sab parts ka mass judta hai.
+Weight equals mass × gravity. | Weight = mass × gravity. Weight ek force hai.
+¹ The slider sets density at 15 °C. Cold air is denser at equal pressure. | ¹ Slider 15 °C par density set karta hai. Same pressure par thandi hawa zyada dense hoti hai.
+Drag opposes motion relative to the air. | Hawa ke muqable motion ka virodh drag karta hai.
+Moving air over larger wings produces more upward force. | Bade wings ke upar hawa se zyada lift milti hai.
+Positive moves right. Negative moves left. | Positive matlab right, negative matlab left.
+Positive moves up. Negative moves down. | Positive matlab upar, negative matlab neeche.
+Sound travels as pressure waves through matter. | Matter mein sound pressure ki lehron ki tarah chalti hai.
+Net horizontal force divided by mass. | Side ka net force, mass se divide karo.
+Upward is positive. On the ground the surface supports the creature. | Upar positive hai. Zameen par surface creature ko sambhalti hai.
+One test second advances the daylight clock by one hour. | Test ka ek second, local ghadi ka ek ghanta hai.
+SPECIMEN WORKSHOP | APNA CREATURE
+Body sketch | Body ki drawing
+DRAW MODE | DRAW KARO
+Ink colours | Ink ke rang
+Undo stroke | Pichhli line hatao
+Clear body | Drawing saaf karo
+Attach parts | Parts jodo
+Select a part to fit it. Drag it on the sketch to move it. | Part chuno aur sketch par kheenchkar jagah badlo.
+Draw | Draw karo
+Legs | Pair
+Wings | Wings
+Eyes | Aankhen
+Tail | Poonch
+Remove part | Part hatao
+Save creature | Creature save karo
+My creatures | Mere creatures
+Save planet | Planet save karo
+Save | Save karo
+Load | Kholo
+Delete | Mitao
+Keep save | Save rakho
+Delete save | Save mitao
+No saved creatures yet. | Abhi koi creature save nahi hai.
+No saved planets yet. | Abhi koi planet save nahi hai.
+Name | Naam
+Use an existing name to replace that save. | Purane save ko badalne ke liye wahi naam use karo.
+All five creature slots are in use. Replace an existing name or delete a save. | Paanch slots bhare hain. Purana naam use karo ya ek save hatao.
+Enter a name first. | Pehle naam likho.
+Larger legs give a stronger push on takeoff and add mass. | Bade pair jump mein zyada push dete hain aur mass badhate hain.
+Larger wings generate more lift as air moves past them. | Hawa guzarne par bade wings zyada lift dete hain.
+Larger eyes track dropped balls and water from farther away. | Badi aankhen ball aur paani ko zyada door se track karti hain.
+A larger tail steadies the creature’s rotation in moving air. | Hawa mein badi poonch ghoomne ko kam karti hai.
+Deploy it in the field. More canopy area slows a fall in air. | Maidan mein parachute kholo. Hawa mein bada parachute girna dheema karta hai.
+Start | Shuru karo
+Resume | Wahin se chalao
+Replay | Dobara khelo
+COMPLETE | POORA
+Back to missions | Missions par lauto
+Back to mysteries | Rahasyon par lauto
+The trial log keeps finished tests when you change planets or reset the field. | Planet badalne ya reset karne par poore tests log mein rehte hain.
+Personal bests from the test field | Maidan ke apne best records
+Longest jump | Sabse lamba jump
+Slowest fall | Sabse dheemi girawat
+Farthest slide | Sabse lambi slide
+Horizontal distance between takeoff and landing. | Jump shuru se landing tak ki seedhi doori.
+Average speed from the peak to touchdown after falling at least 2 m. | Kam se kam 2 m girne par, sabse upar se landing tak ki average speed.
+Distance from a ground push to a full stop. | Zameen par dhakke se poori tarah rukne tak ki doori.
+Mystery planets | Rahasyamayi planets
+Investigate | Jaanch karo
+Make a mystery | Apna rahasya banao
+CHARTED | JAANCH POORI
+Evidence log | Saboot ka log
+Run tests, save observations, then state the six hidden laws. | Test chalao, observations save karo, phir chhe chhupe rules batao.
+Use the field tools, then save the instrument readings you collect. | Maidan ke tools use karo aur instrument ki readings save karo.
+Save reading | Reading save karo
+Start daylight dial | Din ki ghadi chalao
+Dial running… | Ghadi chal rahi hai…
+The daylight dial is timing a two-hour advance. | Ghadi do local ghante ka badlav naap rahi hai.
+State the laws | Rules batao
+View answers | Jawaab dekho
+The laws match your readings. | Rules tumhari readings se milte hain.
+Check answers | Jawaab check karo
+All six laws match your evidence. | Saare chhe rules tumhare saboot se mil gaye.
+Choose | Chuno
+Planet name | Planet ka naam
+Uncharted world | Anjaan planet
+Message | Message
+A note for the explorer | Jaanch karne wale ke liye note
+Vacuum mysteries use zero wind. The link carries the laws and your message. The explorer brings their own creature. | Vacuum wale rahasya mein hawa ki chaal zero hoti hai. Link mein rules aur tumhara message hoga. Dost apna creature la sakta hai.
+Create link | Link banao
+Mystery link | Rahasya ka link
+Link | Link
+Copy link | Link copy karo
+Try mystery | Rahasya try karo
+Mystery link copied. | Rahasya ka link copy ho gaya.
+The link is selected and ready to copy. | Link select ho gaya. Ab copy kar sakte ho.
+This mystery link is incomplete or invalid. | Is link se rahasya nahi khula. Link dobara check karo.
+Open the hosted game to make a link other explorers can use. | Share karne wala link banane ke liye online game kholo.
+Start your own test | Apna test banao
+What are you wondering? | Tumhara sawaal kya hai?
+One thing I’ll change | Ek cheez jo main badlunga
+What I’ll measure | Main kya naapunga
+What the evidence changed | Saboot dekhkar meri soch kaise badli
+Keep this investigation | Jaanch save karo
+Investigation saved | Jaanch save ho gayi
+Would Pip jump higher if I only changed gravity? | Sirf gravity badlu to Pip zyada ooncha koodega?
+Peak height of the jump | Jump ki sabse zyada oonchai
+`);
+
+  entries(`
+Predict a landing, release two samples, and read their tracks. | Landing ka andaaza lagao, dono samples chhodo aur unke raaste dekho.
+Drop investigations | Drop ke experiments
+Vacuum race | Bina hawa ki race
+Add air | Hawa add karo
+Change gravity | Gravity badlo
+Reverse the wind | Hawa ulat do
+Change | Badlo
+Keep | Wahi rakho
+Release height | Chhodne ki oonchai
+Your prediction | Tumhara andaaza
+Choose when ready | Sochkar chuno
+Release both | Dono ko chhodo
+Cancel drop | Drop roko
+First contact with the floor | Zameen se pehli takkar
+Sample | Sample
+Time | Waqt
+Downward speed | Neeche ki speed
+Drift | Side ki doori
+Bench notebook | Drop ki diary
+Saved measurements appear here so you can compare drops from different heights. | Save ki readings yahan milengi. Alag heights ke drops compare karo.
+Both samples released. | Dono samples chhod diye.
+Your prediction matched. | Tumhara andaaza sahi tha.
+Your prediction differed. | Result tumhare andaaze se alag tha.
+A lands first | A pehle land karega
+B lands first | B pehle land karega
+They land together | Dono saath land karenge
+Left | Baayen
+Right | Daayen
+On the line | Line par
+on the line | line par
+Ball and paper | Ball aur kagaz
+Sample (shape and mass) | Sample (shape aur mass)
+Gravity only | Sirf gravity
+The same height and Earth gravity in vacuum | Vacuum, oonchai aur Earth ki gravity wahi
+The same height and Earth gravity in still air | Oonchai aur Earth ki gravity wahi. Hawa shaant hai.
+The same ball, height and vacuum | Ball, oonchai aur vacuum wahi
+The same paper, height, gravity and air | Paper, oonchai, gravity aur hawa wahi
+Wind direction | Hawa ki disha
+Wind toward left | Hawa baayen
+Wind toward right | Hawa daayen
+Earth gravity | Earth ki gravity
+Moon gravity | Chaand ki gravity
+Mars gravity | Mars ki gravity
+Jupiter gravity | Jupiter ki gravity
+A ball and a sheet of paper leave the same height in a vacuum chamber with Earth gravity. Which touches down first? | Vacuum chamber mein ball aur kagaz ek oonchai se girte hain. Gravity Earth jaisi hai. Pehle kaun land karega?
+Repeat the ball-and-paper drop in still air. Does the result from the vacuum race hold here? | Ball aur kagaz ko ab shaant hawa mein girao. Kya vacuum race jaisa hi result aata hai?
+Use identical balls in vacuum. One has Moon gravity, the other Earth gravity. Which timer stops first? | Ek jaisi balls vacuum mein girao. Ek par Chaand ki gravity hai, doosri par Earth ki. Kaunsi ghadi pehle rukegi?
+A 3 m/s wind blows left in A and right in B. Which way will the paper in A miss the release line? | 3 m/s ki hawa A mein baayen aur B mein daayen chalti hai. A ka kagaz chhodne wali line ke kis taraf land karega?
+Watch Apollo 15’s Moon drop | Apollo 15 ka asli Moon drop dekho
+Look up NASA’s drag equation | NASA mein drag ka formula dekho
+Weather drop | Weather drop
+Land a spare weather recorder in the service bay. Use your test readings to bring it in gently. | Weather recorder ko nishaan wale bay mein utaro. Apni readings se landing dheemi karo.
+Recovery progress | Rescue ka progress
+Trace the air | Hawa ki disha dhoondo
+Calibrate | Pehle naap lo
+Land the recorder | Recorder utaro
+Recorder recovered | Recorder mil gaya
+Use the field readings to compare both canopy settings. Replay this landing or try another site. | Dono parachute settings ko readings se compare karo. Landing dobara try karo ya doosri site chuno.
+Test site | Test ki jagah
+Canopy | Parachute
+Release position | Chhodne ki jagah
+Left of bay | Bay ke baayen
+Right of bay | Bay ke daayen
+Drop a paper strip | Kagaz ki patti girao
+Drop the recorder | Recorder girao
+Release for recovery | Landing ke liye chhodo
+Replay the landing | Landing dobara try karo
+Drop track | Girne ka raasta
+Field readings | Test ki readings
+Fall time | Girne ka waqt
+Paper strip | Kagaz ki patti
+Recorder, packed | Recorder, parachute band
+Recorder, open | Recorder, parachute khula
+Recovery drop | Bay wali landing
+Calibrate the recorder | Recorder ki readings lo
+Aim for the bay | Bay par nishana lagao
+Open the field report | Field report kholo
+Try another site | Doosri site try karo
+Measuring… | Naap rahe hain…
+Released. Read the speed and drift at first contact. | Chhod diya. Pehli takkar par speed aur side ki doori dekho.
+Drop cancelled. The saved readings are still available. | Drop rok diya. Purani readings save hain.
+Your calibration is saved. Choose a release point for another landing. | Readings save hain. Agli landing ke liye chhodne ki jagah chuno.
+Release a paper strip from the centre line. Its drift will show you which way the air is moving. | Beech wali line se kagaz ki patti chhodo. Jis taraf woh jaaye, hawa usi taraf hai.
+Drop the recorder from the centre line twice, once with the canopy packed and once with it open. Read the speed and drift at first contact. | Recorder ko beech wali line se do baar chhodo. Pehli baar parachute band, doosri baar khula. Pehli takkar ki speed aur side ki doori note karo.
+on centre | bilkul beech mein
+on the bay centre line | bay ki beech wali line par
+`);
+
+  entries(`
+The unmarked carts | Bina label ki carts
+Three carts lost their mass labels. Push each one, read the instruments, and put the labels back. | Teen carts ke mass labels gum gaye. Har cart ko dhakka do, readings dekho aur labels wapas lagao.
+Cart selection | Cart chuno
+Give it a push | Dhakka do
+The rail is level and frictionless. The push is the only force along it. Push left or right for 2 seconds, then watch what the cart does when the push is off. | Rail seedhi hai aur friction zero hai. Rail ki disha mein sirf tumhara push lagta hai. Do second dhakka do, phir dekho push hatne par cart kya karti hai.
+Net force | Net force
+Run the push | Dhakka chalao
+What mass fits the reading? | Reading se kitna mass nikla?
+Check label | Label check karo
+How to work it out | Hisaab kaise karein?
+Measure how much velocity changed in 2 s to find the acceleration. Divide the push in newtons by that acceleration to get the mass in kilograms. | Do second mein velocity ka badlav naapkar 2 se divide karo. Yeh acceleration hai. Push ko is acceleration se divide karo, to mass kg mein milega.
+Mass | Mass
+tells how hard it is to change the cart’s motion. | batata hai cart ki motion badalna kitna mushkil hai.
+Velocity | Velocity
+is speed with a direction. | speed ke saath disha batati hai.
+Acceleration | Acceleration
+tells how much velocity changes each second. | batata hai har second velocity kitni badalti hai.
+Track and trace | Rail aur graph
+Ready at 0 m | 0 m par taiyaar
+Push on | Dhakka lag raha hai
+Push off | Dhakka band
+Force now | Abhi ki force
+Missing labels | Gum hue labels
+Explain the coast to Pip | Pip ko samjhao cart kyun chalti rahi
+Pip says, “Once the push stops, the cart should stop too.” What would you show him from the graph? | Pip kehta hai, “Dhakka band toh cart bhi band.” Tum use graph ka kaunsa hissa dikhaoge?
+Your explanation | Tumhari samajh
+Save explanation | Explanation save karo
+Explanation saved | Explanation save ho gaya
+Check your explanation | Apni explanation check karo
+Look at what changes in each half of the graph. During the push, the line slopes because velocity is changing. When the push ends, the line goes flat at the velocity the cart has reached. Zero net force means zero acceleration. | Graph ke dono hisse dekho. Dhakke ke waqt line tedhi hai kyunki velocity badal rahi hai. Dhakka band toh line seedhi ho jaati hai, lekin velocity wahi rehti hai. Zero net force ka matlab zero acceleration.
+No push. Watch the readings for a moment. | Dhakka zero hai. Readings thodi der dekho.
+Run a test with a nonzero push first. With no net force, every cart here has zero acceleration. | Pehle zero se alag force ka test chalao. Net force zero ho toh har cart ki acceleration zero hai.
+With zero net force the cart stayed at rest. Try a nonzero push to measure its mass. | Net force zero thi, isliye cart ruki rahi. Mass naapne ke liye dhakka zero se alag rakho.
+Make a prediction, then run the test yourself. | Pehle andaaza lagao, phir test khud chalao.
+One question. Make a prediction and watch the two tracks. | Ek sawaal. Andaaza lagao aur dono raaste dekho.
+What do you think will happen? Why? | Tumhare hisaab se kya hoga? Kyun?
+Say it aloud or put one sentence here | Bolkar batao ya yahan ek line likho
+Ask me a smaller question | Ek chhota sawaal poocho
+Compare my prediction | Mera andaaza compare karo
+Choose a prediction | Andaaza chuno
+Watch the test | Test dekho
+Next question | Agla sawaal
+Skip this question | Yeh sawaal chhodo
+Continue to field quiz | Aur sawaal try karo
+Test the prediction | Andaaza test karo
+Run the test | Test chalao
+Running… | Test chal raha hai…
+Run it again | Dobara chalao
+Measured evidence | Naapa hua saboot
+Correct | Sahi
+Your pick | Tumhari choice
+Look at what changed | Dekho kya badla
+Prediction matched | Andaaza sahi tha
+A correct prediction earns a mark for that topic. | Sahi andaaze se us topic ka mark milta hai.
+With the reading in front of you, try explaining the cause to Pip in one sentence. | Reading ko dekho aur Pip ko ek line mein batao ki aisa kyun hua.
+Measuring… | Naap rahe hain…
+Free fall | Girti cheezen
+Sideways motion | Side ki motion
+Height and time | Oonchai aur waqt
+Air resistance | Hawa ka drag
+Friction | Friction
+Sound | Awaaz
+Water phases | Paani ke roop
+What would have to change for the lighter sample to land first? | Halki cheez ko pehle land karana ho toh kya badalna padega?
+Look only at height. What part of the sideways shove changes that? | Sirf oonchai dekho. Side ka dhakka usmein kya badalta hai?
+If both balls fall the same distance, what makes their clocks disagree? | Dono balls utni hi doori girti hain. Unki ghadi alag kyun ho sakti hai?
+Would a falling ball cover the same distance in its first and second seconds? | Girti ball pehle aur doosre second mein kya same doori tay karegi?
+What could actually push the paper sideways in each tube? | Har tube mein kagaz ko waqai side ki taraf kya dhakel sakta hai?
+Picture the open fabric. What would it press against in each test? | Khule parachute ko socho. Har test mein woh kis cheez se takrayega?
+Both copies start at the same speed. What could make one stop sooner? | Dono same speed se shuru hote hain. Ek pehle kyun ruk sakti hai?
+What would pass the pressure change from Pip to the microphone? | Pip se microphone tak pressure ka badlav kaun le jayega?
+Where is each cup relative to freezing? What did the two cups have in common? | Har cup ka temperature freezing point se neeche ya upar hai? Dono cups mein kya same tha?
+A takes longer | A ko zyada waqt lagega
+B takes longer | B ko zyada waqt lagega
+They take the same time | Dono ko same waqt lagega
+Only A drifts | Sirf A side mein jayega
+Only B drifts | Sirf B side mein jayega
+Both drift | Dono side mein jayenge
+The time stays the same | Waqt wahi rahega
+The time roughly doubles | Waqt lagbhag dugna hoga
+The time quadruples | Waqt chaar guna hoga
+A slides farther | A zyada door slide karega
+B slides farther | B zyada door slide karega
+They stop at the same distance | Dono same doori par rukenge
+Only microphone A | Sirf microphone A
+Only microphone B | Sirf microphone B
+Both microphones | Dono microphones
+Only pour A | Sirf A ka paani
+Only pour B | Sirf B ka paani
+Both pours | Dono ka paani
+No air pulse | Awaaz nahi mili
+Liquid water | Liquid paani
+Water vapour | Paani ki bhaap
+A ball and a page | Ek ball aur ek kagaz
+A race with the air pumped out | Bina hawa wali race
+A shove with no lift | Side ka dhakka
+One ball, two worlds | Ek ball, do duniya
+Four floors up | Chaar guna ooncha
+A fan with nothing to push | Khaali tube ka fan
+The parachute test | Parachute ka test
+Two landing strips | Do landing strips
+The microphone outside | Baahar ka microphone
+A cup on each ridge | Do jagah, do cups
+Released straight | Seedha chhoda
+Pushed sideways | Side mein dhakka
+Short drop | Chhota drop
+Tall drop | Ooncha drop
+Air in the tube | Tube mein hawa
+Vacuum tube | Vacuum tube
+Canopy packed | Parachute band
+Canopy open | Parachute khula
+Same push, Earth gravity | Same push, Earth ki gravity
+Microphone at 2 m | Microphone 2 m par
+Standard pressure | Standard pressure
+Air around Pip | Pip ke paas hawa
+Vacuum around Pip | Pip ke paas vacuum
+`);
+
+  entries(`
+What should we call you? | Tumhara naam kya rakhein?
+A first name or nickname | Pehla naam ya nickname
+Your name appears on this device’s notebook and in the save file. | Naam is device ki notebook aur save file mein dikhega.
+Save name | Naam save karo
+Name saved on this device. | Naam is device par save ho gaya.
+Export notebook | Notebook download karo
+Import notebook | Notebook file kholo
+Review previous copy | Purani copy dekho
+Review this notebook | Is notebook ko dekho
+Unnamed notebook | Bina naam ki notebook
+Replace this device’s notebook with this copy. The current notebook will be saved as the previous copy first. | Is device ki notebook ko is copy se badlo. Pehle abhi ki notebook purani copy ki tarah save hogi.
+Use this notebook | Is notebook ko use karo
+Back | Wapas
+This file is not valid JSON. | Yeh file valid JSON nahi hai.
+Choose a Doodle Universe save file. | Doodle Universe ki save file chuno.
+This save uses a different format version. | Is save ka format alag version ka hai.
+This save is missing part of the notebook. | Is save mein notebook ka kuch hissa nahi hai.
+This file is too large for a notebook export. | Notebook ke liye yeh file bahut badi hai.
+This browser could not write the replacement. The current notebook is still open. | Browser nayi copy save nahi kar saka. Abhi ki notebook khuli hai.
+The previous copy could not be read. | Purani copy khul nahi saki.
+Install Doodle Universe | Doodle Universe install karo
+Install help | Install karne ka tareeka
+Request persistent storage | Browser se pakki storage maango
+This site is ready to reopen offline. | Game offline dobara khul sakta hai.
+This copy is already open as an installed app. | Yeh copy pehle se installed app mein khuli hai.
+Open the hosted game to install it. | Install karne ke liye online game kholo.
+Use Install app in your browser menu. On iPhone or iPad, open Share in Safari and choose Add to Home Screen. | Browser menu mein Install app chuno. iPhone ya iPad par Safari ka Share kholo, phir Add to Home Screen chuno.
+The browser granted persistent storage. Export a copy before switching devices. | Browser ne persistent storage de di. Device badalne se pehle ek copy download karo.
+This browser did not grant persistent storage. Export a save file for a separate copy. | Browser ne persistent storage nahi di. Alag copy ke liye notebook export karo.
+Persistent storage is unavailable here. The export gives you a separate copy. | Yahan persistent storage nahi hai. Export se alag copy milegi.
+Another tab saved this notebook. Export this tab’s changes or reload for the newer copy. | Doosre tab ne nayi copy save ki hai. Is tab ki copy export karo ya nayi wali ke liye reload karo.
+Device storage is unavailable. Keep this tab open to retain progress. | Device storage nahi mil rahi. Progress rakhne ke liye yeh tab khula rakho.
+`);
+
+  entries(`
+Move the Moon and compare the orbit with the view from Earth. | Chaand ko ghumao. Space se orbit aur Earth se dikhne wala chaand compare karo.
+One month of moonlight | Ek mahine ka chaand
+The Sun lights half the Moon. Change where the Moon is and watch how much of that bright half we can see. | Suraj chaand ka aadha hissa roshan karta hai. Chaand ki jagah badlo aur dekho Earth se us roshan hisse ka kitna bhaag dikhta hai.
+Day in the cycle | Cycle ka din
+Play one month | Ek mahina chalao
+Pause month | Cycle roko
+Record this view | Yeh nazara save karo
+Find two half-lit views | Do aadhe roshan chaand dhoondo
+Can the Moon look half bright twice in one month? Record one view when the bright part is growing and one when it is shrinking. | Kya ek mahine mein chaand do baar aadha roshan lagta hai? Ek view tab save karo jab roshan hissa badh raha ho, aur ek tab jab ghat raha ho.
+Orbit, seen from space | Space se chaand ka orbit
+Moon, seen from Earth | Earth se dikhne wala chaand
+Moon orbit and the matching illuminated view from Earth | Chaand ka orbit aur Earth se dikhne wala roshan hissa
+This shows an average 29.5-day cycle. The orbit is drawn flat and the sizes are exaggerated. Earth’s shadow causes lunar eclipses. Ordinary phases come from seeing the sunlit side at different angles. | Yeh lagbhag 29.5 din ka cycle hai. Diagram mein orbit flat hai aur sizes badhakar dikhaye hain. Earth ki chhaaya se lunar eclipse hota hai. Roz ke phases isliye badalte hain kyunki roshan hissa humein alag angle se dikhta hai.
+New Moon | New Moon · naya chaand
+Waxing crescent | Patla chaand · badhta hua
+First quarter | First quarter · badhta aadha
+Waxing gibbous | Aadhe se bada · badhta hua
+Full Moon | Full Moon · poora chaand
+Waning gibbous | Aadhe se bada · ghatta hua
+Last quarter | Last quarter · ghatta aadha
+Waning crescent | Patla chaand · ghatta hua
+Recorded views | Save kiye hue nazare
+Saved Moon views appear here. | Save kiye Moon views yahan aayenge.
+Both views found. Each looks half lit, and the bright side has switched. | Dono mil gaye. Dono mein aadha chaand roshan hai, aur roshan side ulat gayi.
+You found the growing half. Look after Full Moon for the other one. | Badhta aadha mil gaya. Doosre ke liye Full Moon ke baad dekho.
+You found the shrinking half. Look before Full Moon for the other one. | Ghatta aadha mil gaya. Doosre ke liye Full Moon se pehle dekho.
+View saved. For a half-lit view, stop when the readout is close to 50%. | View save ho gaya. Aadhe roshan chaand ke liye 50% ke aas-paas ruko.
+Follow a question | Sawaal se aage badho
+Why does the Moon change shape? | Chaand ki shape badalti kyun lagti hai?
+Match a shape in the lab, then see where NASA puts it in the orbit. | Lab mein ek shape dhoondo. Phir NASA ke diagram mein uski orbit ki jagah dekho.
+How far away is the next planet? | Agla planet kitna door hai?
+Zoom out until Earth and Mars fit in one view. Compare the space between them with their sizes. | Zoom out karo jab tak Earth aur Mars ek frame mein aa jaayein. Unki doori ko unke size se compare karo.
+Can a little dip in light reveal a planet? | Thodi si kam roshni se planet ka pata chal sakta hai?
+Look up a transit. Ask what you could learn if the planet crossed its star again. | Transit dekho. Planet dobara star ke saamne se guzre, toh tum kya naap sakte ho?
+Why does a straw look bent in water? | Paani mein straw tedi kyun dikhti hai?
+Change the water to glass in the simulation. Which way does the ray bend? | Simulation mein paani ki jagah glass lao. Ray kis taraf mudti hai?
+Can a wave move without carrying the water along? | Kya lehar paani ko saath le jaaye bina aage badh sakti hai?
+Follow one spot in the ripple tank while the wave travels across it. | Ek point ko dekho jab lehar tank ke doosri taraf jaati hai.
+Would a feather land with a hammer? | Kya pankh aur hathoda ek saath land karenge?
+Predict before pressing play, then compare the footage with the vacuum race in Drop bench. | Video chalaane se pehle andaaza lagao. Phir video ko apne vacuum drop se compare karo.
+`);
+})();
+
+(() => {
+  const translate = Language.t;
+  const pair = Language.add;
+  pair({
+    'Wind direction':'Hawa ki disha',
+    'Prediction':'Andaaza',
+    'Drawer code':'Drawer ka code',
+    'Mass tells how hard it is to change the cart’s motion.':'Mass batata hai cart ki motion badalna kitna mushkil hai.',
+    'Save creature?':'Creature save karein?',
+    'The browser accepted the install.':'Browser ne install accept kar liya.',
+    'You can install from the browser menu later.':'Baad mein browser menu se install kar sakte ho.',
+    'Open the hosted game and use the browser menu to install it.':'Online game kholo aur browser menu se install karo.',
+    'Sketch limit reached. Undo a stroke or clear the body to keep drawing.':'Sketch ki limit aa gayi. Ek line hatao ya drawing saaf karke aage banao.',
+    'Track and velocity graph':'Track aur velocity graph',
+    'Weather drop tracks':'Recorder ke drop tracks',
+    'Drop investigations':'Drop ke sawaal',
+    'Measured evidence':'Naapa hua saboot',
+    'Physics questions':'Physics ke sawaal',
+    'Sound crossed 2 m in':'Awaaz ne 2 m tay kiye',
+    'Quiz field experiment':'Quiz ka experiment',
+    'A moving cart on a marked rail, with a graph of its signed velocity underneath':
+      'Rail par chalti cart aur neeche uski direction wali velocity ka graph',
+    'An illustrated test field showing your creature, terrain, and experiments':
+      'Test maidan jahan creature, zameen aur experiments dikhte hain',
+    'Comparison planet test field':'Doosre planet ka test maidan',
+    'Body sketch pad. Draw with a finger or mouse. In parts mode, drag parts or use arrow keys to move the selected part.':
+      'Finger ya mouse se body banao. Parts mode mein part ko kheecho ya arrow keys se hilaao.',
+    'Positions are in metres, time in seconds, mass in kilograms, and force in newtons. Gravity is constant across each small test field.':
+      'Jagah metres mein, waqt seconds mein, mass kilograms mein aur force newtons mein. Har chhote test field mein gravity same hai.',
+    'Earth, Moon, Mars and Jupiter use representative surface or cloud-top gravity. Other preset conditions are playable samples. The gas behaves like air on each world. The Moon day is shortened, and Jupiter has a fictional solid platform.':
+      'Earth, Moon, Mars aur Jupiter ki gravity unki surface ya cloud-top ke jaisi hai. Baaki settings game ke samples hain. Moon ka din chhota karke dikhaya hai. Jupiter ka platform kalpanik hai.',
+    'Air density is specified at 15 °C. The model adjusts it with absolute temperature at fixed pressure within each preset. Drag grows with area and relative airspeed squared. Wings give upward lift from horizontal airflow. Real wings also depend on angle, shape and stall.':
+      'Density slider 15 °C ki value set karta hai. Same pressure par model temperature ke saath density badalta hai. Zyada area aur tez airflow se drag badhta hai. Asli wings par angle aur shape ka bhi asar hota hai.',
+    'The Weather drop recorder uses a larger effective drag area when its canopy is open. The canopy stays in the chosen position for the whole drop, and wind stays steady at each site.':
+      'Parachute khula ho toh weather recorder ka drag area bada hai. Drop ke dauran parachute ki setting aur hawa ki chaal wahi rehti hai.',
+    'Ground resistance uses a single coefficient for static and sliding friction. The sketch and parts are drawn to scale together, while collisions treat the creature as one point at foot level.':
+      'Model static aur sliding friction ke liye ek hi number use karta hai. Takkar ka hisaab creature ke pairon ke ek point par hota hai.',
+    'The water cup is modelled at standard pressure with immediate freezing at 0 °C and boiling at 100 °C. Vapour uses simplified buoyancy and dispersal. Real phase changes depend on pressure, energy and time.':
+      'Water cup standard pressure par hai. Model paani ko 0 °C par turant jamata hai aur 100 °C par ubalta hai. Asli duniya mein pressure, energy aur waqt ka bhi asar hota hai.',
+    'Sound ripples are slowed down so you can see them. The evidence receiver models air as an ideal gas, with no absorption or wind along its short calibrated path.':
+      'Sound ki lehar dheemi dikhayi hai taaki use dekh sako. Chhote sound test mein hawa ko ideal gas maana hai.',
+    'The daylight clock advances one local hour per simulation second. Daylight does not heat or cool the planet. Tail stability and eyesight use simplified models.':
+      'Test ka har second local ghadi ka ek ghanta hai. Is model mein dhoop se temperature nahi badalta. Poonch aur aankhon ke models simple hain.'
+  });
+  const rule = Language.rule;
+  const side = label=>label==='left'?'baayen':'daayen';
+  rule(/^Notebook of (.+)$/, '$1 ki notebook');
+  rule(/^Day ([\d.]+) of 29\.5$/, 'Din $1 / 29.5');
+  rule(/^(\d+)% of the visible disk lit$/, 'Earth se $1% roshan dikhta hai');
+  rule(/^Day ([\d.]+) · (.+) · (\d+)% lit$/, (_,d,phase,n)=>'Din '+d+' · '+translate(phase)+' · '+n+'% roshan');
+  rule(/^([\d.]+) m · ([\d.]+) m\/s² · (air|vacuum)$/, (_,height,g,air)=>height+' m · '+g+' m/s² · '+(air==='air'?'hawa':'vacuum'));
+  rule(/^([\d.]+) m\/s² · (air|vacuum)$/, (_,g,air)=>g+' m/s² · '+(air==='air'?'hawa':'vacuum'));
+  rule(/^([\d.]+) m release · ([\d.]+) m\/s²$/, '$1 m se chhoda · $2 m/s²');
+  rule(/^([\d.]+) m (left|right)$/, (_,x,d)=>x+' m '+side(d));
+  rule(/^([\d.]+) s · ([\d.]+) m sideways$/, '$1 s · $2 m side mein');
+  rule(/^([\d.]+) s in flight$/, '$1 s hawa mein');
+  rule(/^([\d.]+) m before stop$/, 'Rukne tak $1 m');
+  rule(/^([\d.]+) ms to microphone$/, 'Microphone tak $1 ms');
+  rule(/^(.+) preset loaded\.$/, '$1 ki settings khul gayi.');
+  rule(/^(.+) test field$/, '$1 ka test maidan');
+  rule(/^(.+) saved on this device\.$/, '$1 is device par save ho gaya.');
+  rule(/^(.+) loaded\.$/, '$1 khul gaya.');
+  rule(/^Save (creature|planet)$/, (_,name)=>(name==='planet'?'Planet':'Creature')+' save karo');
+  rule(/^Delete (.+)\?$/, '$1 mita dein?');
+  rule(/^Delete (.+)$/, '$1 mitao');
+  rule(/^([\d/ ]+)slots used\. Use an existing name to replace that save\.$/, '$1slots bhare hain. Purani copy badalni ho toh wahi naam do.');
+  rule(/^(.+) size$/, (_,label)=>translate(label)+' ka size');
+  rule(/^FIT (.+)$/, (_,label)=>'PART LAGAO · '+translate(label.charAt(0)+label.slice(1).toLowerCase()));
+  rule(/^(\d+) of (\d+) trials completed$/, '$2 mein se $1 trials poore');
+  rule(/^(\d+) of (\d+) discoveries logged$/, '$2 mein se $1 discoveries mili');
+  rule(/^(\d+) of (\d+) worlds charted$/, '$2 mein se $1 planets ki jaanch poori');
+  rule(/^(\d+) \/ (\d+) readings saved$/, '$2 mein se $1 readings save');
+  rule(/^CHAPTER (\d+)$/, 'ADHYAY $1');
+  rule(/^Clue (\d+)$/, 'Surag $1');
+  rule(/^SITE ([A-Z])$/, 'JAGAH $1');
+  rule(/^Mission complete · (.+)$/, (_,label)=>'Mission poora · '+translate(label));
+  rule(/^World charted · (.+)$/, 'Planet ki jaanch poori · $1');
+  rule(/^Journal added ([\d]+) discoveries\.$/, 'Diary mein $1 nayi discoveries aayi.');
+  rule(/^Journal added (.+)\.$/, (_,label)=>'Diary mein aaya · '+translate(label));
+  rule(/^([\d]+) observations?$/, '$1 observations');
+  rule(/^Field mark earned · (.+)$/, (_,topic)=>'Field mark mila · '+translate(topic));
+  rule(/^Field marks · (\d+) of (\d+)$/, 'Field marks · $2 mein se $1');
+  rule(/^(.+) · (\d+) saved creatures · (\d+) saved planets$/, '$1 · $2 save kiye creatures · $3 save kiye planets');
+  rule(/^Sound crossed 2 m in ([\d.]+) ms\. The visible ripple is slowed\.$/, 'Awaaz ne 2 m sirf $1 ms mein tay kiye. Lehar dheemi dikhayi hai.');
+  rule(/^(.+) Press Play to see it move\.$/, (_,message)=>translate(message)+' Harkat dekhne ke liye Chalao dabao.');
+  rule(/^Flight: ([\d.]+) m along, ([\d.]+) m peak, ([\d.]+) m\/s at touchdown\.(.*)$/,
+    (_,distance,peak,speed,more)=>'Flight · '+distance+' m side mein, '+peak+' m tak upar, landing '+speed+' m/s.'+(more?' '+translate(more.trim()):''));
+  rule(/^Canopy: ([\d.]+) m at ([\d.]+) m\/s\.$/, 'Parachute · $1 m, $2 m/s se.');
+  rule(/^Total turn: ([\d.]+)°\.$/, 'Kul ghoomna · $1°.');
+  rule(/^Peak lift: ([\d.]+) N\.$/, 'Sabse zyada lift · $1 N.');
+  rule(/^(Ball|Paper): ([\d.]+) s to impact, ([\d.]+) m\/s, drift ([-\d.]+) m\.$/,
+    (_,sample,time,speed,distance)=>translate(sample)+' · '+time+' s mein takkar, '+speed+' m/s, '+distance+' m side mein.');
+  rule(/^Stopped after ([\d.]+) m in ([\d.]+) s\.$/, '$1 m slide karke $2 s mein ruka.');
+  rule(/^After 2 s, the (ball|paper) is still at 5 m\.$/, (_,sample)=>'2 s baad bhi '+translate(sample==='ball'?'Ball':'Paper')+' 5 m par hai.');
+  rule(/^Eyes picked up a sample ([\d.]+) m away\.$/, 'Aankhon ne $1 m door sample dekha.');
+  rule(/^Full daylight cycle observed at ([\d.]+) h\.$/, 'Poora daylight cycle $1 h mein dekha.');
+  rule(/^([AB]) · (.+?)  \|  ([AB]) · (.+)$/,
+    (_,a,first,b,second)=>a+' · '+translate(first)+'  |  '+b+' · '+translate(second));
+  rule(/^([AB]) · (.+)$/, (_,lane,reading)=>lane+' · '+translate(reading));
+  rule(/^The ball and paper reach the floor together\. Both accelerate at 9\.81 m\/s² in this vacuum chamber\. The ideal fall time from ([\d.]+) m is ([\d.]+) s\. Compare 2 m and 4 m to see whether doubling the height doubles the time\.$/,
+    'Vacuum mein ball aur kagaz saath land karte hain. Dono ki acceleration 9.81 m/s² hai. $1 m se ideal waqt $2 s hai. 2 m aur 4 m compare karo. Kya height dugni hui toh waqt bhi dugna hua?');
+  rule(/^The paper takes ([\d.]+) s longer\. In this model it has more air resistance per kilogram\. Drop the pair from 1 m and 8 m to see how the gap grows\.$/,
+    'Kagaz ko $1 s zyada lage. Is model mein us par har kilogram ke liye zyada drag hai. 1 m aur 8 m se drop karke gap compare karo.');
+  rule(/^Both balls accelerate all the way down\. The Moon-gravity drop takes ([\d.]+) times as long\. Compare that with √\(9\.81 ÷ 1\.62\)\. Does changing the height change the ratio\?$/,
+    'Dono balls neeche jaate hue tez hoti hain. Chaand ki gravity mein $1 guna waqt laga. Ise √(9.81 ÷ 1.62) se compare karo. Height badalne par ratio badla?');
+  rule(/^The papers land ([\d.]+ m left) and ([\d.]+ m right) of the release line\. Reversing the wind reverses the drift\. The equal wind speeds mean both papers spend the same time in the air\.$/,
+    (_,a,b)=>'Kagaz line se '+translate(a)+' aur '+translate(b)+' utare. Hawa ulatne se drift ulat gayi. Hawa ki speed same thi, isliye dono ka fall time same raha.');
+  rule(/^(Your prediction matched|Your prediction differed)\. (.+)$/,
+    (_,label,body)=>translate(label+'.')+' '+translate(body));
+  rule(/^Land within ([\d.]+) m of the bay centre at ([\d.]+) m\/s down or slower\. Use your calibration drift to choose a release point\.$/,
+    'Bay ke beech se $1 m ke andar, $2 m/s ya kam downward speed par utaro. Apni drift reading se chhodne ki jagah chuno.');
+  rule(/^The paper drifted ([\d.]+ m (?:left|right))\. The wind pushes in that direction\.$/,
+    (_,value)=>'Kagaz '+translate(value)+' gaya. Hawa usi taraf dhakel rahi hai.');
+  rule(/^(Open|Packed) canopy · ([\d.]+) m\/s down · drift ([\d.]+ m (?:left|right))\.(.*)$/,
+    (_,canopy,speed,drift,more)=>'Parachute '+translate(canopy)+' · '+speed+' m/s neeche · '+translate(drift)+'. '+
+      (more.includes('both rows')?'Bay aim karne se pehle dono readings compare karo.':more.includes('packed')?'Ab band parachute try karo.':'Ab khula parachute try karo.'));
+  rule(/^(Recorder recovered\. )?([\d.]+) m\/s down · landed (.+?)\.(.*)$/,
+    (_,success,speed,position,help)=>(success?'Recorder mil gaya. ':'')+speed+' m/s neeche · '+position.replace(/left of the bay centre/g,'bay ke baayen').replace(/right of the bay centre/g,'bay ke daayen').replace('on the bay centre line','bay ke beech')+' land hua.'+
+      (help.includes('release left')?' Chhodne ki jagah baayen karo.':help.includes('release right')?' Chhodne ki jagah daayen karo.':'')+
+      (help.includes('open canopy')?' Khula parachute try karo aur uski drift use karo.':''));
+  rule(/^The open canopy reduced vertical impact speed from ([\d.]+) to ([\d.]+) m\/s\. The larger canopy caught more wind, and the slower fall gave it longer to drift ([\d.]+ m (?:left|right)) from the release line\. Your recovery drop finished (.+)\.$/,
+    (_,packed,open,drift,end)=>'Khule parachute se takkar ki downward speed '+packed+' se '+open+' m/s ho gayi. Parachute par zyada hawa lagi aur fall dheema tha, isliye recorder line se '+translate(drift)+' gaya. Aakhri landing '+end.replace('of the bay centre','bay ke beech se').replace(/left/g,'baayen').replace(/right/g,'daayen').replace('on the bay centre line','bay ki beech wali line par')+' thi.');
+  rule(/^Cart ([ABC]) · label missing$/, 'Cart $1 · label gum hai');
+  rule(/^Last test · ([-\d.]+) N changed velocity by ([-\d.]+) m\/s in 2 s\.$/, 'Pichhla test · $1 N se 2 s mein velocity $2 m/s badli.');
+  rule(/^The last push was ([-\d.]+) N\. Velocity changed by ([-\d.]+) m\/s in 2 s\. Divide the velocity change by 2 first, then divide the force by that acceleration\.$/,
+    'Pichhla push $1 N tha. Do second mein velocity $2 m/s badli. Pehle velocity ka badlav 2 se divide karo. Phir force ko us acceleration se divide karo.');
+  rule(/^Cart ([ABC]) has a mass of ([\d.]+) kg\. ([-\d.]+) N ÷ ([-\d.]+) m\/s² gives ([\d.]+) kg\.$/,
+    'Cart $1 ka mass $2 kg hai. $3 N ÷ $4 m/s² = $5 kg.');
+  rule(/^([-\d.]+) N changed velocity by ([-\d.]+) m\/s in 2 s\. Then acceleration fell to zero and velocity held steady\. Use the push reading to find the mass\.$/,
+    '$1 N ke push se 2 s mein velocity $2 m/s badli. Phir acceleration zero ho gayi, par velocity wahi rahi. Is reading se mass nikalo.');
+  rule(/^Rack code (\d+)\. Try another test\. Can you make two different carts accelerate at the same rate\? Change the push to match their velocity traces\.$/,
+    'Rack code $1. Ab force badalkar dekhna. Kya do alag carts ke velocity graphs ki slope same bana sakte ho?');
+  rule(/^Rack code (\d+)\. Matched traces\. Cart ([ABC]) at ([-\d.]+) N and cart ([ABC]) at ([-\d.]+) N both changed velocity by ([-\d.]+) m\/s in 2 s\. Both pushes gave the same force per kilogram\.$/,
+    'Rack code $1. Dono traces match hue. Cart $2 par $3 N aur cart $4 par $5 N se 2 s mein velocity $6 m/s badli. Dono ka force per kg same tha.');
+})();
+  </script>
   <script>
 'use strict';
 
@@ -2149,6 +2958,187 @@ const QuizCases = (() => {
   <script>
 'use strict';
 
+(() => {
+  const register = Language.pair;
+  const quiz = {
+    freefall(q,a,b) {
+      const air = a.planet.air>0;
+      return [
+        'Ball aur kagaz '+a.height+' m se chhode. '+(air?'Hawa shaant hai.':'Tube mein vacuum hai.')+' Pehle zameen tak kaun pahunchega?',
+        air ? 'Drag dono ko dheema karta hai. Kagaz par har kilogram ke liye zyada drag lagta hai, isliye woh der se pahunchta hai.' :
+          'Hawa na hone par gravity dono ko ek jaisi downward acceleration deti hai. Dono same height aur speed se shuru hote hain.',
+        air ? ['Dekho kis lane mein kagaz hai. Us par har kg ke liye drag zyada hai.',
+          'Kagaz zyada hawa rokta hai. Ball ka raasta follow karo.',
+          'Is test mein hawa hai. Yeh vacuum wale drop se alag hai.'] :
+          ['Bhari cheez ko gravity ka zyada force milta hai, magar uska zyada mass accelerate karna bhi mushkil hota hai.',
+            'Yahan halke kagaz aur bhari ball ki downward acceleration ek jaisi hai.','']
+      ];
+    },
+    sideways(q,a,b) {
+      return ['Vacuum mein do balls ko '+a.height+' m se chhoda. Ek ko '+(a.horizontal||b.horizontal)+' m/s ka side push mila. Upar ki speed dono ki zero hai. Pehle kaun land karega?',
+        'Side ka push landing ki jagah badalta hai. Dono ki shuruaati vertical speed zero hai aur gravity dono ko ek jaisi neeche ki acceleration deti hai.',
+        ['Spring se sirf side ki motion badli. Dono ki vertical doori compare karo.',
+          'Raasta zyada lamba dikh sakta hai. Side ki speed, neeche ki speed se alag hai.','']];
+    },
+    gravity(q,a,b) {
+      const name = lane=>lane.title.replace(' gravity','');
+      return ['Ek jaisi balls ko '+a.height+' m se vacuum mein girao. Ek mein '+name(a)+' ki gravity hai, doosri mein '+name(b)+' ki. Kaunsi ghadi pehle rukegi?',
+        'Zyada gravity wali ball ki neeche ki speed tezi se badhti hai. Girne ki doori dono ki same hai.',
+        ['Badi gravity value dekho. Us ball ki downward speed tezi se badhegi.',
+          'Zyada pull, speed ko jaldi badhata hai. Dono rest se shuru hoti hain.',
+          'Dono tubes mein hawa nahi hai, par dono ki gravity alag hai.']];
+    },
+    height(q,a,b) {
+      return ['Vacuum mein ball ka drop '+a.height+' m se '+b.height+' m kar do. Girne ka waqt lagbhag kaise badlega?',
+        'Rest se shuru karne par, same gravity mein do guna waqt mein chaar guna doori girti hai. Dono ghadiyan dekho.',
+        ['Gravity same hai, par doosri ball ko zyada door girna hai.','',
+          'Ball girte waqt speed pakadti hai. Same speed maanoge toh waqt zyada nikal aayega.']];
+    },
+    wind(q,a) {
+      const wind = a.planet.wind;
+      return ['Dono tubes mein wind dial '+Math.abs(wind)+' m/s '+(wind<0?'baayen':'daayen')+' set hai. Ek mein hawa hai, ek mein vacuum. Dono kagaz '+a.height+' m se girte hain. Kaunsa side mein jayega?',
+        'Chalti hawa kagaz ko side mein dhakelti hai. Vacuum tube mein yeh force dene ke liye hawa nahi hai.',
+        ['Hawa wali tube dhoondo. Dial ka number khud kagaz ko dhakka nahi deta.',
+          'Kagaz ko side mein chalti hawa dhakelti hai.','Wind matlab chalti hawa. Vacuum mein hawa hi nahi hai.']];
+    },
+    canopy(q,a) {
+      const air = a.planet.air>0;
+      return ['Dono Pips ke paas '+a.size.toFixed(1)+'× parachute hai. Ek launch par khulta hai. '+(air?'Maidan mein hawa hai.':'Maidan mein vacuum hai.')+' Kaun zyada der upar rahega?',
+        air?'Khule parachute ka zyada area hawa ko milta hai. Drag badhta hai aur girna dheema ho jaata hai.':
+          'Drag ke liye hawa chahiye. Dono ka mass, launch speed aur gravity same hai.',
+        air?['Khula parachute dhoondo. Isse drag zyada hoga.','Khule parachute ka drag girne ki speed badalta hai.','Pehle dekho ki is test mein hawa hai ya nahi.']:
+          ['Dono ka mass same hai. Khule kapde ko dhakelne ke liye hawa nahi hai.','Dono ki gravity same hai aur hawa ka drag zero hai.','']];
+    },
+    friction(q,a,b) {
+      return ['Do ek jaise Pips rest se same dhakka lete hain. A aur B ka friction '+a.planet.friction.toFixed(2)+' aur '+b.planet.friction.toFixed(2)+' hai. Gravity same hai. Kaun zyada door slide karega?',
+        'Kam friction speed ko dheere kam karta hai. Dono ka shuruaati push same hai, isliye kam friction wala Pip zyada door slide karta hai.',
+        ['Chhoti friction value dekho. Virodh kam hai toh slide lambi hoti hai.',
+          'Zyada grippy zameen speed ko jaldi kam karti hai.','Shuruaati speed same hai. Friction alag ho toh rukne ki doori badal sakti hai.']];
+    },
+    sound() {
+      return ['Dono microphones apne Pip se 2 m door hain. Dono Pips awaaz lagate hain. Kaunse microphone tak pressure ki lehar pahunchti hai?',
+        'Hawa mein awaaz, pressure ke badlav se chalti hai. Raaste mein gas nahi ho toh microphone tak hawa ki lehar nahi pahunchti.',
+        ['Pip se microphone tak ka raasta dekho. Lehar ko is raaste mein matter chahiye.',
+          'Dekho kis lane mein hawa pressure ka badlav le ja sakti hai.','Pip ki awaaz hawa hila sakti hai. Vacuum mein badlav ko aage le jaane ke liye gas nahi hai.']];
+    },
+    water(q,a,b) {
+      return ['Do cups standard pressure par hain. A ka temperature '+a.planet.temp+' °C aur B ka '+b.planet.temp+' °C hai. Model mein kis pour se baraf banegi?',
+        'Thanda cup paani ke 0 °C freezing point se neeche hai. Is model mein standard pressure par state turant badalti hai.',
+        ['Cup ka temperature 0 °C freezing point se compare karo.','Baraf thande cup se aayegi. Har cup ko 0 °C se compare karo.','Standard pressure par sirf ek cup freezing se neeche hai.']];
+    }
+  };
+
+  for (const q of QuizCases.cases) {
+    const [prompt,explain,tips] = quiz[q.topic](q,...q.lanes);
+    register(q.prompt,prompt);
+    register(q.explain,explain);
+    q.options.forEach((option,i)=>{
+      if (option.id!==q.correct) register(option.tip+' '+q.explain,tips[i]+' '+explain);
+    });
+  }
+
+  const chapterNames = ['Pehli jaanch','Creature ke trials','Hawa aur mausam','Nayi duniya ki engineering'];
+  const missionCopies = [
+    ['Pehla jump','Jump karo aur creature ki landing dekho.'],
+    ['Do landing times','Ball ko kam gravity (2 m/s² se kam) aur zyada gravity (15 m/s² se zyada) mein girao. Dono ko zameen tak pahunchne do.'],
+    ['Neeche kuch nahi','Zero gravity mein ball chhodo. Do second tak dekho kaise woh 5 m par ruki rehti hai.'],
+    ['Zameen par lehrain','Liquid paani dalo. Zameen par girkar banne wali lehrain dekho.'],
+    ['Awaaz aayi?','Ek baar hawa mein awaaz lagao, ek baar vacuum mein.'],
+    ['Grippy zameen','Same planet par friction 0.20 ya kam aur 0.60 ya zyada par dhakka do. Dono slides ko khatam hone do. Kam friction par slide lambi honi chahiye.'],
+    ['Pair ka test','Pair kam se kam 1.6× rakho. Ek jump mein 2.5 m ya zyada oonchai tak jao aur land karo.'],
+    ['Ek control test','Same planet par bina pair aur phir 1.5× ya bade pair ke saath jump karke land karo. Doosra jump zyada ooncha ho.'],
+    ['Wings ka test','Spring launch mein kam se kam 1 N lift pao aur land karo. Udte waqt force maths view mein dekho.'],
+    ['Parachute ka test','Parachute kholo aur uske neeche kam se kam 2 m giro. Average girne ki speed 4 m/s se kam ho.'],
+    ['Ghoomna kam karo','Same planet ki hawa mein poonch ke bina aur kam se kam 1.5× poonch ke saath flights poori karo. Poonch ke saath kam ghoomna chahiye.'],
+    ['Door ka nishana','Aisi aankhen lagao jo 4 m ya zyada door ka object dekh sakein. Creature zameen par ho toh drop ya pour try karo.'],
+    ['Hawa ki do dishayein','Dense hawa (slider par 1 kg/m³ ya zyada) mein ball ko 0.4 m ya zyada dono taraf drift karao.'],
+    ['Hawa ki brake','Same gravity par vacuum aur dense, shaant hawa mein ball girao. Hawa mein takkar ki speed kam se kam 0.4 m/s kam honi chahiye.'],
+    ['Paani ke teen roop','Pour use karke baraf, liquid paani aur bhaap banao.'],
+    ['Vacuum mein parachute','Gravity aur parachute size same rakho. Khule parachute se vacuum aur hawa dono mein land karo. Hawa mein fall kam se kam 30% dheema karo.'],
+    ['Chhota din','Pehle 6 h ya kam, phir 12 h ya zyada ka poora daylight cycle dekho. Local ghanton jitne test seconds lagenge.'],
+    ['Hawa ke khilaaf','Ball ko kam se kam 0.4 m drift karao. Wind setting wahi rakhkar hawa hatao. Doosre drop mein drift 0.05 m se kam ho.'],
+    ['Khaai paar karo','Bina spring ya hawa mein push ke, kam se kam 8 m door jump karke land karo.'],
+    ['Lambi slide','Zameen par ek baar dhakka do. Rukne se pehle kam se kam 15 m slide karo.'],
+    ['Naram landing','Gravity 5 m/s² ya zyada rakho. Spring launch mein khule parachute se kam se kam 3 m giro, average fall 2.8 m/s se kam ho, phir land karo.'],
+    ['Bhari duniya','Jupiter jaisi gravity (24 m/s² ya zyada) mein spring launch karo. Parachute se landing speed 6 m/s se kam rakho.'],
+    ['Glide ka raasta','Spring flight mein kam se kam 10 m side ki doori aur 1 N lift pao, phir land karo.'],
+    ['Ek planet, teen tests','Rules same rakho. 4 m ya zyada ka jump, rukne tak 3 m ya zyada ki slide, aur paani ki lehrain banao.']
+  ];
+  Expeditions.chapters.forEach((chapter,i)=>{
+    register(chapter.title,chapterNames[i]);
+    chapter.missions.forEach((mission,j)=>{
+      const [name,goal] = missionCopies[i*6+j];
+      register(mission.name,name);
+      register(mission.goal,goal);
+    });
+  });
+
+  const findings = [
+    ['Hawa mein','Jump ke baad zameen par aao.','Jump shuru mein ek push deta hai. Gravity poori flight mein vertical speed badalti hai.'],
+    ['Tairta object','Cheez ko aisi jagah chhodo jahan neeche kheenchne wala force na ho.','Zero gravity mein chhodi cheez ki vertical velocity wahi rahegi. Zero se shuru ho toh zero hi rahegi.'],
+    ['Kam gravity ka jump','2 m/s² se kam gravity mein jump try karo.','Wahi jump kam gravity mein zyada der upar rehta hai.'],
+    ['Zyada gravity ki landing','15 m/s² se upar gravity mein jump karke land karo.','Zyada gravity raaste ko jaldi neeche modti hai.'],
+    ['Ball ki uchhaal','Girti ball ko zameen se takrane do.','Takkar mein kuch energy transfer ho jaati hai, isliye ball kam speed se uchhalti hai.'],
+    ['Vacuum mein girna','Bina hawa ball girao.','Vacuum mein takkar se pehle ball par sirf gravity ka force lagta hai.'],
+    ['Dheemi takkar','Ball ki takkar 4 m/s se kam rakho.','Kam gravity ya zyada drag se takkar dheemi ho sakti hai.'],
+    ['Tez takkar','Ball ki takkar 12 m/s se zyada karo.','Baaki cheezen same hon toh stronger gravity mein ball wahi doori mein zyada speed pakadti hai.'],
+    ['Baayen drift','Drop ko kam se kam 0.4 m baayen drift karao.','Baayen chalti hawa drag se ball ko side mein tez kar sakti hai.'],
+    ['Daayen drift','Drop ko kam se kam 0.4 m daayen drift karao.','Object aur aas-paas ki hawa ki speed alag ho sakti hai.'],
+    ['Friction ne roka','Grippy zameen par dhakka do aur rukne do.','Friction sliding ka virodh karta hai. Zameen par zyada dabaav se available friction badh sakta hai.'],
+    ['Dheere rukna','Kam se kam 5 m slide karke ruko.','Kam friction aur kam gravity se slide lambi ho sakti hai.'],
+    ['Spring flight','Spring launch ko land hone do.','Spring shuru mein side aur upar ki speed deti hai.'],
+    ['Lambi udaan','Kam se kam 8 m door par jump land karo.','Jump ki doori side ki speed aur hawa mein guzre waqt par depend karti hai.'],
+    ['Zyada push','Pair 1.6× ya bade ho tab jump karo.','Bade pair takeoff mein zyada push aur zyada mass laate hain.'],
+    ['Chhota hop','Bina pair lagaye jump karo.','Model mein pair ke bina bhi body mein ek chhoti spring hai.'],
+    ['Glider','Flight mein kam se kam 1 N lift banao.','Wing hawa ki disha badalta hai. Model mein us par upar ka force lagta hai.'],
+    ['Vacuum mein wings','Vacuum wale planet par wings ke saath land karo.','Hawa na ho toh aerodynamic lift nahi milti, wing kitna bhi bada ho.'],
+    ['Poonch se balance','Dense hawa mein badi poonch ke saath launch karo.','Chalti hawa poonch ko steadier banati hai.'],
+    ['Nazar nishane par','Creature ko paas ke object ko track karne do.','Aankhen badalti hain ki creature paas ki kaunsi cheezen follow kar sakta hai.'],
+    ['Khula parachute','Flight mein parachute kholo.','Khule parachute ka zyada area hawa ko milta hai.'],
+    ['Ek jaisi girne ki speed','Parachute ke saath 3 m/s se kam speed par 2 m ya zyada giro.','Drag weight ke kareeb aa sakta hai, toh girne ki speed lagbhag same rehne lagti hai.'],
+    ['Vacuum ki khamoshi','Vacuum ke paar awaaz bhejo.','Awaaz ki lehar ko pressure ka badlav le jaane ke liye matter chahiye.'],
+    ['Pressure ki lehar','Hawa mein awaaz lagao.','Awaaz gas mein chalne wala pressure badlav hai.'],
+    ['Cup se baraf','Sample ko freezing par ya usse neeche pour karo.','Standard pressure par model mein paani 0 °C par jamta hai.'],
+    ['Liquid paani','Freezing aur boiling ke beech pour karo.','Paani behta hai aur gravity drops ko neeche kheenchti hai.'],
+    ['Paani ki bhaap','Boiling point par ya usse upar pour karo.','Standard pressure par paani 100 °C par ubalta hai.'],
+    ['Paani ki lehrain','Liquid paani ko zameen tak pahunchne do.','Paani ki parat par drop ki takkar chhoti lehrain bana sakti hai.'],
+    ['Chhota cycle','Kam se kam ek poora cycle dekho jo 6 local ghante ya kam ka ho.','Tez rotation se Suraj apni wahi jagah jaldi wapas aata hai.'],
+    ['Lamba cycle','Kam se kam 24 local ghante ka poora cycle dekho.','Din ki lambai, daylight cycle ke dobara wahi hone ka waqt hai.']
+  ];
+  Expeditions.discoveries.forEach((entry,i)=>{
+    const [name,clue,note] = findings[i];
+    register(entry.name,name); register(entry.clue,clue); register(entry.note,note);
+  });
+
+  for (const [key,hi] of Object.entries({
+    gravity:'Sample girao. Alag vacuum tube 0.20 s tak rest se hui girawat naapti hai.',
+    air:'Awaaz lagao. Receiver 15 °C ke reference par 1 m³ gas ka mass naapta hai.',
+    wind:'Dhakka do. Halka tracer ek second mein kitna hila, dekho.',
+    friction:'Dhakka do. Rig 10 N standard load par sliding force naapta hai.',
+    temp:'Paani dalo. Probe −140 °C se har degree par 1 mm upar jaata hai.',
+    day:'Daylight dial chalao. Ghadi do local ghante ka badlav naapegi.'
+  })) register(Expeditions.tests[key],hi);
+
+  Language.rule(/^Drop tube: fell ([\d.]+) cm in 0\.20 s\. Divide the centimetres by 2 for gravity in m\/s²\.$/,
+    'Drop tube mein 0.20 s mein $1 cm gira. Gravity m/s² mein paane ke liye cm ko 2 se divide karo.');
+  Language.rule(/^(Pulse received|No pulse)\. At 15 °C, 1 m³ has a mass of ([\d.]+) g\. Divide by 1,000 for kg\/m³\.$/,
+    (_,pulse,mass)=>(pulse==='No pulse'?'Awaaz nahi mili.':'Lehar mil gayi.')+' 15 °C par 1 m³ ka mass '+mass+' g hai. kg/m³ ke liye 1,000 se divide karo.');
+  Language.rule(/^Tracer travelled ([\d.]+) m (left|right) in 1 s\. Left speeds are negative\.$/,
+    (_,metres,side)=>'Tracer 1 s mein '+metres+' m '+(side==='left'?'baayen':'daayen')+' gaya. Baayen ki speed negative lo.');
+  register('No gas to move the vane. Use 0 m/s in vacuum.','Tracer ko dhakelne ke liye gas nahi. Vacuum mein 0 m/s lo.');
+  Language.rule(/^Under a 10 N load, sliding required ([\d.]+) N\. Divide the force by 10 for the coefficient\.$/,
+    '10 N load par slide karane mein $1 N laga. Friction coefficient ke liye force ko 10 se divide karo.');
+  Language.rule(/^Probe rose (\d+) mm from its −140 °C mark\. Subtract 140 to get °C\.$/,
+    'Probe −140 °C mark se $1 mm upar gaya. °C paane ke liye 140 ghatao.');
+  Language.rule(/^The day dial rotated ([\d.]+)° in (\d+) local hours\. Multiply the hours by 360 and divide by the angle\.$/,
+    'Dial $2 local ghanton mein $1° ghuma. Ghante × 360 karo aur angle se divide karo.');
+  Language.rule(/^Recheck (.+)\.$/,
+    (_,labels)=>labels.split(', ').map(label=>Language.t(label.charAt(0).toUpperCase()+label.slice(1))).join(', ')+' dobara check karo.');
+})();
+  </script>
+  <script>
+'use strict';
+
 const FieldQuiz = (() => {
   const {cases,byId,demo,marks,createTrial,startTrial,stepTrial,measure} = QuizCases;
   const probes = {
@@ -3260,6 +4250,223 @@ const MotionLab = (() => {
   <script>
 'use strict';
 
+const MoonLab = (() => {
+  const MONTH = 29.5;
+  const names = ['New Moon','Waxing crescent','First quarter','Waxing gibbous','Full Moon','Waning gibbous','Last quarter','Waning crescent'];
+  const links = [
+    ['Why does the Moon change shape?','Match a shape in the lab, then see where NASA puts it in the orbit.','NASA Moon phases','https://science.nasa.gov/moon/moon-phases/'],
+    ['How far away is the next planet?','Zoom out until Earth and Mars fit in one view. Compare the space between them with their sizes.','NASA Eyes on the Solar System','https://eyes.nasa.gov/apps/solar-system/#/home'],
+    ['Can a little dip in light reveal a planet?','Look up a transit. Ask what you could learn if the planet crossed its star again.','NASA Exoplanets','https://science.nasa.gov/exoplanets/'],
+    ['Why does a straw look bent in water?','Change the water to glass in the simulation. Which way does the ray bend?','PhET Bending Light','https://phet.colorado.edu/en/simulations/bending-light'],
+    ['Can a wave move without carrying the water along?','Follow one spot in the ripple tank while the wave travels across it.','PhET Waves Intro','https://phet.colorado.edu/en/simulations/waves-intro'],
+    ['Would a feather land with a hammer?','Predict before pressing play, then compare the footage with the vacuum race in Drop bench.','NASA Apollo 15 drop','https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/']
+  ];
+  const alpha = day => 2*Math.PI*day/MONTH;
+  const light = day => (1-Math.cos(alpha(day)))/2;
+  const phaseName = day => names[Math.round(8*day/MONTH)%8];
+  const half = day => Math.abs(light(day)-.5)<=.055;
+
+  function read(saved) {
+    const day = Number.isFinite(saved?.day) ? Physics.clamp(saved.day,0,MONTH) : 0;
+    const notes = Array.isArray(saved?.notes) ? [...new Set(saved.notes.filter(value=>Number.isFinite(value)&&value>=0&&value<=MONTH))].slice(0,10) : [];
+    return {day,notes};
+  }
+
+  function init(root,state,persist) {
+    root.innerHTML = `
+      <div class="heading mode-heading moon-heading">
+        <div><h1 id="moon-title" tabindex="-1">Moon lab<span>.</span></h1>
+          <p>Move the Moon and compare the orbit with the view from Earth.</p></div>
+        <button type="button" class="button outline" id="moon-exit">Back to Planet Lab</button>
+      </div>
+      <article class="moon-sheet">
+        <div class="moon-controls">
+          <h2>One month of moonlight</h2>
+          <p>The Sun lights half the Moon. Change where the Moon is and watch how much of that bright half we can see.</p>
+          <label for="moon-day">Day in the cycle <output></output></label>
+          <input type="range" id="moon-day" min="0" max="29.5" step=".1">
+          <div class="moon-actions">
+            <button type="button" class="button outline" id="moon-play"><span data-icon="play"></span><span>Play one month</span></button>
+            <button type="button" class="button solid" id="moon-record"><span data-icon="bookmark"></span> Record this view</button>
+          </div>
+          <div class="moon-task">
+            <strong>Find two half-lit views</strong>
+            <p>Can the Moon look half bright twice in one month? Record one view when the bright part is growing and one when it is shrinking.</p>
+            <p id="moon-feedback" role="status"></p>
+          </div>
+        </div>
+        <div class="moon-observatory">
+          <div class="moon-captions"><h2>Orbit, seen from space</h2><h2>Moon, seen from Earth</h2></div>
+          <canvas class="moon-chart" role="img" aria-label="Moon orbit and the matching illuminated view from Earth"></canvas>
+          <div class="moon-reading"><strong id="moon-phase"></strong><span id="moon-lit"></span></div>
+          <p class="moon-model">This shows an average 29.5-day cycle. The orbit is drawn flat and the sizes are exaggerated. Earth’s shadow causes lunar eclipses. Ordinary phases come from seeing the sunlit side at different angles.</p>
+        </div>
+      </article>
+      <section class="moon-notes" aria-labelledby="moon-notes-title">
+        <h2 id="moon-notes-title">Recorded views</h2><ul></ul>
+      </section>
+      <section class="science-trails" aria-labelledby="science-trails-title">
+        <h2 id="science-trails-title">Follow a question</h2>
+        <ul>${links.map(([question,tryIt,label,url])=>'<li><div><strong>'+question+'</strong><p>'+tryIt+'</p></div>'+
+          '<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a></li>').join('')}</ul>
+      </section>`;
+    const q = selector=>root.querySelector(selector);
+    const day = q('#moon-day');
+    const chart = q('.moon-chart');
+    const play = q('#moon-play');
+    let remaining = 0;
+    let dirty = true;
+    let shown = '';
+    function show() {
+      day.value = state.day.toFixed(1);
+      day.style.setProperty('--progress',state.day/MONTH*100+'%');
+      const dayText = 'Day '+state.day.toFixed(1)+' of 29.5';
+      const phase = phaseName(state.day);
+      const lit = Math.round(light(state.day)*100)+'% of the visible disk lit';
+      if (shown!==dayText+'|'+phase+'|'+lit) {
+        q('output').textContent = dayText;
+        q('#moon-phase').textContent = phase;
+        q('#moon-lit').textContent = lit;
+        shown = dayText+'|'+phase+'|'+lit;
+      }
+      dirty = true;
+    }
+    function notes() {
+      const items = state.notes.map(value=>{
+        const row = document.createElement('li');
+        row.textContent = 'Day '+value.toFixed(1)+' · '+phaseName(value)+' · '+Math.round(light(value)*100)+'% lit';
+        return row;
+      });
+      if (!items.length) {
+        const empty = document.createElement('li');
+        empty.textContent = 'Saved Moon views appear here.';
+        items.push(empty);
+      }
+      q('.moon-notes ul').replaceChildren(...items);
+    }
+    function playback(on) {
+      remaining = on ? MONTH : 0;
+      play.lastElementChild.textContent = on?'Pause month':'Play one month';
+      play.firstElementChild.dataset.icon = on?'pause':'play';
+      Art.icons(play);
+    }
+    day.oninput = () => {
+      playback(false);
+      state.day = Number(day.value);
+      show();
+    };
+    day.onchange = persist;
+    play.onclick = () => {
+      if (remaining) { playback(false); persist(); }
+      else playback(true);
+    };
+    q('#moon-record').onclick = () => {
+      playback(false);
+      const value = Number(state.day.toFixed(1));
+      if (!state.notes.includes(value)) state.notes = [value,...state.notes].slice(0,10);
+      const growing = state.notes.some(d=>d<MONTH/2&&half(d));
+      const shrinking = state.notes.some(d=>d>MONTH/2&&half(d));
+      const result = growing && shrinking ? 'Both views found. Each looks half lit, and the bright side has switched.' :
+        half(value) ? (growing?'You found the growing half. Look after Full Moon for the other one.':'You found the shrinking half. Look before Full Moon for the other one.') :
+          'View saved. For a half-lit view, stop when the readout is close to 50%.';
+      q('#moon-feedback').textContent = result;
+      notes();
+      persist();
+    };
+    function frame(dt) {
+      if (remaining) {
+        const amount = Math.min(remaining,dt*3);
+        state.day = (state.day+amount)%MONTH;
+        remaining -= amount;
+        if (remaining<.0005) { playback(false); persist(); }
+        show();
+      }
+      if (dirty && draw(chart,state.day)) dirty = false;
+    }
+    new ResizeObserver(()=>{dirty=true;}).observe(chart);
+    show(); notes(); Art.icons(root);
+    return {frame};
+  }
+
+  function draw(canvas,day) {
+    const region = Art.fit(canvas);
+    if (!region) return false;
+    const {ctx,width:w,height:h} = region;
+    const angle = alpha(day);
+    const left = w/4;
+    const right = w*.75;
+    const mid = h*.50;
+    const orbit = Math.min(w*.165,h*.38);
+    const earth = Math.max(10,orbit*.23);
+    const moon = Math.max(5,orbit*.105);
+    const radius = Math.min(w*.177,h*.345);
+    const ink = '#514435';
+    ctx.fillStyle = '#f0e3c9';
+    ctx.fillRect(0,0,w,h);
+    stroke(w/2,0,w/2,h,'#bda784');
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,0,w/2,h);ctx.clip();
+    for (const factor of [-.86,-.45,0,.45,.86]) {
+      const y = mid+orbit*factor;
+      stroke(w/2-7,y,left-orbit*.78,y,'#d1a651');
+      stroke(left-orbit*.78,y,left-orbit*.70,y-3,'#d1a651');
+      stroke(left-orbit*.78,y,left-orbit*.70,y+3,'#d1a651');
+    }
+    ctx.strokeStyle='#887f6e';
+    ctx.setLineDash([3,4]);circle(left,mid,orbit);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#748b84';circle(left,mid,earth);ctx.fill();
+    ctx.save();circle(left,mid,earth);ctx.clip();
+    ctx.fillStyle='#cbd1a5';
+    ctx.beginPath();
+    ctx.ellipse(left-earth*.24,mid-earth*.25,earth*.45,earth*.32,-.5,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(left+earth*.3,mid+earth*.41,earth*.43,earth*.29,.4,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle=ink;circle(left,mid,earth);ctx.stroke();
+    const mx = left+orbit*Math.cos(angle), my = mid-orbit*Math.sin(angle);
+    stroke(left,mid,mx,my,'#586e63');
+    ctx.fillStyle='#786d5d';circle(mx,my,moon);ctx.fill();
+    ctx.fillStyle='#f8efd4';ctx.beginPath();ctx.arc(mx,my,moon,-Math.PI/2,Math.PI/2);ctx.fill();
+    ctx.strokeStyle=ink;circle(mx,my,moon);ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle='#786d5d';circle(right,mid,radius);ctx.fill();
+    ctx.fillStyle='#f8efd4';
+    const edge = Math.cos(angle);
+    const facing = Math.sin(angle)>=0?1:-1;
+    ctx.beginPath();
+    const rows = 80;
+    for (let i=0;i<=rows;i++) {
+      const pct = i/rows*2-1;
+      const reach = radius*Math.sqrt(Math.max(0,1-pct*pct));
+      ctx.lineTo(right+facing*reach,mid+pct*radius);
+    }
+    for (let i=rows;i>=0;i--) {
+      const pct = i/rows*2-1;
+      const reach = radius*Math.sqrt(Math.max(0,1-pct*pct));
+      ctx.lineTo(right+facing*reach*edge,mid+pct*radius);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle=ink;circle(right,mid,radius);ctx.stroke();
+    ctx.save();circle(right,mid,radius);ctx.clip();
+    ctx.globalAlpha=.21;ctx.strokeStyle=ink;
+    for (const [x,y,r] of [[-.28,-.3,.14],[.42,-.23,.095],[.15,.36,.17],[-.48,.26,.095],[.42,.48,.07]]) {
+      circle(right+x*radius,mid+y*radius,r*radius);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return true;
+    function circle(x,y,r) { ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI); }
+    function stroke(x1,y1,x2,y2,color) {
+      ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+  }
+  return {init,read,light,phaseName};
+})();
+  </script>
+  <script>
+'use strict';
+
 const Notebook = (() => {
   const FORMAT = 'doodle-universe-field-save';
   const SAVE_VERSION = 1;
@@ -3444,9 +4651,10 @@ const Notebook = (() => {
   const quiz = FieldQuiz.init(byId('quiz-page'),progress.quiz,persist);
   const recovery = Recovery.init(byId('recovery-page'),progress.recovery,persist);
   const motion = MotionLab.init(byId('motion-page'),progress.motion,persist);
+  const moon = MoonLab.init(byId('moon-page'),progress.moon,persist);
   const notebook = Notebook.create({dialog,openDialog,progress,normalise:cleanProgress,persist,key:storageKey,
     onName:syncName,onReplace:()=>{replacingNotebook=true;}});
-  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery'],['#motion','motion']]);
+  const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery'],['#motion','motion'],['#moon','moon']]);
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -3510,6 +4718,7 @@ const Notebook = (() => {
       quiz: FieldQuiz.read(stored.quiz),
       recovery: Recovery.read(stored.recovery),
       motion: MotionLab.read(stored.motion),
+      moon: MoonLab.read(stored.moon),
       name: Notebook.name(stored.name),
       investigation: Object.fromEntries(['wonder','change','measure','explain'].map(field=>
         [field,cleanText(stored.investigation?.[field],450)])),
@@ -3561,7 +4770,8 @@ const Notebook = (() => {
     byId('quiz-page').hidden = page !== 'quiz';
     byId('recovery-page').hidden = page !== 'recovery';
     byId('motion-page').hidden = page !== 'motion';
-    byId('mode-page').hidden = ['lab','bench','quiz','recovery','motion'].includes(page);
+    byId('moon-page').hidden = page !== 'moon';
+    byId('mode-page').hidden = ['lab','bench','quiz','recovery','motion','moon'].includes(page);
     const route = routes.get(location.hash);
     if (route && page !== route) clearFragment();
     for (const button of document.querySelectorAll('[data-page]')) {
@@ -3579,6 +4789,8 @@ const Notebook = (() => {
       byId('recovery-title').focus({preventScroll:true});
     } else if (page === 'motion') {
       byId('motion-title').focus({preventScroll:true});
+    } else if (page === 'moon') {
+      byId('moon-title').focus({preventScroll:true});
     } else renderMode(page);
     if (scroll) window.scrollTo({top:0,behavior:'instant'});
   }
@@ -3594,7 +4806,7 @@ const Notebook = (() => {
     if (assignment) leaveAssignment();
     selectPage('lab');
   };
-  for (const page of ['bench','quiz','recovery','motion']) {
+  for (const page of ['bench','quiz','recovery','motion','moon']) {
     byId(page+'-link').onclick = event => {
       if (location.hash !== '#'+page || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -3989,7 +5201,7 @@ const Notebook = (() => {
     const isCreature = kind === 'creatures';
     const list = progress[kind];
     openDialog(isCreature ? 'My creatures' : 'My planets', list.length ?
-      '<ul class="dialog-list">' + list.map((item,i) => '<li><span><strong>' + html(item.name) +
+      '<ul class="dialog-list">' + list.map((item,i) => '<li><span data-keep-text><strong>' + html(item.name) +
       '</strong></span><button type="button" class="button outline" data-load="' + i + '">Load</button>' +
       '<button type="button" class="text-button" data-delete="' + i + '" aria-label="Delete ' + html(item.name) +
       '">Delete</button></li>').join('') + '</ul>' : '<p class="muted">No saved ' + kind + ' yet.</p>');
@@ -4105,6 +5317,7 @@ const Notebook = (() => {
     else if (currentPage === 'quiz') quiz.frame(dt);
     else if (currentPage === 'recovery') recovery.frame(dt);
     else if (currentPage === 'motion') motion.frame(dt);
+    else if (currentPage === 'moon') moon.frame(dt);
     requestAnimationFrame(animate);
   }
 
@@ -4290,7 +5503,8 @@ const Notebook = (() => {
     const progressText = type === 'mission' ?
       (complete ? '<span class="mark">COMPLETE</span>' :
         '<span class="mark">' + assignment.events.length + ' observation' + (assignment.events.length === 1 ? '' : 's') + '</span>') : '';
-    panel.innerHTML = '<div><h2>' + html(entry.name) + '</h2><p>' +
+    panel.innerHTML = '<div><h2' + (entry.shared?' data-keep-text':'') + '>' + html(entry.name) +
+      '</h2><p' + (entry.shared && entry.message?' data-keep-text':'') + '>' +
       (type === 'mission' ? entry.goal : html(entry.message || 'Run tests, save observations, then state the six hidden laws.')) +
       '</p></div><div class="assignment-actions">' + progressText +
       '<button type="button" class="text-button" id="back-mode">Back to ' + (type === 'mission' ? 'missions' : 'mysteries') + '</button></div>';
@@ -4441,7 +5655,7 @@ const Notebook = (() => {
     if (entry) startMystery(entry);
     else {
       if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
-      if (['bench','quiz','recovery','motion'].includes(currentPage)) selectPage('lab');
+      if (['bench','quiz','recovery','motion','moon'].includes(currentPage)) selectPage('lab');
       if (hasMystery) notify('This mystery link is incomplete or invalid.');
     }
   }
@@ -4449,6 +5663,7 @@ const Notebook = (() => {
   makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); syncTour(); syncName(); Art.icons();
   window.addEventListener('hashchange',openShared);
   openShared();
+  Language.start(byId('interface-language'));
   if ('serviceWorker' in navigator && location.protocol!=='file:') {
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
