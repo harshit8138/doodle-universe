@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Doodle Universe",
   "short_name": "Doodle Lab",
-  "description": "Draw a creature, test planetary laws, and keep a notebook of what you find.",
+  "description": "Investigate eight science tricks, find the missing reel and invent experiments to share.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

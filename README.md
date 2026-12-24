@@ -1,10 +1,29 @@
-# Doodle Universe
+# Doodle Universe · The Impossible Science Show
 
-**[Play The Secret Second](https://harshit8138.github.io/doodle-universe/)** · [Find the impostor](https://harshit8138.github.io/doodle-universe/#impostor) · [Make it gigantic](https://harshit8138.github.io/doodle-universe/#giant) · [Hide a drawing](https://harshit8138.github.io/doodle-universe/#hide)
+**[Open the show](https://harshit8138.github.io/doodle-universe/)** · [Try my wheel puzzle](https://harshit8138.github.io/doodle-universe/#show=1.2.175_1200_0) · [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab)
 
-I made this for my younger brother. He likes cracking codes, catching mistakes and watching experiments get scaled up. So I hid a word in a drawing he hasn’t made yet.
+I made this for my younger brother. He likes spotting mistakes in experiments and cracking codes. So I gave him eight films that look wrong and the equipment to reconstruct each shot.
 
-## A drawing with a second life
+Start with any reel. Change something, look for evidence and check the result. One successful take on each reel earns all eight letters. Open **8 / 8 clues** to put the film back together. The last scene needs three of the tricks in one shot.
+
+| Reel | What to try | What the instrument does |
+| --- | --- | --- |
+| [The vanishing dot](https://harshit8138.github.io/doodle-universe/#show/eye/1) | Keep looking at the cross. Does the dot stay visible? | Both marks stay drawn. Either observation opens a model of the eye. This is a demonstration of perception. |
+| [The hidden coin](https://harshit8138.github.io/doodle-universe/#show/cup/1) | Find the first water level that brings a star into view. | Follow a light ray through water and air to see whether it clears the rim. |
+| [The backwards bicycle](https://harshit8138.github.io/doodle-universe/#show/wheel/1) | Make a wheel change direction on film without slowing the bike. | Step through exposures and paint one spoke to check which one moved. |
+| [A giant in my bedroom](https://harshit8138.github.io/doodle-universe/#show/shadow/1) | Draw the actor. Can it loom over a two-metre door? | Compare the projection with a side view of the lamp, cutout and screen. |
+| [The echo room](https://harshit8138.github.io/doodle-universe/#show/echo/1) | Measure an invisible wall using a clap. | Use the time for a pulse to travel out and back. Try heating the air. |
+| [The cargo boat](https://harshit8138.github.io/doodle-universe/#show/boat/1) | Save a sinking load without unloading it. | Watch the dry rim as the hull changes shape. Switch to brine. |
+| [One finger, one car](https://harshit8138.github.io/doodle-universe/#show/lever/1) | Find out what a small push costs in hand travel. | Compare turning effects on a model lever. The real-world activity uses a ruler and coins. |
+| [The invisible planet](https://harshit8138.github.io/doodle-universe/#show/star/1) | Recover a planet’s size and orbital period from light alone. | Compare two simulated brightness records. Follow the planet through a dip. |
+
+There are three takes per reel. Each take and the final scene have five setups. **Remix** changes the setup. **Surprise me** favours unfinished takes. **Pin reading** keeps a comparison that you can swap back in. **Field notes** gives you an experiment away from the screen, a real-world example and the assumptions behind the model. Try recording a measurement and an uncertainty. Does the prediction fall inside that range?
+
+**Challenge someone** turns your settings into a puzzle. The next player sees a target reading. Any setup giving the same displayed result counts. Pass the device or copy a link. The URL fragment contains only the instrument settings, which anyone with the link can read. Guest experiments stay separate from notebook progress.
+
+## The Secret Second
+
+**[Play The Secret Second](https://harshit8138.github.io/doodle-universe/#secret)** · [Find the impostor](https://harshit8138.github.io/doodle-universe/#impostor) · [Make it gigantic](https://harshit8138.github.io/doodle-universe/#giant) · [Hide a drawing](https://harshit8138.github.io/doodle-universe/#hide)
 
 Draw on the dotted paper, or launch the rocket. Try to catch two different pictures in one flight. If one flashes past, drag the time ruler backwards. Type the four letters you find to change a law of nature.
 

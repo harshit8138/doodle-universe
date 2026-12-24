@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5f0e4">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="description" content="Launch a drawing as 1,080 falling dots. Hunt for a secret code, catch a hidden push and leave a puzzle for someone else.">
-  <title>Doodle Universe · The Secret Second</title>
+  <meta name="description" content="Catch a backwards wheel, reveal a hidden coin and track an invisible planet. Eight science mysteries with experiments you can try at home.">
+  <title>Doodle Universe · The Impossible Science Show</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e2b752' stroke='%2329221b' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' transform='rotate(-26 16 16)' fill='none' stroke='%2329221b' stroke-width='2'/%3E%3C/svg%3E">
   <style>
 :root {
@@ -801,13 +801,232 @@ dialog::backdrop { background: #29231cb0; }
   #ink-task > .button {font-size:13px;padding-inline:8px;}
 }
 
+
+/* The projection book */
+.show-mode { --teal:#216969; --film:#203b3e; --paper-light:#fffaf0; }
+.show-nav,.show-nav a,.show-nav button,.show-actions,.show-actions button,.show-below,.show-below button,.shot-header,.shot-header button,.shot-header span,.show-takes,.show-roll-head,.show-roll-head button,.show-tag,.show-switch,.show-switch>div,.show-code,.show-pinned { display:flex;align-items:center; }
+.show-nav {align-self:stretch;gap:clamp(18px,3vw,44px);}
+.show-nav a,.show-nav button {align-self:stretch;text-decoration:none;border:0;border-bottom:3px solid transparent;font:bold 14px var(--sans);color:var(--muted);gap:7px;padding:4px 0 1px;}
+.show-nav [aria-current],.show-nav a:hover,.show-nav button:hover {border-color:var(--rust);color:var(--rust-dark);}
+.show-spread {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.46fr);gap:clamp(35px,5vw,78px);padding:clamp(28px,5.2vh,67px) 5px 27px;align-items:center;}
+.show-lead,.show-bench {min-width:0;}
+.show-lead {padding-bottom:20px;}
+.show-lead h1 {font:bold clamp(53px,5.75vw,82px)/.96 var(--serif);letter-spacing:-.067em;margin:18px 0 24px;text-wrap:balance;}
+.show-lead h1 em {color:var(--rust);position:relative;white-space:nowrap}
+.show-lead h1 em::after {content:"";position:absolute;bottom:-.07em;left:-2%;width:106%;height:.06em;border-top:2.5px solid;border-radius:50%;transform:rotate(-2deg)}
+.show-tag {font:bold 12px var(--mono);color:var(--rust-dark);letter-spacing:.13em;gap:9px;}
+.show-tag:before {content:"";width:28px;border-top:2px solid;transform:rotate(-5deg)}
+.show-claim {font:clamp(22px,2vw,28px)/1.22 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.show-question {font:17px/1.48 var(--sans);margin:14px 0 0;text-wrap:pretty;}
+.show-target {display:block;padding:12px 15px;border-left:3px solid var(--teal);background:#e3e7d6;margin:10px 0;font:bold 16px/1.5 var(--mono)}
+.director {width:77%;display:block;margin-top:16px;max-width:325px;}
+.show-takes {margin:22px 0 0;gap:18px;border-bottom:1px solid #abb4a6;}
+.show-takes button {padding:5px 1px 7px;border:0;border-bottom:3px solid transparent;min-height:38px;color:#495957;font-weight:700;}
+.show-takes [aria-pressed=true] {border-color:var(--rust);color:var(--rust-dark)}
+.show-takes button:hover {color:var(--rust)}
+.show-takes i,.show-thumb i {display:inline-block;width:12px;height:6px;border:solid var(--teal);border-width:0 0 2.5px 2.5px;transform:rotate(-50deg);margin:0 0 4px 5px}
+.show-film {position:relative;background:#fffdf4;border:1.7px solid var(--film);box-shadow:3px 4px #faf6e8,4px 5px #294544,8px 9px 0 #89795430;border-radius:3px;isolation:isolate;}
+.show-film::before {content:"";display:block;position:absolute;top:-13px;left:calc(50% - 54px);width:108px;height:25px;background:#edcd90d4;transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,98% 25%,100% 45%,98% 66%,100% 100%,0 100%,2% 70%,0 52%,3% 30%);}
+.shot-header {justify-content:space-between;padding:11px 21px 7px;border-bottom:1px solid #ced2bf}
+.shot-header>span {font:bold 20px var(--serif);gap:10px;letter-spacing:-.02em}
+.shot-header button,.show-below button,.show-actions button:not(.solid),.show-roll-head button,.show-pinned button {border:0;font:bold 14px var(--sans);color:var(--rust-dark);min-height:36px;padding:4px;gap:6px;justify-content:center;}
+.shot-header button,.show-below button {color:#375859}
+.shot-header button:hover,.show-below button:hover,.show-actions button:not(.solid):hover,.show-roll-head button:hover {text-decoration:underline}
+#show-view {width:100%;height:clamp(230px,22.3vw,312px);display:block;background:radial-gradient(#95a59c55 .75px,transparent 1px) center/21px 21px;}
+#show-view[data-drag=yes] {touch-action:none;cursor:crosshair}
+[data-reel="0"] #show-view {background:#fffdf4}
+.show-measure {color:var(--teal);text-align:center;font:bold 15px/1.45 var(--mono);padding:5px 10px 12px;border-bottom:1px solid #c4c9b9}
+[data-reel="0"] .show-measure {font:italic 17px/1.3 var(--serif)}
+.show-rack {padding:13px 22px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 25px;}
+.show-range {font:bold 14px var(--sans);min-width:0;}
+.show-range output {float:right;color:var(--rust-dark);font:bold 15px var(--mono)}
+.show-range:only-child {grid-column:1 / -1}
+.show-range input[type=range] {height:29px;margin:1px 0 0;}
+.show-range input[type=range]::-webkit-slider-thumb {width:19px;height:19px;margin-top:-7.5px;}
+.show-switch {gap:6px 12px;font:bold 14px var(--sans);justify-content:space-between;flex-wrap:wrap;}
+.show-switch>div {gap:0;flex:1;justify-content:flex-end}
+.show-switch button {background:var(--paper-light);border:1px solid #879689;font:bold 14px var(--sans);padding:7px 12px;min-height:38px;}
+.show-switch button:first-child {border-radius:4px 0 0 4px;}
+.show-switch button+button {border-radius:0 4px 4px 0;border-left:0;}
+.show-switch [aria-pressed=true] {background:#d9e7d9;color:#204e46;box-shadow:inset 0 -3px var(--teal);}
+.show-actions {padding:2px 22px 17px;justify-content:flex-end;gap:8px 14px;flex-wrap:wrap}
+.show-actions .solid {font-size:16px;padding:10px 17px;gap:7px;min-height:45px;}
+.show-actions button:not(.solid){border:1px solid #bfae96;background:#fffaf0;border-radius:4px;padding:7px 13px;min-height:43px;color:var(--film)}
+.show-below {margin:10px auto 0;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.show-below button {font-size:13px}
+.show-below [data-icon],.show-actions [data-icon] {width:17px;height:17px}
+.show-mode .solid {background:var(--rust);box-shadow:2px 3px 0 var(--ink)}
+#show-feedback:not(:empty),.show-pinned {padding:13px 20px;line-height:1.46;border-top:1px dashed #9f9c85;background:#fbefd0;color:#4a3c27}
+#show-feedback.proof {background:#edf2e6;color:#24413e;}
+#show-feedback b {font:bold 21px var(--serif);}
+#show-feedback p {margin-top:6px;text-wrap:pretty}
+#show-feedback .button {margin:9px 0 3px;}
+.show-counter {font-style:italic}
+.film-piece {float:right;background:var(--film);padding:3px 7px;color:#ffdb82;font:bold 13px var(--mono);letter-spacing:1px;transform:rotate(-2deg)}
+.show-pinned {gap:7px;flex-wrap:wrap;font-size:14px;}
+.show-pinned span {flex:1 0 170px}
+.show-roll-head {border-top:1px solid #73817a;gap:12px;padding:8px 0 7px;}
+.show-roll-head strong {font:bold 25px var(--serif);margin-right:auto;letter-spacing:-.035em;}
+.show-roll-head button {padding:4px 8px}
+.show-roll-head button:last-child {border-left:1px solid #bfae96;padding-left:18px;color:var(--teal)}
+.show-roll {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;background:var(--film);padding:16px 10px 15px;position:relative;border-radius:3px}
+.show-roll::before,.show-roll::after {content:"";position:absolute;top:4px;left:6px;right:6px;height:6px;background:repeating-linear-gradient(90deg,#f7f2e4 0 9px,transparent 9px 19px);}
+.show-roll::after {top:auto;bottom:4px}
+.show-thumb {color:#fef5db;position:relative;text-decoration:none;background:#29474b;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.show-thumb svg {width:100%;height:clamp(52px,5.6vw,74px);}
+.show-thumb span {font:700 14px var(--sans);display:block;text-align:center;letter-spacing:-.01em;padding:6px 0;line-height:1.15}
+.show-thumb b {position:absolute;top:0;left:0;background:var(--film);color:lightgoldenrodyellow;font:12px var(--mono);padding:2px 4px}
+.show-thumb i {position:absolute;top:5px;right:4px;color:var(--teal);border-color:currentColor;background:#fff7d6;box-shadow:0 0 0 3px #fff7d6;}
+.show-thumb[aria-current] {color:white;outline:2px solid #ecb95c;background:var(--rust)}
+.show-thumb:hover {color:#ffdd88;outline:2px solid #edb961;}
+.show-thumb:focus-visible {outline-color:#ffe283}
+.show-mode .footer {margin:20px 0 0;border:0;padding-top:4px;}
+.show-notes,.show-archive {line-height:1.45;padding-bottom:6px}
+.show-notes h3 {font:bold 22px var(--serif);margin:15px 0 4px;}
+.show-notes h3:first-child {margin-top:0}
+.show-ref,#show-real-result:not(:empty) {font-size:15px;padding:9px;background:#f5e9cd;margin:8px 0}
+.show-notes label,.show-archive label {display:block;font-weight:700;font-size:14px;}
+.show-notes details {margin:12px 0}
+.show-notes summary {color:var(--rust-dark);cursor:pointer;font-weight:700}
+#show-real,#film-password {display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:10px 0}
+#show-real label,#film-password label {min-width:110px;flex:1}
+#show-real input,#film-password input,#field-memo {width:100%;display:block;padding:9px;margin-top:5px;background:#fffcf4;border:1px solid #aa9a82;font-size:16px}
+.show-code {gap:4px;margin:13px 0;padding:10px 6px;background:#213c40;}
+.show-code button {background:#f5e7ca;border:0;flex:1;padding:6px 0;}
+.show-code b {font:12px var(--mono);display:block}
+.show-code span {display:block;font:bold 25px var(--serif);color:var(--rust-dark)}
+.show-archive output {display:block}
+@media(max-width:1050px){
+ .show-spread {grid-template-columns:minmax(0,.78fr) minmax(0,1.32fr);gap:30px}
+ .show-rack {gap:8px 18px;padding-inline:14px}
+ .show-nav {gap:16px}
+ .show-nav button,.show-nav a {font-size:13px}
+ .show-takes {gap:10px}
+ .show-question {font-size:16px}
+ .show-switch button {padding-inline:8px}
+ .show-thumb span {font-size:13px}
+ .show-thumb b {font-size:10px;}
+}
+@media(max-width:840px){
+ .show-nav {order:3;flex:1 0 100%;justify-content:center;gap:6vw;min-height:44px}
+ .show-roll {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .show-spread {gap:20px}
+ .show-lead h1 {font-size:45px}
+}
+@media(max-width:760px){
+ .show-spread {display:block;padding:21px 2px 17px}
+ .show-tag {font-size:10px}
+ .show-lead {padding:0 0 25px;position:relative}
+ .show-lead h1 {font-size:clamp(34px,8.6vw,52px);margin:10px 0 14px;text-wrap:initial}
+ .show-claim {font-size:20px;}
+ .show-question {margin-top:8px;font-size:15px;line-height:1.35}
+ .show-takes {margin:10px 0 5px;gap:18px}
+ .show-takes button {font-size:14px;}
+ .director {position:absolute;right:0;top:-11px;width:117px;max-height:45px;margin:0}
+ #show-view {height:clamp(154px,48vw,275px)}
+ .show-measure,[data-reel="0"] .show-measure {font-size:14px;padding:3px 7px 8px}
+ .shot-header {padding:4px 12px}
+ .shot-header>span {font-size:17px;gap:5px}
+ .show-film::before {width:64px;left:calc(50% - 32px);height:17px;top:-10px}
+ .show-rack {padding:10px 10px;gap:7px 13px}
+ .show-actions {padding:1px 11px 12px;gap:7px}
+ .show-actions .button,.show-actions button:not(.solid) {font-size:14px;padding:7px 11px;min-height:41px}
+ .show-switch {font-size:13px;gap:5px}
+ .show-range,.show-range output {font-size:13px}
+ .show-switch button {font-size:13px;min-height:36px;padding:5px 8px;}
+ .show-below {gap:0 8px}
+ .show-below button {font-size:12px;padding:3px;}
+ .show-roll-head strong {font-size:20px}
+ .show-roll-head {gap:6px}
+ .show-roll-head button,.show-roll-head button:last-child {font-size:12px;padding:5px;}
+ .show-roll {gap:6px}
+ .show-thumb svg {height:50px}
+ .show-thumb span {font-size:12px}
+ .show-thumb b {font-size:9px;padding:0 2px}
+ #show-feedback:not(:empty) {font-size:14px;padding:11px}
+ #show-feedback b {font-size:18px}
+ .film-piece {font-size:11px}
+ .show-target {font-size:14px;margin-bottom:1px}
+ .show-mode .footer {margin-top:12px}
+}
+@media(max-width:520px){
+ .show-nav {justify-content:space-between;gap:4px}
+ .show-nav [data-icon] {display:none}
+ .show-switch {align-content:center;align-items:flex-start;flex-direction:column}
+ .show-switch button {font-size:12px}
+ .show-takes {gap:15px}
+ .show-rack {align-items:end}
+ .show-roll-head strong {font-size:17px}
+ .show-roll-head button [data-icon] {display:none}
+ .show-mode .brand {font-size:21px}
+ .show-nav a,.show-nav button {font-size:12px}
+}
+@media(max-width:365px){
+ .show-mode .brand {font-size:18px}
+ .show-nav a,.show-nav button {font-size:11px}
+ .show-roll-head strong {font-size:16px}
+ .director {width:95px;top:-8px}
+ .show-lead h1 {font-size:31px}
+ .show-claim {font-size:18px}
+ .show-thumb span {font-size:11px}
+ .show-switch button {padding-inline:5px}
+ .show-rack {gap:8px;}
+ .show-actions button:not(.solid),.show-actions .button {font-size:13px;padding-inline:7px}
+}
+
+
+#show-feedback {scroll-margin:14px}
+.show-lead h1 {overflow-wrap:break-word}
+.show-lead h1 em {max-width:100%}
+.show-lead h1:focus {outline:none}
+@media(min-width:761px) {
+ .show-lead h1 {font-size:clamp(40px,5.07vw,74px)}
+ .show-lead h1 em {display:table}
+}
+@media(max-width:630px){
+ .show-roll-head {flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
+ .show-roll-head strong {flex-basis:100%;font-size:22px;}
+ .show-roll-head button {min-height:38px}
+}
+@media(min-width:366px) and (max-width:455px) {
+ .director {top:-10px;width:99px}
+}
+@media(max-width:355px){
+ .show-rack .show-switch:has([data-switch="2"][data-value="1"]) {grid-column:1/-1;flex-direction:row;align-items:center}
+ .show-switch button {min-height:38px}
+ .show-range output {font-size:12px}
+}
+
+#back-to-film {margin-bottom:16px;font-size:15px}
+.show-roll-head em {font:italic 17px var(--serif);color:var(--rust-dark);margin-right:auto;}
+.show-roll-head strong {margin-right:2px}
+@media(max-width:860px) {
+ .show-roll-head em {display:none}
+ .show-roll-head strong {margin-right:auto}
+}
+@media (max-width:630px){.show-roll-head strong {margin-right:0}}
+
+.show-scale {display:flex;gap:9px;align-items:center;clear:both}
+.show-scale input[type=range] {min-width:0;flex:1;height:34px}
+.show-scale button {display:none}
+@media(max-width:760px),(pointer:coarse){
+ .show-scale button {display:block;flex:0 0 36px;height:36px;border:1px solid #918b73;border-radius:3px;font:bold 22px var(--mono);padding:0;color:var(--teal);background:#faf2df}
+ .show-scale button:disabled {color:#7f7b6a;border-color:#b9b09b;background:transparent;opacity:.65}
+ .fine-control .show-scale {margin-top:4px}
+}
+@media(max-width:520px){.show-rack .fine-control{grid-column:1/-1}}
   </style>
 </head>
 <body>
   <header class="masthead">
     <div class="mast-inner">
       <a class="brand" id="home" href="./index.html" aria-label="Doodle Universe home"><span data-icon="orbit" class="brand-mark"></span><span>Doodle<span class="brand-gap"> Universe</span></span></a>
-      <nav class="ink-nav" aria-label="Explore">
+      <nav class="show-nav" aria-label="Experiments">
+        <a href="#show/eye/1" aria-current="page">Science show</a>
+        <a href="#secret">Ink puzzles</a>
+        <button id="show-index"><span data-icon="book"></span>Notebook index</button>
+      </nav>
+      <nav class="ink-nav" aria-label="Explore" hidden>
         <a href="#secret" id="secret-link">The Secret Second</a>
         <a href="#lab">Planet Lab</a>
         <button id="ink-index"><span data-icon="book"></span>Notebook index</button>
@@ -826,7 +1045,8 @@ dialog::backdrop { background: #29231cb0; }
     </div>
   </header>
   <main class="shell">
-    <section id="ink-page" aria-label="The Secret Second"></section>
+    <section id="show-page" data-keep-text aria-label="The Impossible Science Show"></section>
+    <section hidden id="ink-page" aria-label="The Secret Second"></section>
     <section id="lab-page" hidden>
       <div class="heading">
         <div>
@@ -914,6 +1134,7 @@ dialog::backdrop { background: #29231cb0; }
           </div>
           <button type="button" id="back-field" class="button outline"><span data-icon="up"></span> Back to test field</button>
         </div>
+        <a id="back-to-film" class="button solid" href="#show" hidden><span data-icon="play"></span> Put my creature in the film</a>
         <div class="workshop-grid">
           <section class="sketch-panel ruled" aria-label="Sketch pad">
             <div class="sketch-heading"><strong>Body sketch</strong><span id="sketch-mode">DRAW MODE</span></div>
@@ -2010,7 +2231,7 @@ const Art = (() => {
     }
     if (scaleNode) scaleNode.style.width = (ppm*2).toFixed(1)+'px';
   }
-  return {icons, sketch, world, fit};
+  return {icons, sketch, world, fit, creature};
 })();
   </script>
   <script>
@@ -5150,6 +5371,1056 @@ const InkLab = (() => {
   <script>
 'use strict';
 
+// All checks and pictures read the same model. Distances use the units on the instruments.
+const ShowScience=(()=>{
+  const names=['eye','cup','wheel','shadow','echo','boat','lever','star','final'];
+  const count=5;
+  const round=x=>+x.toFixed(4);
+  const near=(a,b)=>Math.abs(a-b)<1e-6;
+  const clamp=(a,lo,hi)=>Math.min(hi,Math.max(lo,a));
+  const wheel=(spin,fps)=>{
+    // Six identical spokes. The apparent step is the nearest rotation between exposures.
+    const steps=6*spin/fps;
+    const ambiguity=near(steps%1,.5);
+    return {apparent:ambiguity?null:round((steps-Math.round(steps))*fps/6),ambiguity};
+  };
+  const delay=(m,temp)=>2000*m/Physics.soundSpeed(temp);
+  function cup(depth,eyeX){
+    // Cross section in cm. Solve Snell's law from the centre of the coin to the pupil.
+    const waterSlope=t=>{const s=t/Math.hypot(1,t)/1.333;return s/Math.sqrt(1-s*s);};
+    let low=0,high=2;
+    for(let i=0;i<44;i++){
+      const t=(low+high)/2;
+      if(t*(48-depth)+waterSlope(t)*depth<eyeX)low=t;else high=t;
+    }
+    const slope=(low+high)/2, bend=waterSlope(slope)*depth;
+    const rim=bend+slope*(8-depth), edge=(eyeX-4)/40;
+    return {slope,bend,rim,seen:rim<=4+1e-8,threshold:(8*edge-4)/(edge-waterSlope(edge))};
+  }
+  function readout(i,x){
+    const [a,b,c,d]=x;
+    switch(i){
+      case 0:return {angle:Math.atan(a/b)*180/Math.PI,spot:Math.abs(Math.atan(a/b)*180/Math.PI-15)<=1.25};
+      case 1:return cup(a,b);
+      case 2:return wheel(a,b);
+      case 3:return {height:.5*b/a,mag:b/a};
+      case 4:return {ms:delay(a,b),speed:Physics.soundSpeed(b),other:delay(c,b)};
+      case 5:{
+        const density=c?1.2:1, capacity=a*3*density, mass=40+b*10;
+        return {mass,capacity,free:3-mass/(density*a),density,afloat:mass<capacity-1e-6};
+      }
+      case 6:{
+        const load=c?9810:8,short=c?.01:.1,effort=load*short/a;
+        return {load,short,effort,ratio:a/short,travel:a/short*(c?.001:.01),torque:a*b-load*short};
+      }
+      case 7:return {depth:a*a/100,period:b};
+      case 8:return {ms:delay(a,20),height:.5*a/b,...wheel(c,d)};
+    }
+  }
+  // Fraction of uniform stellar disk covered, including partial entry and exit.
+  function transit(time,radius,period){
+    const r=radius/100;
+    const s=((time+period*10-1+period/2)%period-period/2)*3;
+    const z=Math.abs(s);
+    if(z>=1+r)return {s,loss:0};
+    if(z<=1-r)return {s,loss:100*r*r};
+    const phi=Math.acos(clamp((z*z+r*r-1)/(2*z*r),-1,1)),theta=Math.acos(clamp((z*z+1-r*r)/(2*z),-1,1));
+    return {s,loss:100*(r*r*phi+theta-z*Math.sin(theta))/Math.PI};
+  }
+  // The last control in some experiments switches the physical apparatus.
+  const inputs=[
+    [['Gap',2,14,.5,'cm'],['Eye distance',15,55,1,'cm'],['Target',0,1,1,['Dot','Broken line']],['Open eye',0,1,1,['Right','Left']]],
+    [['Water',0,8,.1,'cm'],['Eye position',24,36,.5,'cm']],
+    [['Spin',.25,4,.25,'turns/s'],['Camera',6,30,1,'fps'],['Paint one spoke',0,1,1,['Off','On']]],
+    [['Lamp to puppet',.5,3.5,.1,'m'],['Lamp to wall',4,12,1,'m']],
+    [['Right wall',2,40,.5,'m'],['Air temperature',-10,40,1,'°C'],['Left wall',2,40,.5,'m']],
+    [['Hull base',10,100,5,'cm²'],['10 g blocks',0,30,1,''],['Liquid',0,1,1,['Water','Brine']]],
+    [['Effort arm',.1,15,.1,'m'],['Push',1,20,1,'N'],['Load',0,1,1,['Box','Car']]],
+    [['Radius',2,18,1,'% of star'],['Orbit',2,10,1,'days']],
+    [['Studio depth',4,12,1,'m'],['Lamp to cutout',.5,3.5,.1,'m'],['Real spin',.25,3,.25,'turns/s'],['Camera',12,24,12,'fps']]
+  ];
+  function valid(i,x){
+    return !!inputs[i]&&Array.isArray(x)&&inputs[i].length===x.length&&x.every((v,k)=>{
+      const [,min,max,step]=inputs[i][k];
+      return Number.isFinite(v)&&v>=min&&v<=max&&near((v-min)/step,Math.round((v-min)/step));
+    });
+  }
+  const base=[
+    [8,30,0,0],[0,27],[1.75,12,0],[2,6],[10,20,5],[20,6,0],[.2,2,0],[5,4],[5,2,.5,12]
+  ];
+  // Every take has a specific testable question. Freeze only the variables that make a fair test.
+  function take(i,l,v){
+    const k=v, spec=(x,controls,goal,task)=>({x,controls,goal,task});
+    switch(i){
+      case 0:return [
+        spec([8+k*.5,30,0,0],[0,3],0,'Keep one eye on the cross. Can you lose sight of the red dot?|Ek eye se cross dekho. Can you make the red dot disappear?'),
+        spec([6+k,50,0,k%2],[1],15,'Move the model eye until the ray hits the blind spot. Watch where it lands.|Model eye ko move karo until the ray hits the blind spot.'),
+        spec([5.5,25+3*k,0,0],[0,2,3],15,'Change the dot to a broken line. Put its gap in the blind spot. What might fill the gap?|Broken line select karo. Put its gap in the blind spot. Beech mein kya dikhega?')
+      ][l];
+      case 1:return [
+        spec([0,27+k*.5],[0],0,'Reveal the star on the coin. Find the lowest water level that works, to 0.1 cm.|Coin ka star reveal karo. Find the first working level, to 0.1 cm.'),
+        spec([8,26+k*.5],[1],0,'The cup is full. Slide the eye away until the rim hides the star again.|Cup full hai. Move the eye away so the star hides behind the rim.'),
+        spec([0,31+k],[0,1],0,'Use at most 2 cm of water. Find an eye position where the star disappears if you drain the cup.|Sirf 2 cm water. Find a view where the star appears wet and hides when dry.')
+      ][l];
+      case 2:return [
+        spec([1.25+.25*k,6+k],[1],0,'The bike rides forward. Make its wheel turn backwards on film using only the camera.|Bike forward ja rahi hai. Change the camera so the wheel looks backwards.'),
+        spec([.75,9+3*k],[0],0,'Keep the bike moving. Make every frame show identical spokes.|Bike ko moving rakho. Can all the frames show identical spokes?'),
+        spec([1+.25*k,8+2*k],[1,2],0,'Tag one spoke and capture the true forward speed. Make both views agree.|Ek spoke mark karo. Find a frame rate that shows the real forward speed.')
+      ].map(s=>({...s,x:[...s.x,0]}))[l];
+      case 3:{
+        const h=4/(1+.2*k);
+        return [
+          spec([3,8],[0],h,'A half-metre puppet has to cast a '+h.toFixed(2)+' m shadow. Move just the puppet.|Puppet 0.5 m ka hai. Move it to cast a '+h.toFixed(2)+' m shadow.'),
+          spec([1,4],[1],3+.5*k,'Leave the puppet where it is. Move the wall until the shadow is '+(3+.5*k)+' m tall.|Puppet fixed hai. Move the wall for a '+(3+.5*k)+' m shadow.'),
+          spec([2+k*.2,5+k],[0,1],2,'Make a 2 m shadow twice with different wall distances. Pin one setup before changing it.|Do different wall distances par 2 m shadow banao. Pin the first setup.')
+        ][l];
+      }
+      case 4:{
+        const distance=12+3*k, goal=+delay(distance,20).toFixed(1), gap=+delay(10+2*k,20).toFixed(1);
+        return [
+          spec([4,20,5],[0],goal,'A clap came back after '+goal+' ms. Put the right wall where it must have been. Use Ping.|Clap '+goal+' ms baad return hui. Right wall place karo and ping.'),
+          spec([distance,35,5],[1],+delay(distance,5*k).toFixed(1),'The right wall stayed put. Find the air temperature that gives a '+delay(distance,5*k).toFixed(1)+' ms echo.|Right wall fixed hai. Which temperature gives '+delay(distance,5*k).toFixed(1)+' ms?'),
+          spec([14,20,14],[0,2],gap,'Separate two echoes by '+gap+' ms. Either wall can be farther away.|Dono echoes ka gap '+gap+' ms rakho. Either wall can be farther away.')
+        ][l];
+      }
+      case 5:return [
+        spec([15,6+2*k,0],[0],0,'Reshape the hull without unloading. Leave at least 0.5 cm of side above water.|Cargo fixed hai. Keep at least 0.5 cm of the hull above water.'),
+        spec([35+5*k,1,0],[1,2],0,'Make a load that floats in brine but sinks in fresh water. Test it in brine.|Aisa load banao that floats in brine but sinks in water. Finish in brine.'),
+        spec([40+10*k,0,k%2],[1],0,'Find the most blocks this hull can carry without flooding. The rim must stay dry.|Maximum blocks kitne? Keep the rim above water.')
+      ][l];
+      case 6:return [
+        spec([.1,1,0],[0,1],0,'Balance the 8 N box exactly. Your push must be '+(4+k)+' N or less.|8 N box ko balance karo with a push of '+(4+k)+' N or less.'),
+        spec([1,8+k,1],[0],0,'A 1,000 kg car. A '+(8+k)+' N push. Find the shortest arm that starts to lift it.|1,000 kg car, '+(8+k)+' N push. Sabse short working arm kya hai?'),
+        spec([14,4,1],[0,1],0,'Lift the car 1 mm. Your end can move at most '+(80+5*k)+' cm. Find the smallest whole-newton push.|Car ko 1 mm lift karo. Your end can move '+(80+5*k)+' cm max. Find the smallest push.')
+      ][l];
+      case 7:{
+        const r=8+2*k,p=3+k;
+        return [
+          spec([r,9],[1],[r,p],'Find the repeating gap between dips in the recorded starlight. Match it with your orbit.|Starlight dips ka gap dekho. Match the orbital period.'),
+          spec([3,p],[0],[r,p],'The timing matches. Change the planet until the dip is just as deep.|Timing same hai. Match the depth by changing size.'),
+          spec([5,2],[0,1],[13-k,9-k],'An unlabelled star chart. Rebuild both the planet size and its orbit from the trace.|Unknown star chart hai. Recover the planet size and orbit from the trace.')
+        ][l];
+      }
+      case 8:return spec([...base[8]],[0,1,2,3],[8+k,1+k*.1,1.75-.25*(k%3),12],'One tiny actor, one studio. Match the three readings at 12 fps. Capture that frame. Then switch to 24 fps.|12 fps par teeno readings match karo. Capture that frame, then switch to 24 fps.');
+    }
+  }
+  const reachLimit=v=>.80+.05*v;
+  function test(i,l,v,x,pin=null){
+    const {goal}=take(i,l,v), y=readout(i,x),[a,b,c,d]=x;
+    switch(i){
+      case 0:return l===0||y.spot&&(l===1||c===1);
+      case 1:return [y.seen&&!cup(a-.1,b).seen,!y.seen,y.seen&&a<=2&&!cup(0,b).seen][l];
+      case 2:return [y.apparent!==null&&y.apparent<0,y.apparent===0,c===1&&near(y.apparent,a)][l];
+      case 3:return near(y.height,goal)&&(l!==2||!!pin&&pin[1]!==b&&near(readout(i,pin).height,2));
+      case 4:return +(l===2?Math.abs(y.ms-y.other):y.ms).toFixed(1)===goal;
+      case 5:return [y.free>=.5-1e-8,!!c&&y.afloat&&y.mass>=a*3,y.afloat&&y.mass+10>=y.capacity-1e-6][l];
+      case 6:return [near(y.torque,0)&&b<=4+v,y.torque>0&&(a-.1)*b<=98.1000001,
+        y.torque>0&&y.travel<=reachLimit(v)+1e-6&&10*reachLimit(v)*(b-1)<=98.1+1e-6][l];
+      case 7:return a===goal[0]&&b===goal[1];
+      case 8:return goal.every((v,j)=>v===pin?.[j]&&(j===3||v===x[j]))&&d===24;
+    }
+  }
+  // A challenge carries apparatus settings only. Compare the observable result, accepting equivalent rigs.
+  function signature(i,x){
+    const y=readout(i,x);
+    switch(i){
+      case 0:return [y.angle.toFixed(1)+'°',x[2]?'Broken line':'Dot'];
+      case 1:return [y.seen?'Visible':'Hidden','Rim offset '+y.rim.toFixed(2)+' cm'];
+      case 2:return [y.ambiguity?'Half step':y.apparent+' turns/s',x[2]?'Tagged':'Plain'];
+      case 3:return [y.height.toFixed(2)+' m'];
+      case 4:return [y.ms.toFixed(1)+' ms',y.other.toFixed(1)+' ms'];
+      case 5:return [y.mass+' g',y.free.toFixed(2)+' cm'];
+      case 6:return [x[2]?'Car':'Box',y.torque.toFixed(1)+' N·m',y.ratio.toFixed(1)+'×'];
+      case 7:return [y.depth.toFixed(2)+'%',x[1]+' days'];
+      case 8:return [y.ms.toFixed(1)+' ms',y.height.toFixed(2)+' m',y.ambiguity?'±30° per frame':y.apparent+' turns/s'];
+    }
+  }
+  function code(i,x){return '1.'+i+'.'+x.map(v=>Math.round(100*v)).join('_');}
+  function decode(str){
+    if(typeof str!=='string'||str.length>42||!/^1\.[0-7]\.\d{1,5}(_-?\d{1,5}){1,3}$/.test(str))return null;
+    const [,index,parts]=str.split('.'),i=Number(index),x=parts.split('_').map(n=>n/100);
+    return valid(i,x)&&code(i,x)===str?{i,x}:null;
+  }
+  return {names,count,inputs,base,readout,transit,cup,wheel,delay,take,test,signature,valid,code,decode,near};
+})();
+  </script>
+  <script>
+'use strict';
+
+const ShowArt=(()=>{
+  const black='#203c41',brick='#bd452c',blue='#26788a',gold='#efb94e',light='#fffaf0',mint='#a1cbbb';
+  const textures=['#faebba','#cde2de','#f5c4a6','#efd483','#bad4cf','#acd8de','#f1d3aa','#24444b','#34474b'];
+  const projector='<svg class="director" viewBox="0 0 400 140" aria-hidden="true" stroke="'+black+'" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none">'+
+    '<path d="M214 70 388 12V121L214 93" fill="#edc05a" opacity=".23" stroke="none"/><path d="M8 124q94-4 258 0m-237 6h59m20-1h12m26 0h54" stroke-width="1.5"/>'+
+    '<path d="M37 101Q9 102 14 78q-12 19 2 30 12 6 25 4" fill="#dd7841"/><path d="M39 83Q46 52 83 60q29 1 33 33-1 25-58 21Q26 113 39 83Z" fill="#f1b749"/>'+
+    '<path d="M74 61Q83 41 74 36q13-2 14 18 3-10 14-10" stroke-width="3"/><path d="m53 113 1 9h10m19-9 1 8 9 1M95 96q6 6 11-2"/>'+
+    '<path d="M57 82q-30-18-31-4-1 5 12 11-17 0-13 8 7 7 28 1" fill="#fff6cf"/><g fill="#fffae4"><circle cx="77" cy="80" r="13"/><circle cx="104" cy="77" r="12"/></g><path d="m39 83 24-2m27-3h2"/><path d="m83 78 1 5m25-9v5" stroke-width="5"/><path d="M108 99q12 0 20-11l8 5q-5 15-24 14" fill="#f1b749"/>'+
+    '<path d="m155 99-10 24m42-23 12 23m-26-24v23" stroke-width="5"/><rect x="133" y="56" width="72" height="47" rx="5" fill="#649687"/><path d="M206 72h12l15-10v37l-15-10h-12Z" fill="#c75132"/><path d="M217 73v16m-46-18h19m-19 6h19m-19 6h19m-56 10 -10-8 2-12"/><circle cx="126" cy="72" r="5" fill="#d16335"/><circle cx="151" cy="77" r="7" fill="#f6ca61"/>'+
+    [[148,36,23],[198,29,26]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+')"><circle r="'+r+'" fill="#efe4c5"/><circle r="3" fill="'+brick+'"/>'+[0,72,144,216,288].map(a=>'<circle cx="13" r="5.1" fill="#567174" stroke-width="1.4" transform="rotate('+a+')"/>').join('')+'</g>').join('')+
+    '<path d="M244 65 258 56m-12 21 22-1m-24 13 13 5" stroke="'+brick+'"/><path d="M329 66c-3-14-24-14-24 1q0 10 23 24 22-14 23-25c1-15-19-13-22 0Z" fill="#cb5537" transform="rotate(-10,330,70)"/><path d="m281 51 3 8 8 2-8 2-2 8-3-8-8-2 8-2Zm82 33 2 6 6 1-6 2-2 6-2-6-6-2 6-1Z" fill="#efbd58" stroke-width="2"/></svg>';
+
+  function thumb(i){
+    const shapes=[
+      '<path d="M6 32Q40-10 84 30 46 70 6 32Z" fill="#fffaf0"/><circle cx="46" cy="30" r="15" fill="#72a99e"/><circle cx="46" cy="30" r="7" fill="#203c41"/><circle cx="50" cy="26" r="3" fill="white" stroke="none"/><path d="m31 16-3-6m15 4V7m13 9 3-6"/>',
+      '<path d="M46 21q37-7 23 15l-12 4" stroke-width="6"/><path d="M15 16h48l-6 29q-14 9-36 0Z" fill="#f7f1df"/><ellipse cx="39" cy="16" rx="24" ry="6" fill="#7ebabe"/><circle cx="69" cy="41" r="12" fill="#efb843"/><path d="m69 33 2 6 6 1-5 3 1 5-4-3-5 3 1-5-4-3 6-1Z" fill="#feecae" stroke-width="1.3"/>',
+      '<g fill="#fff6e1"><circle cx="21" cy="38" r="15"/><circle cx="70" cy="38" r="15"/></g><path d="m17 18 13 0 11 20 18-16H30L20 38H41M70 38 55 11l10-1" stroke-width="3.4"/><path d="M9 8h25M6 13h7" stroke="#ab3d28"/>',
+      '<path d="M29 27 80 5v47L29 36" fill="#fffbda" stroke="none"/><path d="M7 33 27 19 35 34 13 45Zm5 13-4 2" fill="#5a938d"/><path d="m57 31-1-13 9 7 10-7-2 15q-6 9-16 0Z" fill="#203c41"/><path d="M60 31h1m7-1h1" stroke="white"/>',
+      '<path d="M9 24h10l17-10v35L18 38H9Z" fill="#c55a3a"/><path d="M44 25q6 6 0 12m7-20q15 16 1 27m9-35q20 21 1 42M76 7v46"/>',
+      '<path d="M10 36h69L67 48H24Z" fill="#ce5c38"/><path d="M45 35V6L22 30h23m5-16 16 16H50Z" fill="#fef0c9"/><path d="M8 50q8 6 16 0t16 0 16 0 16 0 12 0" stroke="#26788a"/>',
+      '<path d="M9 14 82 43" stroke-width="5"/><path d="m53 33 8 17H42Z" fill="#f5ae43"/><path d="M60 26h22l4 10-26-6Z" fill="#b34c32"/><circle cx="68" cy="34" r="4" fill="#203c41"/><circle cx="81" cy="37" r="4" fill="#203c41"/><path d="M22 6v10m-5-6 5 6 5-6"/>',
+      '<circle cx="43" cy="30" r="22" fill="#f6c059" stroke="#fef6cb"/><circle cx="53" cy="24" r="9" fill="#263f41"/><path d="M6 37 85 16M12 12v10m-5-5h10M74 37v12m-6-6h12" stroke="white" stroke-width="1.6"/>',
+      '<rect x="27" y="26" width="36" height="26" rx="4" fill="#e5b958"/><path d="M34 26V15a11 11 0 0 1 22 0v11" stroke="#fff8db" stroke-width="5"/><path d="M45 38v6" stroke-width="5"/>'
+    ];
+    return '<svg viewBox="0 0 90 60" aria-hidden="true" fill="none" stroke="'+black+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="background:'+textures[i]+'">'+shapes[i]+'</svg>';
+  }
+
+  // A drawing is unchanged for the lifetime of the canvas. Rasterise the two prints once.
+  const prints=new WeakMap(),charts=new WeakMap();
+  function render(canvas,i,x,options){
+    const box=Art.fit(canvas);if(!box)return;
+    const {ctx:g,width:w,height:h}=box;
+    const {time:t,level:l,reveal,goal,creature,trace,ping,shared}=options;
+    const [a,b,c,d]=x, y=ShowScience.readout(i,x);
+    const TAU=Math.PI*2,scale=Math.min(w/600,h/290);
+    g.clearRect(0,0,w,h);g.save();g.translate(w/2-300*scale,h/2-145*scale);g.scale(scale,scale);
+    g.lineCap='round';g.lineJoin='round';
+    function paint(fill,stroke=black,line=2.6){
+      if(fill){g.fillStyle=fill;g.fill()}
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}
+    }
+    function circle(x,y,r,fill,stroke=black,line=2.5){g.beginPath();g.arc(x,y,r,0,TAU);paint(fill,stroke,line)}
+    function rect(x,y,w,h,fill,stroke=black,line=2.5){g.beginPath();g.rect(x,y,w,h);paint(fill,stroke,line)}
+    function line(points,color=black,size=2.5,dash=false,fill=null){
+      g.beginPath();g.setLineDash(dash?[6,6]:[]);
+      for(let j=0;j<points.length;j+=2)g.lineTo(points[j],points[j+1]);
+      if(fill)g.closePath();paint(fill,color,size);g.setLineDash([]);
+    }
+    function label(str,x,y,fill=black,size=17,align='center',font='monospace'){
+      g.textAlign=align;g.font='bold '+Math.max(size,11/scale)+'px '+font;g.fillStyle=fill;
+      const width=g.measureText(str).width;
+      x=Math.max(5+(align==='center'?width/2:align==='right'?width:0),Math.min(595-(align==='center'?width/2:align==='left'?width:0),x));
+      g.fillText(str,x,y);
+    }
+    function star(x,y,r,fill=gold){
+      const pts=[];for(let j=0;j<10;j++)pts.push(x+r*(j%2?.41:1)*Math.sin(j*Math.PI/5),y-r*(j%2?.41:1)*Math.cos(j*Math.PI/5));
+      line(pts,black,1.6,false,fill);
+    }
+    function eye(x,y){
+      g.beginPath();g.moveTo(x-24,y);g.quadraticCurveTo(x,y-28,x+24,y);g.quadraticCurveTo(x,y+28,x-24,y);paint(light);circle(x-4,y,9,mint);circle(x-6,y+1,4,black);circle(x-4,y-3,2,light,null);
+    }
+    function tire(cx,cy,r,ang,marked){
+      g.save();g.translate(cx,cy);g.rotate(ang);
+      circle(0,0,r,'#fff8e4',black,Math.max(3,.09*r));
+      circle(0,0,r*.87,null,'#beaa88',1.8);
+      for(let k=0;k<6;k++){
+        line([0,0,r,0],k===0&&marked?brick:black,k===0&&marked?8:Math.max(2,.04*r));
+        if(k===0&&marked)circle(.78*r,0,r*.085,gold);
+        g.rotate(TAU/6);
+      }
+      circle(0,0,.11*r,gold);g.restore();
+    }
+    function actor(cx,bottom,unit,silhouette=false){
+      if(!prints.has(canvas))prints.set(canvas,[]);
+      const frames=prints.get(canvas);
+      let el=frames[+silhouette];
+      if(!el){
+        el=frames[+silhouette]=document.createElement('canvas');el.width=360;el.height=250;
+        const c=el.getContext('2d');c.translate(30,25);
+        Art.creature(c,creature,null);
+        if(silhouette){c.globalCompositeOperation='source-in';c.fillStyle=black;c.fillRect(-30,-25,360,250)}
+      }
+      // The printed film is a fixed-height transparency, including margins.
+      const dh=unit*(creature.starter?2.36:1.1);
+      g.drawImage(el,cx-dh*.72,bottom-dh*(creature.starter?.76:.96),dh*1.44,dh);
+    }
+    if(i===0){
+      // The actual stimulus is always visible. Only the lower schematic simulates a retina.
+      const delta=a*36, dir=d?-1:1, cross=300-dir*delta/2,dot=300+dir*delta/2,mid=reveal?74:141;
+      const marker=13;
+      if(c){
+        line([Math.max(13,dot-102),mid,dot-marker,mid],brick,8);
+        line([dot+marker,mid,Math.min(587,dot+102),mid],brick,8);
+      }else circle(dot,mid,11,'#c63f27',null);
+      line([cross-14,mid,cross+14,mid],black,5);line([cross,mid-14,cross,mid+14],black,5);
+      if(!reveal){
+        label('FIX HERE',cross,mid-58,black,16);
+        line([cross-4,mid-45,cross+3,mid-38,cross,mid-28],black,1.7);
+        line([cross-5,mid-35,cross,mid-27,cross+6,mid-34],black,1.7);
+        line([Math.min(cross,dot),224,Math.max(cross,dot),224],'#c7b897',1.8,true);
+        for(const target of [cross,dot])line([target,219,target,229],'#a39880',2);
+      }else{
+        line([18,122,582,122],'#bfb6a3',1.5,true);
+        const radius=78,cy=207,ang=y.angle*Math.PI/180,stop=15*Math.PI/180;
+        circle(143,cy,radius,light);circle(143,cy,radius-9,null,mint,5);
+        circle(86,cy,25,'#c1e3e1');line([15,cy,86,cy,211,cy],blue,2,true);
+        function onRetina(phi){
+          const dist=57*Math.cos(phi)+Math.sqrt(69**2-(57*Math.sin(phi))**2);
+          return [86+dist*Math.cos(phi),cy+dist*Math.sin(phi)];
+        }
+        const [sx,sy]=onRetina(stop),[px,py]=onRetina(ang);
+        line([sx,sy,263,sy+7],gold,10);
+        line([17,cy-69*Math.tan(ang),86,cy,px,py],brick,3);circle(px,py,5,brick,null);
+        label('EYE MODEL',295,164,blue,16,'left');
+        label(y.angle.toFixed(1)+'°',295,202,black,26,'left');
+        label(y.spot?'Blind spot':'On the retina',295,244,y.spot?brick:black,20,'left');
+      }
+    }
+    if(i===1){
+      const X=154,Y=250,u=23,top=Y-8*u,water=Y-u*a,side=X+4*u;
+      rect(X-4*u,water,8*u,a*u,'#99d0d4',null);
+      for(let j=0;j<8;j++){
+        const z=Y-j*u;line([X-4*u-13,z,X-4*u-4,z],black,1.7);
+        if(j%2===0)label(j,31,z+5,black,15);
+      }
+      line([X-4*u,top,X-4*u,Y,side,Y,side,top],black,8);
+      line([X-4*u+4,water,side-4,water],blue,3);
+      rect(X-24,Y-8,48,7,gold);star(X,Y-8,7);
+      const bx=X+y.bend*u,rx=X+y.rim*u;
+      if(trace||reveal){
+        line([X,Y-2,bx,water,y.seen?rx:side,y.seen?top:water-(side-bx)/y.slope],brick,3);
+        if(!y.seen){const hit=water-(side-bx)/y.slope;circle(side,hit,7,brick);line([side-7,hit-7,side+7,hit+7],light,2.6)}
+        if(y.seen)line([rx,top,rx+y.slope*50,top-50],brick,2);
+        if(a)line([bx,water-36,bx,water+26],blue,1.7,true);
+      }
+      label('CUTAWAY',X,34,blue);
+      line([317,18,317,267],'#cfbf9c',2,true);
+      const view=459;eye(view,36);label('EYE VIEW',view,89,black);
+      g.save();g.translate(view,171);g.scale(1,.54);circle(0,0,103,light,black,5);
+      circle(0,0,87,a?'#b3dbda':'#eadbbc',black,2);g.restore();
+      if(y.seen){circle(view,171,34,gold);star(view,171,23,light)}
+      else {line([383,187,414,204,457,209,505,204,535,186],blue,3)}
+      label(y.seen?'Star visible':'Rim blocks star',view,262,y.seen?blue:brick);
+    }
+    if(i===2){
+      const sec=t*.34,frame=Math.floor(sec*b+1e-8);
+      label('REAL WHEEL',150,35,blue);label('CAMERA',450,35,brick);
+      line([300,21,300,264],'#b8b49f',2,true);
+      tire(150,145,84,sec*a*TAU,c);tire(450,145,84,frame/b*a*TAU,c);
+      label(a+' turns/s',150,268);
+      label('Frame '+frame,450,268);
+      for(const xx of [150,450]){line([xx-6,44,xx,54,xx+6,44],brick,2,false,brick)}
+    }
+    if(i===3){
+      const k=285/b,px=36+a*k,hei=Math.min(39,160/y.mag),mid=144,shadow=hei*y.mag;
+      rect(317,48,12,191,mint);
+      line([36,mid,321,mid-shadow/2,321,mid+shadow/2],null,1,false,'#f6d57f99');
+      for(let h of [-1,1])line([36,mid,321,mid+h*shadow/2],brick,2,true);
+      line([36,mid,36,237,17,237,58,237],black,5);
+      circle(36,mid,12,gold);circle(36,mid,4,light,null);
+      line([px,mid,px,237],black,2.5);
+      actor(px,mid+hei*.5,hei);
+      line([321,mid-shadow/2,321,mid+shadow/2],black,6);
+      label('SIDE VIEW',173,34,blue,16);
+      line([13,240,328,240],black,2);
+      label('Wall at '+b+' m',173,272,black);
+      line([351,15,351,274],'#b8b49f',2,true);
+      label('ON SCREEN',475,34,blue,16);
+      // Use the same scale for the 2 m doorway and the projected frame.
+      const metres=Math.min(46,113/y.height),dh=y.height*metres;
+      const floor=220,door=2*metres;
+      rect(366,floor-door,.44*door,door,'#e2d0aa',black,2.1);
+      circle(366+door*.34,floor-.5*door,2.8,brick,null);
+      line([357,floor,590,floor],black,2);
+      line([415,floor-dh,590,floor-dh],brick,1.5,true);
+      g.save();g.beginPath();g.rect(407,64,190,163);g.clip();
+      actor(499,floor,dh,true);g.restore();
+      label('2 m',384,254,blue,16);
+      label(y.height.toFixed(2)+' m',505,254,brick,18);
+    }
+    if(i===4){
+      const dual=l===2||shared, length=dual?a+c:a;
+      const left=38,right=562,origin=dual?left+(right-left)*c/length:69;
+      for(const side of dual?[left,right]:[right]){
+        rect(side-9,29,18,151,mint);for(let n=0;n<7;n++)line([side-8,48+n*19,side+8,38+n*19],blue,1.5);
+      }
+      line([22,184,578,184],black);
+      actor(origin,178,Math.min(60,(right-origin)*.82,dual?(origin-left)*.82:65));
+      for(const [side,ms,col] of [[right,y.ms,brick],...(dual?[[left,y.other,blue]]:[])]){
+        line([origin,82,side,82,side,91,origin,91],col,1.5,true);
+        if(ping>=0&&ping<=ms){
+          const r=1-Math.abs(1-2*ping/ms);
+          circle(origin+(side-origin)*r,86,8,col);
+        }
+      }
+      label(dual?c+' m   |   '+a+' m':a+' m',300,42);
+      line([32,249,563,249],black,2);
+      for(let ms=0;ms<=250;ms+=50){const xx=36+2*ms;line([xx,245,xx,255],black,1.5);label(ms,xx,278,black,14)}
+      for(const [v,col] of [[0,black],[y.ms,brick],...(dual?[[y.other,blue]]:[])]){
+        const xx=36+v*2;line([xx-7,247,xx-3,220,xx,258,xx+3,208,xx+8,247],col,3);
+      }
+      if(ping>=0&&ping<=260)line([36+2*ping,200,36+2*ping,255],brick,1.5,true);
+      label('ms',576,278);
+    }
+    if(i===5){
+      const width=100+a*3.25,top=y.afloat?145-24*y.free:197;
+      rect(8,145,584,127,c?'#8ac4bb':'#a2d8df',null);
+      line([14,271,584,271],black,4);
+      const left=300-width/2,cols=Math.floor((width-8)/23);
+      rect(left,top,width,72,y.afloat?light:'#8fc0ca',null);
+      for(let j=0;j<b;j++)rect(left+6+j%cols*23,top+44-Math.floor(j/cols)*22,21,21,gold,black,2);
+      line([left,top,left,top+72,left+width,top+72,left+width,top],black,6);
+      line([14,145,585,145],blue,2.4,true);
+      label(y.afloat?'Afloat':'Flooded',300,33,y.afloat?blue:brick,23);
+      label(y.mass+' g',300,65);
+      label('3 cm',left-10,top+43,black,15,'right');
+      for(const [X,Y] of [[67,200],[491,173],[52,181],[503,230]])line([X,Y,X+19,Y],light,3);
+    }
+    if(i===6){
+      const pivot=c?308+119*a/15:110+320*a/(a+y.short);
+      const tilt=Math.abs(y.torque)<1e-6?0:y.torque>0?-.097:.097;
+      line([16,235,583,235],black,2);
+      line([pivot,151,pivot-44,233,pivot+44,233],black,3,false,mint);
+      g.save();g.translate(pivot,151);g.rotate(tilt);
+      const left=54-pivot,right=514-pivot;
+      rect(left-18,-5,496,12,'#cb9262');circle(0,0,6,black);
+      line([left,-50-1.58*b,left,-18],brick,5);line([left-10,-33,left,-17,left+10,-33],brick,4);
+      if(c){
+        line([right-62,-23,right-56,-49,right-36,-57,right-17,-80,right+20,-80,right+35,-55,right+61,-47,right+65,-23],black,3,false,brick);
+        line([right-28,-57,right-12,-73,right+15,-73,right+28,-57],black,2,false,'#d8ede6');
+        for(const dx of [-38,37]){circle(right+dx,-17,13,black);circle(right+dx,-17,6,light)}
+      }else rect(right-32,-69,64,64,gold);
+      g.restore();
+      label(b+' N',47,33,brick);label(c?'9,810 N':'8 N',527,32);
+      label(a+' m',143,220,black,18);label(y.short+' m',512,212,black,17);
+      label('ARM LENGTHS NOT TO SCALE',300,273,blue,15);
+    }
+    if(i===7){
+      const[r,p]=goal||[a,b];
+      const time=t%21;
+      const tr=ShowScience.transit(time,a,b);
+      rect(0,0,600,146,'#213e45',null);
+      for(let j=1;j<55;j++)circle(j*149%590,(j*j*47)%132+6,j%3===1?1.6:.8,light,null);
+      circle(300,72,59,'#d68736',null);circle(300,72,55,'#ffd05d',null);
+      if(Math.abs(tr.s)<5.2)circle(300+tr.s*55,72,55*a/100,'#1a3038',null);
+      label('Day '+time.toFixed(1),21,32,light,16,'left');
+      label('Record',12,177,brick,15,'left');label('Yours',12,230,blue,15,'left');
+      const key=[r,p,a,b].join('/');
+      if(charts.get(canvas)?.key!==key){
+        const scale=34/(Math.max(r,a)**2/100);
+        const curve=(radius,days,top)=>{
+          const path=[];
+          for(let n=0;n<=420;n++)path.push(158+n,top+scale*ShowScience.transit(n/20,radius,days).loss);
+          return path;
+        };
+        charts.set(canvas,{key,record:curve(r,p,165),model:curve(a,b,217)});
+      }
+      const chart=charts.get(canvas);
+      line(chart.record,brick,2.6);line(chart.model,blue,2.6);
+      line([158+time*20,148,158+time*20,256],black,1.3,true);
+      for(let j=0;j<=20;j+=5)label(j+'d',158+j*20,278,black,15);
+    }
+    if(i===8){
+      const H=Math.min(142,y.height*34),w=42,sec=t*.34;
+      rect(25,12,550,222,'#f4e2ae');
+      circle(485,64,31,light,null);star(106,68,15);star(148,119,6);
+      for(let j=0;j<17;j++){
+        const h=15+j*j*7%48;rect(26+j*32,233-h,31,h,'#aac3ae',null);
+      }
+      if(reveal){
+        line([57,146,547,146-H/2,547,146+H/2],brick,2,false,'#fff0b2');
+        circle(57,146,18,gold);actor(57+b*490/a,159,26);
+        actor(467,146+H/2,H,true);
+        label('0.5 m',57+b*490/a,208);
+      }else{
+        actor(276,166,H*.8,true);
+        for(const xx of [210,353])tire(xx,181,w,Math.floor(sec*d)*c*TAU/d,false);
+        line([210,181,250,128,288,181,210,181,288,181,332,128,353,181],black,5);
+      }
+      label(reveal?'BEHIND THE SCREEN':d+' fps   /   '+y.height.toFixed(2)+' m',300,271);
+    }
+    g.restore();
+  }
+  return {render,thumb,projector};
+})();
+  </script>
+  <script>
+'use strict';
+
+const ShowNotes=(()=>{
+  const text=s=>{const [en,hi]=s.split('|');return document.documentElement.lang==='hi-Latn'&&hi?hi:en};
+  const stories=[
+    ['The vanishing','dot','Vision','The dot','I can make a dot disappear without changing a single pixel.|Screen ka ek bhi pixel change kiye bina, can a dot disappear?',
+     'Cover your left eye gently. Look at the cross with your right eye. Slowly move closer or farther away. Keep looking at the cross.|Left eye cover karo. Right eye se cross dekho. Slowly move closer or farther. Focus cross par hi rakho.',
+     'Where the optic nerve leaves the retina there are no light sensors. A small image can fall into that gap. Your brain often fills it with the surrounding colour or pattern.|Optic nerve ke exit par light sensors nahi hote. A small image can land there. Your brain often fills the gap with the surrounding pattern.',
+     'Draw a cross and a dot about 8 cm apart on paper. Cover one eye without pressing it and try a comfortable distance. Measure the gap and your eye distance. Use Take 2 to match that distance. Stop if uncomfortable. The effect varies. The model works either way.|Paper par a cross and dot 8 cm apart banao. Cover one eye gently, try a comfortable distance. Measure the gap and eye distance. Stop if uncomfortable. You can always use the model.',
+     'Use a gap of 0.27 × your eye distance as a rough starting point. The screen gap is adjustable and has no physical calibration.|Start with gap ≈ 0.27 × eye distance. Screen scale calibrated nahi hai.',
+     'At an eye clinic a visual field test maps what you can see while looking straight ahead. This demonstration cannot test eye health.|Visual field tests map side vision while you look straight ahead. Ye demo eye health test nahi hai.',
+     'The side sketch uses a typical centre of 15° and a small target zone of ±1.25°. Real blind spots vary. The sketch is schematic. The screen never erases the mark.|Model mein centre 15° and target zone ±1.25° hai. Real blind spots vary. The mark stays on screen.'],
+    ['The coin behind','the wall','Light','Hidden coin','A coin appears at the bottom of a cup. Nobody moved the coin or the camera.|Cup mein coin suddenly dikha. Coin aur camera dono fixed the.',
+     'Drag the waterline. The eye is above and to the right. Open the ray trace and check the rim.|Waterline drag karo. Eye upper right par hai. Trace the ray past the rim.',
+     'Light bends away from the normal as it leaves water. The ray can clear the rim even though the straight path is blocked. Your brain traces it back in a straight line, so the coin looks higher.|Water se air mein light bends away from the normal. Ray rim ke upar se ja sakti hai, so the coin looks higher.',
+     'Put a coin in an opaque mug, away from electronics. Sit where its centre is just hidden. Have someone pour cool water slowly. Keep your head still. Measure the depth when the centre appears.|Opaque mug mein coin rakho, away from electronics. Centre just hide ho tab stop. Have someone add cool water. Keep still and measure when it appears.',
+     'Compare the first visible depth to the predicted one for this eye position. Cup size, rim thickness and the position of your eye can move the threshold.|Water depth compare karo. Rim thickness, eye position and cup size matter.',
+     'A pool often looks shallower from above. A ruler halfway in water can appear bent for the same reason.|Pool upar se shallow dikhta hai. Try a ruler halfway in water.',
+     'A vertical 8 cm deep cup has a 4 cm inner radius. The eye is 48 cm above the base. Snell’s law uses a water index of 1.333 and air index of 1. The star is a point at the centre. The eye inset reports visibility, not apparent size.|Cup depth 8 cm, radius 4 cm. Eye base se 48 cm above hai. Refraction indices are 1.333 and 1. The inset tracks the centre point only.'],
+    ['The backwards','bicycle','Sampling','Bicycle','The rider goes forward. The wheel goes backwards. Which view would you trust?|Rider forward ja raha hai. Wheel backwards dikhta hai. Which view do you trust?',
+     'Play the shot. Pause and step one frame at a time. Compare the spokes at the top.|Play karo. Pause and step one frame. Top spokes compare karo.',
+     'Six identical spokes give six matching views every turn. If the camera just misses a whole spoke gap, the next spoke looks a little farther back. A painted spoke lets you follow the same one.|Six spokes, six matching views per turn. Ek spoke gap se thoda kam rotation looks like a backward step. Follow a painted spoke.',
+     'Draw six evenly spaced spokes on two paper circles. Mark one spoke in pencil. Rotate the second drawing by 360° × spin ÷ fps. For example, 1.75 turns/s at 12 fps gives 52.5°. Cover the mark and compare the nearest spokes.|Two circles par six spokes draw karo. Mark one. Rotate the second by 360° × spin ÷ fps. Cover the mark. Which spokes look closest?',
+     'Compare the nearest visible step in degrees. Count backwards as negative. Halfway between spokes, either direction fits.|Nearest step degrees mein compare karo. Backwards is negative. Halfway par both directions fit.',
+     'Movie cameras and phone videos can make a rotating wheel seem to stop. A single still cannot tell you the direction.|Video mein moving wheel still lag sakta hai. One frame cannot tell direction.',
+     'The prediction tracks the nearest identical spoke between frames, even when you tag one for comparison. The trace runs at 34% speed. The camera has an ideal shutter and no blur.|Model nearest matching spoke track karta hai. Tag is a reference. Playback is 34% speed with no blur.'],
+    ['A giant in','my bedroom','Shadows','A giant','The creature in the film is taller than the door. The actor fits on a chair.|Film mein creature door se tall hai. Actor fits on a chair.',
+     'Drag the puppet along the beam. The thin red lines mark the edges of the projection.|Puppet ko beam mein drag karo. Red lines show the edges of the projection.',
+     'Light spreads out from the lamp. Put the puppet halfway to the wall and its shadow doubles in height. Double both distances and the same triangle is stretched, with the same magnification.|Light lamp se spread hoti hai. Halfway par shadow is twice as tall. Double both distances and the size ratio stays the same.',
+     'Use a small paper cutout and an ordinary torch pointed at a wall, away from eyes. Measure all three lengths. Make the lamp-to-wall distance the same multiple of lamp-to-cutout distance as it is here.|Paper cutout aur torch use karo, away from eyes. Measure lamp to wall, lamp to cutout and shadow height.',
+     'Divide your shadow height by cutout height. Enter that ratio here. A wide bulb can blur the edges.|Shadow height ko cutout height se divide karo. Wide bulb can blur the edges.',
+     'Shadow puppeteers change an actor’s size during a scene simply by moving it between lamp and screen.|Shadow shows mein actor ki size changes as the puppet moves between light and screen.',
+     'Point source and parallel cutout and screen. Shadow height = 0.5 m × wall distance ÷ puppet distance. The print sits in a half-metre frame. Compare its projected height with the 2 m door. The view zooms to fit.|Point lamp hai. Shadow height = 0.5 m × wall distance ÷ puppet distance. Door 2 m hai. The view zooms to fit.'],
+    ['The room','that lies','Sound','Echo room','The room is pitch black. A single clap can tell you how far the wall is.|Room mein light nahi hai. Can one clap tell the distance to a wall?',
+     'Tap Ping. One mark is the outgoing pulse. The others are returns. Drag a wall and try again.|Ping dabao. First mark is the pulse. Baaki are returns. Drag a wall and repeat.',
+     'The sound crosses the same gap twice. Multiply the return time in seconds by the speed of sound and halve it. Warm air carries a sound pulse faster.|Sound gap ko twice cross karti hai. Speed × time in seconds ko half karo. Warm air carries sound faster.',
+     'On paper, draw a path out to a wall and back. Measure both legs. Use a walking finger as the pulse. How much path would you miss if you counted only one leg?|Paper par wall tak line draw karo, then back. Measure both legs. What would you miss counting only one?',
+     'Divide total path length by the one-way distance. You can scale a whole room down to paper.|Total path ko one-way distance se divide karo. Room ko paper par scale down kar sakte ho.',
+     'Bats judge distance from returning calls. Sonar does the same underwater, where sound travels much faster.|Bats returning calls se distance judge karte hain. Underwater sonar does the same.',
+     'A pulse travels in still dry air with one reflection from each active wall. The time plot shows ideal readings. Playback slows the wave 12 times. Very close echoes can blend to a human ear.|Still dry air mein one reflection per wall. Playback 12× slower hai. Close echoes may sound like one.'],
+    ['The unsinkable','parcel','Buoyancy','Cargo boat','The cargo weighs the same. I can sink it by folding the sides in.|Cargo same hai. Can folding the sides sink the boat?',
+     'Change the base area. Add or remove the 10 g blocks. Watch the gap between rim and water.|Base area change karo. Add or remove 10 g blocks. Rim aur water ka gap dekho.',
+     'A floating hull pushes aside water equal in mass to the boat plus cargo. Widening the hull lets it displace more water before its rim goes under. Brine is denser, so less volume has to move.|Floating boat apne total mass jitna water displace karti hai. Wider hull moves more water before flooding. Brine is denser.',
+     'With a tray of cool water away from electronics, fold a foil boat. Float it. Add equal coins one by one. Repeat with a wider base. Dry your hands before returning.|Electronics se door, tray mein a foil boat float karo. Add identical coins one by one. Repeat with a wider base. Dry your hands.',
+     'Measure the height above water in centimetres. Real foil can tilt or leak and your coins may have different masses.|Rim ka dry height cm mein measure karo. Foil can tilt or leak and coin masses vary.',
+     'A ship rises slightly when it sails from a river into salt water. Look for the painted load lines on its hull.|Ship river se sea mein jaaye toh it rises a little. Look for painted load lines.',
+     'An open rectangular hull is 3 cm deep with a constant mass of 40 g. Water is 1 g/cm³ and strong brine 1.2 g/cm³. A wet rim floods instantly. The cargo is shown as a tally. Hull width is schematic.|3 cm depth, mass 40 g. Water density 1, brine 1.2 g/cm³. Rim wet hua toh the open hull floods. Width is schematic.'],
+    ['One finger,','one car','Levers','Car lift','Could a fingertip lift a car if it had enough room to move?|Agar space mile, could one finger lift a car?',
+     'Move the pivot or change your push. Watch which end tips down. Arm length is measured from the pivot.|Push ya arm length change karo. Watch the tilt. Measure from the pivot.',
+     'A small force far from the pivot can turn as strongly as a large force nearby. The trade is distance. If your end travels 1,000 times farther, the load needs 1,000 times as much force to balance.|Pivot se far, a small force can give a big turn. Trade-off distance hai. A 1,000× longer arm moves 1,000× farther.',
+     'Use a ruler on a pencil at a table. Balance one coin against two matching coins stacked on the other side. Measure both arms. Use light objects only.|Ruler ko pencil par balance karo. Use one coin on one side and two on the other. Measure both arms. Light objects only.',
+     'Divide the long arm by the short one. The coin model predicts 2×. A ruler’s own weight can affect balance.|Long arm ko short arm se divide karo. Coin test predicts 2. Ruler weight also matters.',
+     'A long spanner makes it easier to turn a stubborn nut. A door opens more easily when you push near the handle.|Handle ke paas door push karna easier hai. A long spanner uses the same idea.',
+     'Ideal rigid, weightless beam with no friction. Turning effect = force × perpendicular distance. The box weighs 8 N at 0.1 m. The car weighs 9,810 N at 0.01 m. Tilt shows direction only. A real beam would flex.|Ideal beam, no friction. Turning effect = force × distance. Box 8 N at 0.1 m, car 9,810 N at 0.01 m. Tilt shows direction only.'],
+    ['The invisible','planet','Astronomy','A planet','There is a planet in this recording. All the telescope caught was light.|Recording mein a planet is hiding. The telescope only measured light.',
+     'Match the lower trace to the recorded dips. Drag along the chart to find each crossing.|Lower trace ko recorded dips se match karo. Drag along the chart to inspect crossings.',
+     'The time between dips gives a possible orbital period. Twice the planet radius covers four times the area. Timing alone cannot tell you size, and the dip alone cannot tell you mass.|Dips ka gap gives a possible period. Double radius means 4× area. Sirf dips se mass nahi milta.',
+     'Draw a star of radius 5 cm. For the planet, use the selected percentage of 5 cm. A 10% planet has radius 0.5 cm. Imagine the small one crossing the big one. Count covered grid squares or compare their areas. Never look at the Sun.|Paper par 5 cm radius star banao. For planet use the selected percentage of 5 cm. Compare areas or count squares. Never look at the Sun.',
+     'Multiply the covered fraction by 100 for the percentage. At 10% radius the small disk blocks 1%.|Covered fraction × 100 gives percent. 10% radius par 1% light blocked hai.',
+     'NASA’s Kepler telescope searched for repeating dips. Astronomers check other explanations too, including pairs of stars passing in front of one another.|Kepler repeated dips search karta tha. A pair of stars can mimic a planet, so astronomers check other evidence.',
+     'Simulated data for one opaque planet on a central transit. The star has uniform brightness. The two curves share a vertical scale that zooms to the deeper dip. The model uses overlapping disk areas. Crossing speed is held fixed to isolate size and spacing. Actual orbits have other constraints.|One opaque planet, uniform star. Both traces zoom together. Overlapping areas se dip calculate hoti hai. Crossing speed fixed hai to isolate size and spacing.']
+  ];
+  const next=[
+    ['If the page erased the dot, why could opening your other eye bring it back?|Page ne dot erase kiya hota toh other eye open karne par kaise dikhta?',
+     'If you double the gap, how far away should the eye move?|Double gap ke liye eye distance kitna hoga?',
+     'Does the missing patch look black, or does your brain continue the line?|Gap black lagta hai, or does your brain continue the line?'],
+    ['Could you hide it again without draining any water?|Water drain kiye bina can you hide it again?',
+     'Can the coin disappear even in a full cup? What blocks the light?|Full cup mein bhi coin hide ho sakta hai. What blocks the light?',
+     'What changes if you look straight down instead of across the rim?|Seedha down dekho toh light path kaise change hoga?'],
+    ['Can a moving wheel look completely still?|Moving wheel still dikh sakta hai?',
+     'What would a single red spoke give away?|Ek red spoke kya reveal karega?',
+     'Would you trust one frame as evidence that a wheel has stopped?|Sirf one frame se can you prove the wheel stopped?'],
+    ['Could a different room produce exactly the same giant?|Different room mein same giant banega?',
+     'What happens if the wall and actor move together?|Wall aur actor dono move karein toh kya hoga?',
+     'Could you work out the room size using only its shadow?|Sirf shadow dekh ke can you tell the room size?'],
+    ['Could the echo arrive sooner without moving the wall?|Wall fixed ho toh bhi echo jaldi aa sakta hai?',
+     'Could warm air fool you into reporting a smaller room?|Warm air mein room smaller lag sakta hai?',
+     'Two returns arrive together. How many walls could be there?|Dono returns same time par aaye. How many walls could be there?'],
+    ['Can a heavier boat float while a lighter one sinks?|Heavy boat float kare aur lighter one sink ho, possible?',
+     'Why would a ship ride a little lower in a river than at sea?|River mein ship sea se lower kyun float karegi?',
+     'Is one more block safe if a wave reaches the rim?|Ek wave rim tak aaye toh is another block safe?'],
+    ['What did your hand spend instead of force?|Force kam hua. What did your hand spend instead?',
+     'What might bend before a real car began to move?|Real car lift karne se pehle kya bend ho sakta hai?',
+     'Would a longer lever let you get more work out than you put in?|Longer lever se extra work milega, or just a smaller push?'],
+    ['What could double while the dip stays just as deep?|Kya double ho sakta hai while the dip stays just as deep?',
+     'Would two equally wide planets with different masses block different amounts of light?|Same radius, different mass. Kya light dip different hoga?',
+     'What could you learn from just one dip? Which measurement needs a second one?|One dip se kya pata chalega? What needs a second dip?']
+  ];
+  const unavailable={
+    1:'The star stays hidden even at the brim. Try moving the eye closer in Take 2.|Star full cup mein bhi hidden hai. Take 2 mein eye closer lao.',
+    2:'Two directions fit this exact half-step. Change the frame rate to compare one direction.|Exactly half-step par both directions fit. Frame rate change karo.',
+    5:'The rim is underwater. Float the hull first to measure dry height.|Rim underwater hai. Float the boat first.'
+  };
+  const challenges=[
+    'Recreate the angle and target. Many combinations of gap and distance work.|Angle aur target match karo. Different gaps and distances can work.',
+    'Match what the eye sees and how far the ray passes from the centre at rim height.|Eye view match karo. Rim height par centre se ray ka distance bhi match karo.',
+    'I filmed a wheel that turns forwards. Can you recreate the speed and direction on film? Minus means backwards.|Real wheel forward ja raha hai. Film ki speed and direction match karo. Minus means backwards.',
+    'Cast a shadow this tall. Can you find a second setup that makes the same giant?|Itni tall shadow banao. Can two setups make the same giant?',
+    'Recreate both return times, right wall first in the readout, then left. Try the air temperature too.|Right and left echo times match karo. Air temperature bhi try karo.',
+    'Match the mass and the height left dry. A negative height means the hull would flood.|Mass and dry height match karo. Negative means the hull floods.',
+    'Match the load, the turning effect left over and the arm ratio. A negative turn means the load wins.|Load, net torque and arm ratio match karo. Negative torque means load wins.',
+    'Make the telescope see this dip and the same number of days between dips.|Dip aur days between dips match karo.'
+  ];
+  const homeUnits=['cm','cm','°','×','×','cm','×','%'];
+  function measurement(i,x){
+    const m=ShowScience.readout(i,x);
+    return [x[1]*Math.tan(Math.PI/12),m.threshold,m.apparent===null?null:m.apparent*360/x[1],m.mag,2,m.afloat?m.free:null,2,m.depth][i];
+  }
+  return {stories,next,text,measurement,homeUnits,unavailable,challenges};
+})();
+  </script>
+  <script>
+'use strict';
+
+const ScienceShow=(()=>{
+  const S=ShowScience,A=ShowArt,N=ShowNotes,T=N.text;
+  const digits=n=>String(n+1).padStart(2,'0');
+  const limited=(x,n)=>Number.isInteger(x)&&x>=0&&x<n?x:0;
+  const num=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e5;
+  const same=(i,a,b)=>S.signature(i,a).join('/')===S.signature(i,b).join('/');
+  function read(saved){
+    const cuts={},records={};
+    for(let i=0;i<9;i++){
+      const e=saved?.records?.[i];
+      if(e&&i!==8){
+        const home=e.home;
+        records[i]={note:typeof e.note==='string'?e.note.slice(0,320):'',home:home&&num(home.value)&&num(home.error)&&home.error>=0&&S.valid(i,home.x)?{x:home.x,value:home.value,error:home.error}:null};
+      }
+      for(let l=0;l<(i===8?1:3);l++){
+        const key=3*i+l,r=saved?.cuts?.[key];
+        if(!r)continue;
+        const v=limited(r.v,S.count),s=S.take(i,l,v);
+        const legal=x=>S.valid(i,x)&&s.x.every((w,n)=>s.controls.includes(n)||w===x[n]);
+        const list=items=>Array.isArray(items)?[...new Set(items.filter(n=>Number.isInteger(n)&&n>=0&&n<S.count))]:[];
+        cuts[key]={v,x:legal(r.x)?r.x:[...s.x],pin:legal(r.pin)?r.pin:null,
+          solved:list(r.solved),remaining:list(r.remaining).filter(n=>n!==v),
+          observation:['seen','stayed'].includes(r.observation)?r.observation:''};
+      }
+    }
+    const last=limited(saved?.last,25);
+    return {cuts,records,last:selected(last,cuts),opened:saved?.opened===true&&pieces(cuts)===8};
+  }
+  const selected=(key,cuts)=>key===24&&pieces(cuts)<8?0:key;
+  const has=(cuts,i)=>[0,1,2].some(l=>cuts[3*i+l]?.solved?.length);
+  const pieces=cuts=>Array.from({length:8},(_,i)=>has(cuts,i)).filter(Boolean).length;
+  function fresh(i,l,v=0){
+    const x=S.take(i,l,v).x;
+    if(!i&&!l&&matchMedia('(max-width: 600px)').matches)x[0]=14-v*.5;
+    return {v,x,pin:null,solved:[],remaining:Array.from({length:S.count},(_,n)=>n).filter(n=>n!==v),observation:''};
+  }
+  function shuffleCut(i,l,r){
+    const opts=r.remaining.length?r.remaining:Array.from({length:S.count},(_,n)=>n).filter(n=>n!==r.v);
+    const next=opts[Math.floor(Math.random()*opts.length)];
+    return {...fresh(i,l,next),solved:r.solved,remaining:opts.filter(n=>n!==next)};
+  }
+  function init(root,data,{persist,notify,openDialog,getCreature,tone,cast}){
+    const q=s=>root.querySelector(s);
+    const icon=id=>'<span data-icon="'+id+'"></span>';
+    const btn=(id,title,style='')=>'<button type="button" id="show-'+id+'" class="'+style+'">'+title+'</button>';
+    const on=(id,fn)=>{const el=q('#show-'+id);if(el)el.onclick=fn;};
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let i=0,l=0,r,s,guest=null,mode='case',live=false,dirty=true,playing=false,trace=false,reveal=false,solution=false;
+    let time=0,ping=-1,drag=null,feedback='',hint=0,custom,modelBoard;
+    const values=()=>mode==='custom'?custom:r.x;
+    const save=()=>{if(!guest&&mode!=='custom')persist()};
+    const entry=()=>data.records[i]||=( {note:'',home:null} );
+    const cut=()=>i*3+l;
+    const done=()=>r.solved.includes(r.v);
+    const controls=()=>guest||mode==='custom'?S.inputs[i].map((_,k)=>k):s.controls;
+    const first=()=>i===0&&l===0&&!guest&&mode==='case';
+    const anim=()=>[2,7,8].includes(i);
+    const finishLabel=(k)=>k===8?'Final reel':N.stories[k][3];
+    function go(k,part=0){
+      const hash='#show/'+S.names[k]+'/'+(part+1);
+      if(location.hash===hash)show(hash);else location.hash=hash;
+    }
+    function show(hash){
+      live=true;guest=null;mode='case';
+      let key=data.last;
+      if(hash.startsWith('#show=')){
+        guest=S.decode(hash.slice(6));
+        if(!guest)notify(T('This film link is incomplete. Your notebook is safe.|Film link incomplete hai. Your notebook is safe.'));
+      }else if(hash.startsWith('#show/')){
+        const m=/^#show\/([a-z]+)\/([123])$/.exec(hash);
+        const n=m?S.names.indexOf(m[1]):-1;
+        if(n<0||n===8&&m[2]!=='1')notify('Unknown film. Returning to your last take.');
+        else key=n*3+Number(m[2])-1;
+      }
+      i=guest?guest.i:Math.floor(key/3);l=guest?0:key%3;
+      if(i===8&&!data.opened){i=0;l=0;queueMicrotask(archive);}
+      if(guest){
+        r=fresh(i,l);r.x=[...S.base[i]];
+        if(same(i,r.x,guest.x))r.x[0]=S.inputs[i][0][2];
+        if(same(i,r.x,guest.x))r.x[0]=S.inputs[i][0][1];
+      }else{
+        r=data.cuts[cut()]||=fresh(i,l);data.last=cut();
+        if(hash.startsWith('#show/'))save();
+      }
+      resetStage();
+      q('h1').focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    function resetStage(){
+      s=S.take(i,l,r.v);time=0;ping=-1;drag=null;playing=anim()&&!reduce.matches;
+      trace=i===1;reveal=i===0&&(l!==0||done()||!!guest||mode==='custom');
+      hint=0;feedback='';solution=false;render();
+    }
+    function filmstrip(){
+      const count=pieces(data.cuts);
+      return '<div class="show-shelf"><div class="show-roll-head"><strong>The Impossible Science Show</strong><em>For my little brother</em>'+
+        btn('shuffle',icon('reset')+' Surprise me')+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'))+'</div>'+
+        '<nav class="show-roll" aria-label="Science films">'+S.names.slice(0,8).map((name,j)=>
+        '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav></div>';
+    }
+    function prompt(){
+      if(guest&&mode!=='custom')return T(N.challenges[i])+'<strong class="show-target">'+S.signature(i,guest.x).join('  ·  ')+'</strong>';
+      if(mode==='custom')return T('Make a reading for someone to match. They start with a different setup.|Ek target set karo. They start with different settings.');
+      if(first()&&reveal)return T('The dot stayed on the screen. The gold line shows where the optic nerve leaves the eye. Can you get the red ray to hit it in Take 2?|Dot screen par hi tha. Gold line shows the optic nerve. Take 2 mein red ray ko wahaan aim karo.');
+      if(first())return T(N.stories[0][5].replace('Cover your left eye gently. Look at the cross with your right eye.',r.x[3]?'Cover your right eye gently. Look at the cross with your left eye.':'Cover your left eye gently. Look at the cross with your right eye.').replace('Left eye cover karo. Right eye',r.x[3]?'Right eye cover karo. Left eye':'Left eye cover karo. Right eye'));
+      return T(s.task);
+    }
+    function finaleEvidence(){
+      const y=S.readout(8,s.goal);
+      return '<div class="show-target">'+T('Clap echo|Clap echo')+'  '+y.ms.toFixed(1)+' ms<br>Shadow  '+y.height.toFixed(2)+' m<br>Film  '+y.apparent+' turns/s  ·  12 fps</div><small>20 °C air · 0.5 m cutout · 6 spokes</small>';
+    }
+    function instrument(k){
+      const [title,min,max,step,unit]=S.inputs[i][k],v=values()[k];
+      const name=(i===0&&k===0&&!reveal?'Spacing':i===0&&k===0?'Model gap':title);
+      if(Array.isArray(unit))return '<div class="show-switch"><span>'+name+'</span><div>'+unit.map((label,n)=>'<button data-switch="'+k+'" data-value="'+n+'" aria-pressed="'+(v===min+step*n)+'">'+label+'</button>').join('')+'</div></div>';
+      const precise=(max-min)/step>60;
+      const nudge=inc=>precise?'<button type="button" data-nudge="'+k+'" data-by="'+inc+'" aria-label="'+(inc>0?'Increase ':'Decrease ')+name+' by '+step+' '+unit+'">'+(inc>0?'+':'−')+'</button>':'';
+      return '<div class="show-range'+(precise?' fine-control':'')+'"><label for="show-x'+k+'">'+name+'</label> <output for="show-x'+k+'"></output>'+
+        '<div class="show-scale">'+nudge(-1)+'<input id="show-x'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" data-adjust="'+k+'" aria-label="'+name+'">'+nudge(1)+'</div></div>';
+    }
+    function render(){
+      const st=i===8?['The missing','reel','Reconstruction','Final','How did a giant ride backwards through a room this small?|Itne small room mein giant backwards kaise chala?']:N.stories[i];
+      const intro=first()&&!reveal;
+      const label=i===8?'THE LOST FOOTAGE':mode==='custom'?'DIRECTOR’S CUT':guest?'A CHALLENGE FOR YOU':'REEL '+digits(i)+' / 08  ·  '+st[2].toUpperCase();
+      const main=guest?'Match result':i===8?(r.x[3]===12?'Capture frame':'Check replay'):i===4?'Check echo':i===0?'Check model':l===0?'Check evidence':'Test my idea';
+      const tips= i!==8?T(st[5]):'';
+      root.innerHTML='<article class="show-spread" data-reel="'+i+'"><div class="show-lead"><div class="show-tag">'+label+'</div>'+
+        '<h1 tabindex="-1">'+st[0]+' <em>'+st[1]+'</em></h1><p class="show-claim">'+T(st[4])+'</p>'+
+        (!guest&&mode==='case'&&i!==8?'<div class="show-takes" role="group" aria-label="Choose challenge">'+[0,1,2].map(j=>'<button data-level="'+j+'" aria-pressed="'+(l===j)+'">Take '+(j+1)+(data.cuts[i*3+j]?.solved?.length?'<i aria-label="Solved"></i>':'')+'</button>').join('')+'</div>':'')+
+        '<p class="show-question" id="show-goal">'+prompt()+'</p>'+(i===8?finaleEvidence():'')+
+        (intro?A.projector:'')+'</div>'+
+        '<div class="show-bench"><section class="show-film">'+
+        '<div class="shot-header"><span>'+icon(i===0?'eyes':i===4?'shout':i===7?'orbit':'play')+(i===8?'Studio B':i===0?(reveal?'Blind spot model':'Blind spot'):['','Rim camera','Six spokes','Projection table','Pulse recorder','Flotation tank','Test rig','Transit recorder'][i])+'</span>'+
+        btn('reset',icon('reset')+' Reset')+'</div>'+
+        '<canvas id="show-view" role="img" aria-label="Experiment diagram"></canvas>'+
+        '<p id="show-reading" class="show-measure"></p>'+
+        '<div class="show-rack">'+controls().map(instrument).join('')+'</div>'+
+        '<div class="show-actions">'+
+        (anim()?btn('play',''):'')+(i===2?btn('step','+1 frame'):'')+
+        (i===1?btn('ray',trace?'Hide ray':'Trace ray'):'')+(i===4?btn('ping',icon('shout')+' Ping'):'')+
+        (mode==='custom'?btn('discard','Back')+btn('link',icon('link')+' Make link','button solid'):first()?(reveal?btn('repeat','Try again')+btn('model','Move the eye','button solid'):btn('miss','Still there')+btn('saw','It vanished','button solid')):btn('test',main,'button solid'))+
+        '</div><div id="show-feedback" role="status"></div></section>'+
+        '<div class="show-below">'+(i!==8&&mode!=='custom'&&!guest&&!first()?btn('pin',icon('bookmark')+(r.pin?' Replace pin':' Pin reading')):'')+
+        (mode!=='custom'?btn('hint',icon('quiz')+' Hint'):'')+
+        ((i===3||i===8)&&!guest&&mode!=='custom'?btn('cast',icon('pencil')+' Draw the actor'):'')+
+        (i!==8?btn('notes',icon('book')+' Field notes'):'')+
+        (i!==8&&mode!=='custom'&&!guest?btn('make',icon('send')+' Challenge someone'):'')+
+        (mode!=='custom'&&!guest?btn('new',icon('reset')+' Remix'+(r.solved.length?' · '+r.solved.length+'/5':'')):'')+'</div>'+
+        '<div id="show-evidence"></div></div></article>'+filmstrip();
+      modelBoard=q('#show-view');
+      modelBoard.dataset.drag= [0,1,3,4,5,6,7].includes(i)?'yes':'no';
+      for(const el of root.querySelectorAll('[data-level]'))el.onclick=()=>go(i,+el.dataset.level);
+      for(const el of root.querySelectorAll('[data-switch]'))el.onclick=()=>change(+el.dataset.switch,+el.dataset.value,true);
+      for(const el of root.querySelectorAll('[data-nudge]'))el.onclick=()=>{
+        const k=+el.dataset.nudge;
+        change(k,values()[k]+S.inputs[i][k][3]*Number(el.dataset.by),true);
+      };
+      for(const el of root.querySelectorAll('[data-adjust]')){
+        el.oninput=()=>change(+el.dataset.adjust,Number(el.value),false);
+        el.onchange=save;
+      }
+      on('repeat',()=>{reveal=false;solution=false;feedback='';render()});on('model',()=>go(0,1));
+      on('saw',()=>observe('seen'));on('miss',()=>observe('stayed'));
+      on('test',check);on('play',()=>{playing=!playing;refreshPlay()});
+      on('step',()=>{playing=false;time=(Math.floor(time*.34*values()[1]+1e-8)+1)/(.34*values()[1]);refreshPlay();dirty=true});
+      on('ray',()=>{trace=!trace;q('#show-ray').textContent=trace?'Hide ray':'Trace ray';dirty=true});
+      on('ping',()=>{ping=reduce.matches?275:0;dirty=true;refresh()});
+      on('new',remix);on('vault',archive);on('notes',notes);
+      on('reset',reset);on('cast',()=>cast('#show/'+S.names[i]+'/'+(l+1)));
+      on('hint',()=>{hint++;solution=false;feedback=hint===1&&tips&&!first()?tips:advice();respond();showResponse()});
+      on('make',()=>{custom=[...r.x];mode='custom';resetStage();q('.show-lead').scrollIntoView({block:'nearest',behavior:'instant'})});
+      on('discard',()=>{mode='case';resetStage()});on('link',share);
+      on('pin',()=>{r.pin=[...r.x];save();renderPin();q('#show-evidence').scrollIntoView({block:'nearest',behavior:'instant'});});
+      on('shuffle',surprise);
+      for(const [n,el] of [...root.querySelectorAll('.show-thumb')].entries())el.onclick=e=>{
+        if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();go(n)}
+      };
+      wireCanvas();refresh();refreshPlay();renderPin();respond();Art.icons(root);dirty=true;
+    }
+
+
+    function refreshPlay(){
+      if(!anim())return;
+      q('#show-play').innerHTML=icon(playing?'pause':'play')+(playing?'Pause':'Play');Art.icons(q('#show-play'));
+    }
+    function reading(x){
+      const [a,b,c,d]=x,y=S.readout(i,x);
+      if(i===0&&!reveal)return innerWidth<=600?T('Try landscape for a wider gap. Both marks stay drawn.|Wider gap ke liye landscape try karo. Both marks stay drawn.'):T('Keep your gaze on the cross. Both marks stay drawn.|Cross par focus rakho. Both marks stay drawn.');
+      const signature=S.signature(i,x).join('  ·  ');
+      if(guest||mode==='custom')return signature;
+      switch(i){
+        case 0:return (first()?'Model at '+b+' cm  ·  ':'')+signature+'  ·  '+(y.spot?'On target':'Outside blind spot');
+        case 1:return (y.seen?'Star visible':'Star hidden')+'  ·  '+a.toFixed(1)+' cm of water';
+        case 2:return 'Nearest spoke  '+(y.ambiguity?'±30° per frame':(y.apparent===0?'still':Math.abs(y.apparent)+' turns/s '+(y.apparent<0?'backwards':'forward')));
+        case 3:return 'Shadow  '+signature+'  ·  '+y.mag.toFixed(2)+'×';
+        case 4:return (ping<0?'Prediction':ping<Math.max(y.ms,l===2?y.other:0)?'Travelling':'Return')+'  '+y.ms.toFixed(1)+' ms'+(l===2?'  ·  '+y.other.toFixed(1)+' ms':'  ·  '+y.speed.toFixed(1)+' m/s');
+        case 5:return y.mass+' g on board  ·  '+(y.afloat?y.free.toFixed(2)+' cm dry':'Floods at '+y.capacity.toFixed(0)+' g');
+        case 6:return (Math.abs(y.torque)<1e-6?'Balanced':y.torque>0?'Load lifts':'Load stays down')+'  ·  '+(c?'Travel needed '+(100*y.travel).toFixed(0)+' cm':'Push '+(a*b).toFixed(2)+' vs 0.80 N·m');
+        case 7:return 'Recorded dip '+(s.goal[0]**2/100).toFixed(2)+'%  ·  Your dip '+y.depth.toFixed(2)+'%';
+        case 8:return signature+(r.pin?'  ·  12 fps captured':'');
+      }
+    }
+    function refresh(){
+      const x=values();
+      for(const el of root.querySelectorAll('[data-adjust]')){
+        const k=+el.dataset.adjust;
+        el.value=x[k];
+        el.style.setProperty('--progress',(x[k]-el.min)*100/(el.max-el.min)+'%');
+        const val=k===0&&i===0&&!reveal?Math.round(x[k]*6)+'%':x[k]+' '+S.inputs[i][k][4];
+        el.setAttribute('aria-valuetext',val);
+        el.closest('.show-range').querySelector('output').textContent=val;
+        for(const button of el.parentNode.querySelectorAll('button'))button.disabled=x[k]===Number(+button.dataset.by===1?el.max:el.min);
+      }
+      for(const el of root.querySelectorAll('[data-switch]'))el.setAttribute('aria-pressed',x[+el.dataset.switch]===+el.dataset.value);
+      const value=reading(x);
+      q('#show-reading').textContent=value;
+      modelBoard.setAttribute('aria-label',(i===0?'Cross and target. ':finishLabel(i)+'. ')+value+(i===7&&!guest&&mode==='case'?' Observed dips at days 1 and '+(s.goal[1]+1)+'.':''));
+      dirty=true;
+    }
+    function renderPin(){
+      const panel=q('#show-evidence');
+      if(!r.pin||guest||mode==='custom'||i===8||first()){panel.innerHTML='';return;}
+      panel.innerHTML='<div class="show-pinned"><b>Pinned</b><span></span>'+btn('swap','Swap')+btn('unpin','Remove')+'</div>';
+      panel.querySelector('span').textContent=reading(r.pin)+' · '+settings(i,r.pin);
+      on('swap',()=>{[r.x,r.pin]=[r.pin,r.x];save();solution=false;feedback='';ping=-1;render()});
+      on('unpin',()=>{r.pin=null;save();renderPin()});
+    }
+    function settings(j,x){return x.map((v,k)=>{const [name,,,step,u]=S.inputs[j][k];return name+' '+(Array.isArray(u)?u[v]:v+' '+u)}).join(' · ')}
+    function change(k,val,commit){
+      const [,min,max,step]=S.inputs[i][k];
+      values()[k]=+Math.max(min,Math.min(max,min+step*Math.round((val-min)/step))).toFixed(3);
+      if(i===0&&k===3)q('#show-goal').innerHTML=prompt();
+      if(i===4)ping=-1;
+      if(i===8){
+        reveal=false;
+        if(k!==3&&r.pin&&r.pin[k]!==val){r.pin=null;save()}
+        q('#show-test').textContent=values()[3]===12?'Capture frame':'Check replay';
+      }
+      if(feedback||solution){solution=false;feedback='';respond()}
+      refresh();if(commit)save();
+    }
+    function wireCanvas(){
+      function position(e){
+        const box=modelBoard.getBoundingClientRect(),k=Math.min(box.width/600,box.height/290);
+        const X=(e.clientX-box.left-box.width/2)/k+300,Y=(e.clientY-box.top-box.height/2)/k+145;
+        const [a,b,c,d]=values();
+        const free=n=>controls().includes(n);
+        switch(i){
+          case 0:if(free(0))change(0,Math.abs(X-300)/18);else change(1,15+X/15);break;
+          case 1:if(free(0)&&(!free(1)||X<318))change(0,(250-Y)/23);else change(1,24+(X-300)/25);break;
+          case 3:if(free(0)&&(!free(1)||X<=345))change(0,(X-36)*b/285);else change(1,free(0)?4+(X-350)/31:4+X/75);break;
+          case 4:if(free(0)){const k=free(2)&&X<300?2:0;change(k,free(2)?Math.abs(X-300)/6.6:(X-48)/12.5)}else change(1,-10+X/12);break;
+          case 5:if(free(0)&&(!free(1)||Y>145))change(0,(2*Math.abs(X-300)-100)/3.25);else if(free(1))change(1,(255-Y)/7.5);break;
+          case 6:if(free(1)&&X<130)change(1,(250-Y)/11);else change(0,c?(X-308)*15/119:X>=430?15:.1*(X-110)/(430-X));break;
+          case 7:time=Math.min(20.99,Math.max(0,(X-158)/20));playing=false;refreshPlay();dirty=true;break;
+        }
+      }
+      modelBoard.onpointerdown=e=>{
+        if(e.button!==0||drag!==null||modelBoard.dataset.drag!=='yes')return;
+        drag=e.pointerId;modelBoard.setPointerCapture(drag);position(e);
+      };
+      modelBoard.onpointermove=e=>{if(e.pointerId===drag)position(e)};
+      modelBoard.onpointercancel=modelBoard.onpointerup=modelBoard.onlostpointercapture=e=>{
+        if(drag!==e.pointerId)return;
+        if(e.type==='pointerup')position(e);
+        drag=null;save();
+      };
+    }
+    function reset(){
+      if(mode==='custom')custom=[...S.base[i]];
+      else if(guest){r.x=[...S.base[i]];if(same(i,r.x,guest.x))r.x[0]=S.inputs[i][0][2];if(same(i,r.x,guest.x))r.x[0]=S.inputs[i][0][1];}
+      else {r.x=fresh(i,l,r.v).x;if(i===8)r.pin=null;save()}
+      resetStage();if(first()){reveal=false;render()}
+    }
+    function remix(){
+      data.cuts[cut()]=r=shuffleCut(i,l,r);save();resetStage();
+    }
+    function surprise(){
+      let pool=[];
+      for(let k=0;k<24;k++)if(Math.floor(k/3)!==i&&!data.cuts[k]?.solved?.length)pool.push(k);
+      if(!pool.length)pool=Array.from({length:24},(_,n)=>n).filter(n=>Math.floor(n/3)!==i);
+      const k=pool[Math.floor(Math.random()*pool.length)],j=Math.floor(k/3);
+      if(data.cuts[k]?.solved?.includes(data.cuts[k].v)){data.cuts[k]=shuffleCut(j,k%3,data.cuts[k]);persist()}
+      go(j,k%3);
+    }
+    function observe(outcome){
+      r.observation=outcome;
+      reveal=true;complete();render();showResponse();
+    }
+    function complete(){
+      if(!guest){
+        if(!done())r.solved.push(r.v);
+        save();
+      }
+      tone('chute');solution=true;feedback='';
+    }
+    function showResponse(){
+      const el=q('#show-feedback');
+      if(el.textContent)el.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+    function check(){
+      const x=values();
+      if(i===8&&x.every((v,n)=>v===s.goal[n])){
+        r.pin=[...x];save();refresh();solution=false;
+        feedback=T('Frame saved. Keep everything else fixed, switch to 24 fps, then check the replay. Which way will the wheel go?|Frame saved. Sirf camera 24 fps karo. Which way will the wheel go?');
+        respond();showResponse();return;
+      }
+      if(guest?same(i,x,guest.x):((i!==4||ping>=0)&&S.test(i,l,r.v,x,r.pin))){
+        if(i===8)reveal=true;
+        complete();render();showResponse();return;
+      }
+      solution=false;
+      feedback=guest?T('The readings still differ. Compare each part of the target with the line below the film.|Readings different hain. Compare each part with the target.'):advice();
+      respond();showResponse();
+    }
+    function advice(){
+      const x=values(),[a,b,c,d]=x,y=S.readout(i,x),g=s.goal;
+      if(i===8&&!r.pin&&d!==12)return T('Set the camera to 12 fps and capture the original shot first.|Pehle 12 fps camera par original frame capture karo.');
+      if(guest)return T(hint>1?N.stories[i][6]:N.challenges[i]);
+      if(i===0){
+        if(first()&&reveal)return T('The gold line marks the exit of the optic nerve. Try moving the eye in Take 2.|Gold line optic nerve ka exit hai. Take 2 mein eye move karo.');
+        if(first())return T('Change the spacing or turn your phone sideways. If it stays visible, tap Still there to try the eye model.|Spacing change karo or turn the phone sideways. Still there opens the eye model.');
+        if(l===2&&!c)return T('Switch the target to Broken line. The gap replaces the dot.|Broken line select karo. Gap replaces the dot.');
+        return T('Aim for about 15°. A larger gap gives a larger angle. Moving farther away shrinks it.|15° aim karo. Bigger gap gives a bigger angle. Move farther away to reduce it.');
+      }
+      if(i===1){
+        if(l===2)return T('Keep water between 0.1 and 2 cm. Try the eye just beyond 24 cm. Check the empty cup from the same place.|Water 0.1 to 2 cm rakho. Try eye just beyond 24 cm. Check dry too.');
+        if(l===1)return T('Step farther back. Look for the ray hitting the inside wall.|Eye farther move karo. Ray should hit the inside wall.');
+        return T(y.seen?'The star is visible. Lower the water until one more 0.1 cm step would hide it.|Visible hai. Lower the level until 0.1 cm less hides it.':'The rim is in the way. Add water so the ray bends earlier.|Rim blocks the ray. Thoda water add karo.');
+      }
+      if(i===2)return T([
+        'One spoke gap is 60°. Aim for a rotation just under 60° per frame. Try about seven frames per turn.|Ek gap 60° hai. Try about seven frames per turn for a small backward step.',
+        'One spoke needs to take the last one’s place. Try one turn for every six frames.|Ek turn every six frames. A new spoke takes the old one’s place.',
+        'Paint the spoke. Use more than twelve frames per turn so each step is less than half a gap.|Spoke mark karo. Try more than twelve frames per turn.'
+      ][l]);
+      if(i===3){
+        if(l===2){
+          if(!r.pin||!S.near(S.readout(3,r.pin).height,2))return T('Set the wall four times as far from the lamp as the puppet. Pin this 2 m shadow.|Wall distance = 4 × puppet distance. Pin this 2 m shadow.');
+          return T('Keep the pin. Change the wall and move the puppet to keep the same 4 to 1 distance ratio.|Pin rehne do. Wall and puppet move karo. Keep the 4 to 1 ratio.');
+        }
+        return T('Shadow height = 0.5 × wall distance ÷ puppet distance. A puppet near the lamp looks larger.|Lamp ke paas puppet looks larger. Height = 0.5 × wall distance ÷ puppet distance.');
+      }
+      if(i===4){
+        if(ping<0)return T('Send a ping after changing the room. Check the measured return.|Change ke baad Ping dabao. Check the measured return.');
+        if(l===2)return T('Find the difference between arrivals. Your gap is |Dono return times ka difference dekho. Your gap is ')+Math.abs(y.ms-y.other).toFixed(1)+' ms.';
+        return T(l?'Warmer air makes the return earlier. Compare your reading to the target.|Warm air mein echo returns earlier. Compare with target.':'The pulse goes there and back. Divide the time in ms by 1,000, multiply by speed, then halve.|Time ko 1,000 se divide karo, multiply by speed, then halve.');
+      }
+      if(i===5)return T([
+        'A wider bottom can push more water aside before the rim floods. Aim for at least 0.50 cm dry.|Base wider karo. Aim for 0.50 cm dry.',
+        'First add just enough to flood in water. Then switch to brine with the same load.|Water mein just enough blocks add karo to flood. Then switch to brine.',
+        y.afloat?'There is room for another block. The rim can get closer to the water.|Ek aur block try karo. Watch the rim.':'The rim went under. Take off blocks until it stays dry.|Rim underwater hai. Remove blocks until it stays dry.'
+      ][l]);
+      if(i===6&&l===2&&y.travel>.8+.05*r.v+1e-6)return T('Your hand travels too far. Shorten the long arm until you are within the limit.|Hand travel zyada hai. Shorten the long arm first.');
+      if(i===6&&l===0&&b>4+r.v)return T('The push exceeds your limit. What distance would give the same turning effect with less effort?|Push limit se zyada hai. Can a longer arm help?');
+      if(i===6)return T([
+        'The box gives 0.8 N·m. Multiply your push by its arm length and check the force limit.|Box gives 0.8 N·m. Push × arm length match karo. Check the force limit.',
+        y.torque>0?'It lifts, but you can shorten the arm. Find the first working 0.1 m step.|Lift ho gaya. Shorten the arm to the first working 0.1 m step.':'The car gives 98.1 N·m. Your push times arm length has to beat that.|98.1 N·m beat karo. Multiply push by arm length.',
+        'Use all the allowed travel first. Each metre of arm means 10 cm of hand travel. Then reduce your push.|Pehle full travel use karo. Each metre of arm gives 10 cm hand travel. Now reduce the push.'
+      ][l]);
+      if(i===7)return T(a!==g[0]?'Radius is a length. Area grows as its square. A 10% radius covers 1% of the disk.|Radius length hai. Area grows as its square. 10% radius gives a 1% dip.':'Count days from the centre of one recorded dip to the next. Ignore the first flat stretch.|Ek dip ke centre se next centre tak days count karo.');
+      return T(!S.near(y.ms,S.readout(8,g).ms)?'Start with the room. Sound travels about 343 m/s, twice across the studio.|Pehle room. Sound speed ≈ 343 m/s. Echo travels both ways.':!S.near(y.height,S.readout(8,g).height)?'The shadow is half the room depth divided by lamp-to-cutout distance.|Shadow height = 0.5 × room depth ÷ lamp distance.':c!==g[2]?'At 12 fps, 2 turns/s looks still. Subtract the backwards speed on the film from 2.|12 fps par 2 turns/s looks still. Film ki backwards speed ko 2 se subtract karo.':'Now switch to 24 fps. Watch what changes.|Ab 24 fps select karo. What changed?');
+    }
+
+
+    function respond(){
+      const el=q('#show-feedback');
+      el.className=solution?'proof':'';
+      if(solution){
+        const earned=pieces(data.cuts);
+        const heading=guest?'Target matched':i===8?'A tabletop actor':first()?(r.observation==='seen'?'A gap in your view':'The dot stayed visible'):'Evidence fits';
+        const why=guest||i<8?T(N.stories[i][6]):T('The clap crossed a small studio twice. A close lamp made your actor look huge. At 12 fps the nearest spoke stepped backwards. At 24 fps you can see the real forward turn.|Clap travelled across the small studio twice. Lamp close tha, so the shadow grew. At 24 fps the real forward turn is clear.');
+        const next=i===8?'Replay the shot':guest?'Make one back':earned===8&&!data.opened?'Assemble clues':l<2?'Try take '+(l+2):'Another reel';
+        el.innerHTML='<b>'+heading+'</b>'+(guest||i===8?'':'<span class="film-piece">CLUE '+digits(i)+' · '+letters[i]+'</span>')+
+          '<p>'+why+'</p>'+(i===8||guest?'':'<p class="show-counter">'+T(N.next[i][l])+'</p>')+btn('next',next,'button outline');
+        on('next',()=>{
+          if(i===8){reset();return}
+          if(guest){custom=[...r.x];mode='custom';resetStage();return}
+          if(earned===8&&!data.opened)archive();
+          else if(l<2)go(i,l+1);else surprise();
+        });
+      }else if(feedback)el.textContent=feedback;
+      else if(!guest&&mode==='case'&&done())el.textContent=T('Solved. Change the setup or try a remix.|Solved. Setup change karo or try a remix.');
+      else el.textContent='';
+    }
+    const letters='KCABKOOL';
+    function archive(){
+      const got=pieces(data.cuts),open=got===8;
+      const cards=Array.from(letters,(letter,n)=>'<button type="button" data-reel="'+n+'"><b>'+digits(n)+'</b><span>'+(has(data.cuts,n)?letter:'?')+'</span></button>');
+      openDialog('The missing reel','<div class="show-archive" data-keep-text><p>'+T(open?'The film was threaded backwards. Read from the last frame to the first.|Film backwards lagi hai. Read from the last frame to the first.':'One successful take per reel finds a frame. Tap a missing frame to investigate it.|Each reel ka one successful take gives a frame. Tap a missing one.')+
+        '</p><div class="show-code">'+cards.join('')+'</div>'+
+        (open&&!data.opened?'<form id="film-password"><label>What does it say?<input maxlength="16" autocomplete="off" placeholder="____ ____"></label><button class="button solid">Unlock</button></form><button class="text-button" id="reverse-reel">Reverse the strip</button><output role="status"></output>':
+          open?btn('final','Play the final reel','button solid'):'<p>'+got+' / 8 frames</p>')+'</div>');
+      const dialog=document.getElementById('dialog');
+      for(const b of dialog.querySelectorAll('[data-reel]'))b.onclick=()=>{dialog.close();go(+b.dataset.reel)};
+      const launch=()=>{dialog.close();go(8)};
+      if(!open)return;
+      if(data.opened){document.getElementById('show-final').onclick=launch;return}
+      const form=document.getElementById('film-password');
+      document.getElementById('reverse-reel').onclick=()=>{
+        const row=dialog.querySelector('.show-code');
+        [...row.children].reverse().forEach(child=>row.append(child));
+      };
+      form.onsubmit=e=>{
+        e.preventDefault();
+        if(form.querySelector('input').value.replace(/\s+/g,'').toUpperCase()==='LOOKBACK'){
+          data.opened=true;persist();launch();
+        }else dialog.querySelector('output').textContent=T('Start at frame 08. The first word means “see”.|Frame 08 se start karo. First word means “see”.');
+      };
+    }
+    function notes(){
+      const st=N.stories[i],log=guest?{note:'',home:null}:entry(),unit=N.homeUnits[i];
+      const expected=arr=>N.measurement(i,arr);
+      const reference=expected(values());
+      const valid=n=>num(n)&&n>=-1e5&&n<=1e5;
+      const ok=valid(reference)&&(i!==1||reference>=0&&reference<=8);
+      openDialog(st[0]+' '+st[1],'<div data-keep-text class="show-notes">'+
+        '<h3>Try it here</h3><p>'+T(st[7])+'</p><h3>Compare your result</h3><p>'+T(st[8])+'</p>'+
+        '<p class="show-ref">'+(ok?'Model  '+reference.toFixed(2)+' '+unit:T(N.unavailable[i]||'No reading at this setting. Try another setup.|Iss setting par reading nahi hai. Try another.'))+'</p>'+
+        '<form id="show-real"><label>Reading ('+unit+')<input name="reading" type="number" required step="any" min="'+(i===2?-180:0)+'" max="100000"></label><label>Uncertainty (±)<input name="uncertainty" type="number" min="0" max="100000" step="any" required value="0.1"></label><button class="button outline" '+(!ok?'disabled':'')+'>Compare</button></form><div id="show-real-result" role="status"></div>'+
+        '<h3>Where does this happen?</h3><p>'+T(st[9])+'</p><details><summary>What the model assumes</summary><p>'+T(st[10])+'</p></details>'+
+        (!guest?'<label for="field-memo">'+T('Explain it to Pip. What would you change next?|Pip ko explain karo. What would you change next?')+'</label><textarea rows="3" id="field-memo" maxlength="320"></textarea><small>Saved with your notebook</small>':'<p>Guest experiment · readings are temporary</p>')+'</div>');
+      const form=document.getElementById('show-real'),out=document.getElementById('show-real-result'),memo=document.getElementById('field-memo');
+      if(memo){memo.value=log.note;memo.oninput=()=>{log.note=memo.value;persist()}}
+      function compare(){
+        const {x,value,error}=log.home,ref=expected(x);
+        if(!valid(ref))return;
+        const difference=Math.abs(value-ref);
+        out.textContent=value+' ± '+error+' '+unit+' · '+T('Model|Model')+' '+ref.toFixed(2)+' '+unit+'. '+
+          T(difference<=error+1e-8?'The prediction is inside your range. What would narrow it?|Prediction range mein hai. How could you narrow it?':'Outside your range. Which assumption would you check first?|Range se bahar. Which assumption would you test?')+
+          ' ('+settings(i,x)+')';
+      }
+      if(log.home){form.elements.reading.value=log.home.value;form.elements.uncertainty.value=log.home.error;compare()}
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const value=form.elements.reading.valueAsNumber,error=form.elements.uncertainty.valueAsNumber;
+        if(!ok||!valid(value)||!valid(error)||error<0)return;
+        log.home={value,error,x:[...values()]};if(!guest)persist();compare();
+      };
+    }
+    function share(){
+      const url=new URL(location.protocol==='file:'?'https://harshit8138.github.io/doodle-universe/':location.href);
+      url.search='';url.hash='show='+S.code(i,custom);
+      openDialog('Pass the challenge','<div class="dialog-form" data-keep-text><p>'+T('Can they recreate your reading? The link contains only the instrument settings. Anyone with it can play.|Kya woh reading match kar sakte hain? The link carries settings only.')+'</p><b>'+S.signature(i,custom).join(' · ')+'</b><label>Challenge link<input id="film-url" readonly></label>'+btn('copy','Copy link','button solid')+btn('pass','Pass this device','button outline')+'<output id="copy-status" role="status"></output></div>');
+      const input=document.getElementById('film-url');input.value=url.href;
+      document.getElementById('show-copy').onclick=async()=>{
+        const o=document.getElementById('copy-status');
+        try{await navigator.clipboard.writeText(input.value);o.textContent='Link copied.'}
+        catch{input.focus();input.select();o.textContent='Link selected. Use Copy on your device.'}
+      };
+      document.getElementById('show-pass').onclick=()=>{
+        document.getElementById('dialog').close();
+        if(location.hash===url.hash)show(url.hash);else location.hash=url.hash;
+      };
+    }
+    function frame(dt){
+      if(!live)return;
+      if(playing){time+=dt;dirty=true}
+      if(ping>=0&&ping<275&&!reduce.matches){ping+=dt*1000/12;const v=reading(values());if(v!==q('#show-reading').textContent)refresh();dirty=true}
+      if(dirty&&modelBoard.isConnected){
+        A.render(modelBoard,i,values(),{time,level:l,reveal,goal:i===7?(guest?guest.x:mode==='custom'?custom:s.goal):null,creature:getCreature(),trace,ping,shared:!!guest||mode==='custom'});
+        dirty=false;
+      }
+    }
+    new ResizeObserver(()=>dirty=true).observe(root);
+    document.addEventListener('languagechange',()=>{if(live)render()});
+    return {show,frame,leave(){if(drag!==null)save();live=false;playing=false;drag=null}};
+  }
+  return {init,read,pieces};
+})();
+  </script>
+  <script>
+'use strict';
+
 const Notebook = (() => {
   const FORMAT = 'doodle-universe-field-save';
   const SAVE_VERSION = 1;
@@ -5203,7 +6474,7 @@ const Notebook = (() => {
         '<button type="button" id="notebook-cancel" class="button outline">Back</button></div>'+
         '<p class="muted" id="notebook-error" role="status"></p>');
       q('#notebook-preview').textContent = (candidate.name || 'Unnamed notebook')+' · '+candidate.creatures.length+
-        ' saved creatures · '+candidate.planets.length+' saved planets';
+        ' saved creatures · '+candidate.planets.length+' saved planets · '+ScienceShow.pieces(candidate.show.cuts)+' / 8 film clues';
       q('#notebook-cancel').onclick = open;
       q('#notebook-confirm').onclick = () => {
         try {
@@ -5336,11 +6607,12 @@ const Notebook = (() => {
   const motion = MotionLab.init(byId('motion-page'),progress.motion,persist);
   const moon = MoonLab.init(byId('moon-page'),progress.moon,persist);
   const ink = InkLab.init(byId('ink-page'),progress.ink,{persist,notify,openDialog,tone});
+  const show=ScienceShow.init(byId('show-page'),progress.show,{persist,notify,openDialog,tone,getCreature:()=>creature,cast});
   const notebook = Notebook.create({dialog,openDialog,progress,normalise:cleanProgress,persist,key:storageKey,
     onName:syncName,onReplace:()=>{replacingNotebook=true;}});
   const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery'],['#motion','motion'],['#moon','moon']]);
   for (const name of [...InkLab.names,'lab']) routes.set('#'+name,name);
-  const routeForHash = () => location.hash.startsWith('#ink=') ? 'secret' : routes.get(location.hash);
+  const routeForHash = () => /^#show(?:$|[=/])/.test(location.hash)?'show':location.hash.startsWith('#ink=') ? 'secret' : routes.get(location.hash);
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -5406,6 +6678,7 @@ const Notebook = (() => {
       motion: MotionLab.read(stored.motion),
       moon: MoonLab.read(stored.moon),
       ink: InkLab.read(stored.ink),
+      show: ScienceShow.read(stored.show),
       name: Notebook.name(stored.name),
       investigation: Object.fromEntries(['wonder','change','measure','explain'].map(field=>
         [field,cleanText(stored.investigation?.[field],450)])),
@@ -5453,13 +6726,18 @@ const Notebook = (() => {
   }
 
   function selectPage(page, scroll = true) {
-    const isInk=InkLab.names.includes(page);
+    const isInk=InkLab.names.includes(page),isShow=page==='show';
+    if(currentPage==='show')show.leave();
+    if(page!=='lab')byId('back-to-film').hidden=true;
+    byId('show-page').hidden=!isShow;
+    document.querySelector('.show-nav').hidden=!isShow;
+    document.body.classList.toggle('show-mode',isShow);
     if(InkLab.names.includes(currentPage))ink.leave();
     currentPage = page;
-    document.body.classList.toggle('ink-mode',isInk);
+    document.body.classList.toggle('ink-mode',isInk||isShow);
     byId('ink-page').hidden=!isInk;
     document.querySelector('.ink-nav').hidden=!isInk;
-    document.querySelector('.navigation').hidden=isInk;
+    document.querySelector('.navigation').hidden=isInk||isShow;
     if (page==='secret') byId('secret-link').setAttribute('aria-current','page');
     else byId('secret-link').removeAttribute('aria-current');
     byId('lab-page').hidden = page !== 'lab';
@@ -5468,7 +6746,7 @@ const Notebook = (() => {
     byId('recovery-page').hidden = page !== 'recovery';
     byId('motion-page').hidden = page !== 'motion';
     byId('moon-page').hidden = page !== 'moon';
-    byId('mode-page').hidden = isInk || ['lab','bench','quiz','recovery','motion','moon'].includes(page);
+    byId('mode-page').hidden = isInk || isShow || ['lab','bench','quiz','recovery','motion','moon'].includes(page);
     const route = routeForHash();
     if (route && page !== route) clearFragment();
     if (page==='lab' && !location.hash) history.replaceState(null,'','#lab');
@@ -5476,7 +6754,8 @@ const Notebook = (() => {
       if (button.dataset.page === page) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     }
-    if(isInk) {
+    if(isShow)show.show(location.hash);
+    else if(isInk) {
       ink.show(page,location.hash.startsWith('#ink=')?location.hash.slice(5):null);
       byId('ink-copy').querySelector('h1').focus({preventScroll:true});
     } else if (page === 'lab') {
@@ -5506,15 +6785,17 @@ const Notebook = (() => {
     event.preventDefault();
     if (assignment) leaveAssignment();
     if(location.hash) location.hash='';
-    else selectPage('secret');
+    else selectPage('show');
   };
   byId('secret-link').onclick = event => {
     if (location.hash!=='#secret' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     selectPage('secret');
   };
+  byId('show-index').onclick=openIndex;
   function openIndex() {
     const experiments=[
+      ['show','play','Impossible Science Show','Can I recreate the trick?'],
       ['secret','pencil','The Secret Second','What’s hidden in my ink?'],
       ['impostor','push','Find the impostor','Which dot got a push?'],
       ['giant','up','Make it gigantic','Can I scale up a launch?'],
@@ -5575,6 +6856,19 @@ const Notebook = (() => {
   }
   function openTour() {
     dismissTour();
+    if(currentPage==='show'){
+      const T=ShowNotes.text;
+      openDialog('The Impossible Science Show','<ol class="tour-stops" data-keep-text>'+
+        '<li><strong>Catch the trick</strong><p>'+T('Choose a film. Move one control and see what changes. The blind spot works differently for everyone. Either answer counts.|Film choose karo. Change one control. Blind spot sabke liye different hai. Both answers count.')+'</p></li>'+
+        '<li><strong>Test it off screen</strong><p>'+T('Open Field notes for a real experiment. Record a measurement and how much it might be off by. If the model disagrees, try to find out why.|Field notes mein real experiment hai. Add a reading and its possible error. Model disagree kare toh find out why.')+'</p></li>'+
+        '<li><strong>Find the lost film</strong><p>'+T('Each reel hides a letter. One solved take is enough. Try the other takes, remix a setup, or send me a challenge to solve.|Har reel mein one letter hidden hai. One solved take is enough. Remix karo or send me a challenge.')+'</p></li></ol>'+
+        '<button class="button outline" id="more-tour">Tour the other labs</button>');
+      byId('more-tour').onclick=labTour;
+      return;
+    }
+    labTour();
+  }
+  function labTour(){
     openDialog('Three stops in the lab',
       '<ol class="tour-stops">' +
       '<li><strong>Send Pip up.</strong><p>Start with one jump. Watch the dotted path turn back toward the ground.</p>' +
@@ -5904,6 +7198,13 @@ const Notebook = (() => {
     byId('test-field').scrollIntoView({block:'start'});
     byId('reset').focus({preventScroll:true});
   };
+  function cast(link){
+    if(assignment)leaveAssignment();
+    selectPage('lab');
+    const back=byId('back-to-film');
+    back.href=link;back.hidden=false;
+    selectedPart=null;renderEditor();byId('build-link').click();
+  }
   byId('build-link').onclick = () => {
     byId('workshop-title').focus({preventScroll:true});
     byId('workshop').scrollIntoView({block:'start'});
@@ -6007,7 +7308,7 @@ const Notebook = (() => {
       '<div><dt>' + label + '</dt><dd>' + meaning + '</dd></div>').join('');
   }
   byId('model-notes').onclick = () => openDialog('Model notes',
-    '<ul class="model-list"><li>Positions are in metres, time in seconds, mass in kilograms, and force in newtons. Gravity is constant across each small test field.</li>' +
+    '<ul class="model-list"><li>In The Impossible Science Show, open Field notes under any instrument for the assumptions behind that experiment. The diagrams change scale to fit the screen. Use the printed readings for measurements.</li><li>Positions are in metres, time in seconds, mass in kilograms, and force in newtons. Gravity is constant across each small test field.</li>' +
     '<li>Ink flights use 1,080 points in a vacuum with uniform gravity. Each point gets one initial velocity. The dots pass through one another. The camera zooms to fit the flight. The ruler in each scale test marks the full drawing width.</li>' +
     '<li>In Find the impostor, one otherwise identical dot gets an instantaneous change in horizontal velocity. The drawing exaggerates sideways distance so you can spot it.</li>' +
     '<li>Earth, Moon, Mars and Jupiter use representative surface or cloud-top gravity. Other preset conditions are playable samples. The gas behaves like air on each world. The Moon day is shortened, and Jupiter has a fictional solid platform.</li>' +
@@ -6036,7 +7337,8 @@ const Notebook = (() => {
       requestAnimationFrame(animate);
       return;
     }
-    if (InkLab.names.includes(currentPage)) ink.frame(dt);
+    if(currentPage==='show')show.frame(dt);
+    else if (InkLab.names.includes(currentPage)) ink.frame(dt);
     else if (currentPage === 'lab') {
       if (!paused) {
         accumulator += dt * (slow ? .25 : 1);
@@ -6401,7 +7703,7 @@ const Notebook = (() => {
     if (entry) startMystery(entry);
     else {
       if (assignment?.type === 'mystery' && assignment.entry.shared) leaveAssignment(true);
-      selectPage(hasMystery ? 'lab' : 'secret');
+      selectPage(hasMystery ? 'lab' : 'show');
       if (hasMystery) notify('This mystery link is incomplete or invalid.');
     }
   }

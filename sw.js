@@ -2,12 +2,12 @@
 
 const root = new URL(self.registration.scope);
 const prefix = 'doodle-universe:'+root.pathname+':';
-const current = prefix+'3';
+const current = prefix+'4';
 const asset = path => new URL(path,root).href;
 const entry = asset('index.html');
 const shell = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const editable = ['style.css','language.js','language-content.js','physics.js','art.js','expeditions.js','drop-bench.js','quiz-cases.js','science-hinglish.js','field-quiz.js',
-  'recovery.js','motion.js','moon.js','ink-physics.js','ink-art.js','ink.js','notebook.js','app.js'];
+  'recovery.js','motion.js','moon.js','ink-physics.js','ink-art.js','ink.js','show-science.js','show-art.js','show-notes.js','show.js','notebook.js','app.js'];
 const allowed = new Set([...shell,...editable].map(asset));
 
 self.addEventListener('install',event=>{
