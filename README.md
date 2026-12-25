@@ -19,7 +19,7 @@ Start with any reel. Change something, look for evidence and check the result. O
 
 There are three takes per reel. Each take and the final scene have five setups. **Remix** changes the setup. **Surprise me** favours unfinished takes. **Pin reading** keeps a comparison that you can swap back in. **Field notes** gives you an experiment away from the screen, a real-world example and the assumptions behind the model. Try recording a measurement and an uncertainty. Does the prediction fall inside that range?
 
-**Challenge someone** turns your settings into a puzzle. The next player sees a target reading. Any setup giving the same displayed result counts. Pass the device or copy a link. The URL fragment contains only the instrument settings, which anyone with the link can read. Guest experiments stay separate from notebook progress.
+**Challenge someone** turns your settings into a puzzle. The next player sees a target reading. Any setup giving the same displayed result counts. Pass the device, copy the link, or send the short **DU code**. The other player taps **Join with code** and types it in. The code contains only instrument settings plus a typo check. It works after opening the game offline and never contacts a server. A code is a puzzle key, so anyone who sees it can play. Guest experiments stay separate from notebook progress.
 
 ## The Secret Second
 
