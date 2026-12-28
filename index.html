@@ -1020,6 +1020,16 @@ dialog::backdrop { background: #29231cb0; }
 #show-join-form input {width:100%;font:bold 20px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px;border:1px solid #9f947a;background:#fffaf0}
 #show-join-form output {min-height:1.2em;color:var(--rust-dark);line-height:1.4}
 #film-code {font:bold 20px var(--mono);letter-spacing:.12em}
+
+.code-picker {max-height:min(68vh,620px);overflow:auto}
+.code-reels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.code-reel {text-align:left;display:flex;flex-direction:column;gap:5px;padding:7px;background:#fffdf4;border:1px solid #9b9a7f;color:var(--ink);min-width:0}
+.code-reel svg {width:100%;height:64px}
+.code-reel b {font:bold 14px var(--sans)}
+.code-reel span {font:13px/1.35 var(--sans);color:var(--muted)}
+.code-reel:focus-visible,.code-reel:hover {outline:2px solid var(--rust);outline-offset:1px}
+.code-share-label {margin:0}
+@media(max-width:420px){.code-reels {grid-template-columns:1fr}.code-reel {display:grid;grid-template-columns:82px 1fr;align-items:start}.code-reel svg {grid-row:span 2;height:55px}}
   </style>
 </head>
 <body>
@@ -6081,7 +6091,7 @@ const ScienceShow=(()=>{
     function filmstrip(){
       const count=pieces(data.cuts);
       return '<div class="show-shelf"><div class="show-roll-head"><strong>The Impossible Science Show</strong><em>For my little brother</em>'+
-        btn('join',icon('link')+' Join with code')+btn('shuffle',icon('reset')+' Surprise me')+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'))+'</div>'+
+        btn('join',icon('link')+' Join with code')+btn('create',icon('pencil')+' Create a code')+btn('shuffle',icon('reset')+' Surprise me')+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'))+'</div>'+
         '<nav class="show-roll" aria-label="Science films">'+S.names.slice(0,8).map((name,j)=>
         '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav></div>';
     }
@@ -6125,7 +6135,7 @@ const ScienceShow=(()=>{
         '<div class="show-actions">'+
         (anim()?btn('play',''):'')+(i===2?btn('step','+1 frame'):'')+
         (i===1?btn('ray',trace?'Hide ray':'Trace ray'):'')+(i===4?btn('ping',icon('shout')+' Ping'):'')+
-        (mode==='custom'?btn('discard','Back')+btn('link',icon('link')+' Make link','button solid'):first()?(reveal?btn('repeat','Try again')+btn('model','Move the eye','button solid'):btn('miss','Still there')+btn('saw','It vanished','button solid')):btn('test',main,'button solid'))+
+        (mode==='custom'?btn('discard','Back')+btn('link',icon('link')+' Make code & link','button solid'):first()?(reveal?btn('repeat','Try again')+btn('model','Move the eye','button solid'):btn('miss','Still there')+btn('saw','It vanished','button solid')):btn('test',main,'button solid'))+
         '</div><div id="show-feedback" role="status"></div></section>'+
         '<div class="show-below">'+(i!==8&&mode!=='custom'&&!guest&&!first()?btn('pin',icon('bookmark')+(r.pin?' Replace pin':' Pin reading')):'')+
         (mode!=='custom'?btn('hint',icon('quiz')+' Hint'):'')+
@@ -6158,7 +6168,7 @@ const ScienceShow=(()=>{
       on('make',()=>{custom=[...r.x];mode='custom';resetStage();q('.show-lead').scrollIntoView({block:'nearest',behavior:'instant'})});
       on('discard',()=>{mode='case';resetStage()});on('link',share);
       on('pin',()=>{r.pin=[...r.x];save();renderPin();q('#show-evidence').scrollIntoView({block:'nearest',behavior:'instant'});});
-      on('shuffle',surprise);on('join',joinCode);
+      on('shuffle',surprise);on('join',joinCode);on('create',createCode);
       for(const [n,el] of [...root.querySelectorAll('.show-thumb')].entries())el.onclick=e=>{
         if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();go(n)}
       };
@@ -6437,13 +6447,26 @@ const ScienceShow=(()=>{
       };
       input.focus();
     }
+    function createCode(){
+      const cards=S.names.slice(0,8).map((name,j)=>'<button type="button" class="code-reel" data-create-reel="'+j+'">'+A.thumb(j)+'<b>'+digits(j)+' · '+finishLabel(j)+'</b><span>'+T(N.stories[j][4])+'</span></button>').join('');
+      openDialog('Choose the experiment','<div class="code-picker" data-keep-text><p>Pick a machine. You’ll set its controls and choose what your friend has to match.</p><div class="code-reels">'+cards+'</div></div>');
+      const dialog=document.getElementById('dialog');
+      for(const card of dialog.querySelectorAll('[data-create-reel]'))card.onclick=()=>{
+        const j=Number(card.dataset.createReel);document.getElementById('dialog').close();
+        guest=null;mode='case';i=j;l=0;r=data.cuts[cut()]||=fresh(i,l);data.last=cut();save();
+        custom=[...r.x];mode='custom';resetStage();window.scrollTo({top:0,behavior:'instant'});
+      };
+    }
     function share(){
       const url=new URL(location.protocol==='file:'?'https://harshit8138.github.io/doodle-universe/':location.href);
       url.search='';url.hash='show='+S.code(i,custom);
       const code=S.roomCode(i,custom);
-      openDialog('Pass the challenge','<div class="dialog-form" data-keep-text><p>'+T('Can they recreate your reading? The link and short code carry only the instrument settings.|Reading match kar sakte ho? Link aur code mein sirf instrument settings hain.')+'</p><b>'+S.signature(i,custom).join(' · ')+'</b><label>Join code<input id="film-code" readonly></label>'+btn('copy-code','Copy code','button solid')+'<label>Challenge link<input id="film-url" readonly></label>'+btn('copy','Copy link','button outline')+btn('pass','Pass this device','button outline')+'<output id="copy-status" role="status"></output></div>');
+      openDialog('Pass the challenge','<div class="dialog-form" data-keep-text><p>'+T('Can they recreate your reading? The link and short code carry only the instrument settings.|Reading match kar sakte ho? Link aur code mein sirf instrument settings hain.')+'</p><b>'+S.signature(i,custom).join(' · ')+'</b><p class="code-share-label">They can join with the code, or use the link below.</p><label>Join code<input id="film-code" readonly></label>'+btn('copy-code','Copy code','button solid')+'<button type="button" id="share-code" class="button outline">Send code and link…</button><label>Challenge link<input id="film-url" readonly></label>'+btn('copy','Copy link','button outline')+btn('pass','Pass this device','button outline')+'<output id="copy-status" role="status"></output></div>');
       document.getElementById('film-code').value=code;
       const input=document.getElementById('film-url');input.value=url.href;
+      const native=document.getElementById('share-code');
+      if(!navigator.share)native.hidden=true;
+      native.onclick=async()=>{try{await navigator.share({title:'Doodle Universe challenge',text:'Join my science experiment with code '+code+'.',url:url.href});document.getElementById('copy-status').textContent='Ready to send.'}catch(error){if(error.name!=='AbortError')document.getElementById('copy-status').textContent='Copy the code or link to send it.'}};
       document.getElementById('show-copy-code').onclick=async()=>{
         const o=document.getElementById('copy-status'),field=document.getElementById('film-code');
         try{await navigator.clipboard.writeText(code);o.textContent='Code copied.'}
