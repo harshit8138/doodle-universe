@@ -53,7 +53,7 @@ const Notebook = (() => {
         '<button type="button" id="notebook-cancel" class="button outline">Back</button></div>'+
         '<p class="muted" id="notebook-error" role="status"></p>');
       q('#notebook-preview').textContent = (candidate.name || 'Unnamed notebook')+' · '+candidate.creatures.length+
-        ' saved creatures · '+candidate.planets.length+' saved planets · '+ScienceShow.pieces(candidate.show.cuts)+' / 8 film clues';
+        ' saved creatures · '+candidate.planets.length+' saved planets · '+ReelLibrary.solvedCount(candidate.reels,candidate.show)+' / '+ReelLibrary.size+' reels tested';
       q('#notebook-cancel').onclick = open;
       q('#notebook-confirm').onclick = () => {
         try {

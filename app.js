@@ -32,11 +32,17 @@
   const moon = MoonLab.init(byId('moon-page'),progress.moon,persist);
   const ink = InkLab.init(byId('ink-page'),progress.ink,{persist,notify,openDialog,tone});
   const show=ScienceShow.init(byId('show-page'),progress.show,{persist,notify,openDialog,tone,getCreature:()=>creature,cast});
+  const reels = ReelLibrary.init(byId('reel-page'),progress.reels,progress.show,persist);
   const notebook = Notebook.create({dialog,openDialog,progress,normalise:cleanProgress,persist,key:storageKey,
     onName:syncName,onReplace:()=>{replacingNotebook=true;}});
   const routes = new Map([['#bench','bench'],['#quiz','quiz'],['#demo','quiz'],['#recovery','recovery'],['#motion','motion'],['#moon','moon']]);
   for (const name of [...InkLab.names,'lab']) routes.set('#'+name,name);
-  const routeForHash = () => /^#show(?:$|[=/])/.test(location.hash)?'show':location.hash.startsWith('#ink=') ? 'secret' : routes.get(location.hash);
+  const routeForHash = () => {
+    if (/^#show(?:$|[=/])/.test(location.hash)) return 'show';
+    if (/^#reels(?:$|\/)/.test(location.hash)) return 'reels';
+    if (location.hash.startsWith('#ink=')) return 'secret';
+    return routes.get(location.hash);
+  };
   let creature = progress.activeCreature;
   let selectedPart = null;
   let selectedInk = inks[0].color;
@@ -103,6 +109,7 @@
       moon: MoonLab.read(stored.moon),
       ink: InkLab.read(stored.ink),
       show: ScienceShow.read(stored.show),
+      reels: ReelLibrary.read(stored.reels),
       name: Notebook.name(stored.name),
       investigation: Object.fromEntries(['wonder','change','measure','explain'].map(field=>
         [field,cleanText(stored.investigation?.[field],450)])),
@@ -150,18 +157,25 @@
   }
 
   function selectPage(page, scroll = true) {
-    const isInk=InkLab.names.includes(page),isShow=page==='show';
+    const isInk=InkLab.names.includes(page),isShow=page==='show',isReels=page==='reels';
+    const isFilm=isShow||isReels;
     if(currentPage==='show')show.leave();
+    if(currentPage==='reels')reels.leave();
     if(page!=='lab')byId('back-to-film').hidden=true;
     byId('show-page').hidden=!isShow;
-    document.querySelector('.show-nav').hidden=!isShow;
-    document.body.classList.toggle('show-mode',isShow);
+    byId('reel-page').hidden=!isReels;
+    document.querySelector('.show-nav').hidden=!isFilm;
+    for (const [id,active] of [['show-nav-link',isShow],['reel-nav-link',isReels]]) {
+      if (active) byId(id).setAttribute('aria-current','page');
+      else byId(id).removeAttribute('aria-current');
+    }
+    document.body.classList.toggle('show-mode',isFilm);
     if(InkLab.names.includes(currentPage))ink.leave();
     currentPage = page;
-    document.body.classList.toggle('ink-mode',isInk||isShow);
+    document.body.classList.toggle('ink-mode',isInk||isFilm);
     byId('ink-page').hidden=!isInk;
     document.querySelector('.ink-nav').hidden=!isInk;
-    document.querySelector('.navigation').hidden=isInk||isShow;
+    document.querySelector('.navigation').hidden=isInk||isFilm;
     if (page==='secret') byId('secret-link').setAttribute('aria-current','page');
     else byId('secret-link').removeAttribute('aria-current');
     byId('lab-page').hidden = page !== 'lab';
@@ -170,7 +184,7 @@
     byId('recovery-page').hidden = page !== 'recovery';
     byId('motion-page').hidden = page !== 'motion';
     byId('moon-page').hidden = page !== 'moon';
-    byId('mode-page').hidden = isInk || isShow || ['lab','bench','quiz','recovery','motion','moon'].includes(page);
+    byId('mode-page').hidden = isInk || isFilm || ['lab','bench','quiz','recovery','motion','moon'].includes(page);
     const route = routeForHash();
     if (route && page !== route) clearFragment();
     if (page==='lab' && !location.hash) history.replaceState(null,'','#lab');
@@ -179,6 +193,7 @@
       else button.removeAttribute('aria-current');
     }
     if(isShow)show.show(location.hash);
+    else if(isReels)reels.show(location.hash);
     else if(isInk) {
       ink.show(page,location.hash.startsWith('#ink=')?location.hash.slice(5):null);
       byId('ink-copy').querySelector('h1').focus({preventScroll:true});
@@ -220,6 +235,7 @@
   function openIndex() {
     const experiments=[
       ['show','play','Impossible Science Show','Can I recreate the trick?'],
+      ['reels','book','Reel library','Can I prove what happened with two readings?'],
       ['secret','pencil','The Secret Second','What’s hidden in my ink?'],
       ['impostor','push','Find the impostor','Which dot got a push?'],
       ['giant','up','Make it gigantic','Can I scale up a launch?'],
@@ -280,6 +296,13 @@
   }
   function openTour() {
     dismissTour();
+    if (currentPage==='reels') {
+      openDialog('Test a reel','<ol class="tour-stops">'+
+        '<li><strong>Record a starting reading.</strong><p>Save the first instrument setting as A.</p></li>'+
+        '<li><strong>Change one control.</strong><p>Save the new result as B. Compare the readings in the evidence table.</p></li>'+
+        '<li><strong>Open a case file.</strong><p>Use a tested pair of readings from each of the two linked reels to explain what happened.</p></li></ol>');
+      return;
+    }
     if(currentPage==='show'){
       const T=ShowNotes.text;
       openDialog('The Impossible Science Show','<ol class="tour-stops" data-keep-text>'+
@@ -762,6 +785,7 @@
       return;
     }
     if(currentPage==='show')show.frame(dt);
+    else if(currentPage==='reels')reels.tick(dt);
     else if (InkLab.names.includes(currentPage)) ink.frame(dt);
     else if (currentPage === 'lab') {
       if (!paused) {

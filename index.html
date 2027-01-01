@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#f5f0e4">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="description" content="Catch a backwards wheel, reveal a hidden coin and track an invisible planet. Eight science mysteries with experiments you can try at home.">
+  <meta name="description" content="Play 28 interactive science experiments, from a disappearing dot to a spacecraft that escapes orbit. Compare real evidence to open hidden reels.">
   <title>Doodle Universe · The Impossible Science Show</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e2b752' stroke='%2329221b' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' transform='rotate(-26 16 16)' fill='none' stroke='%2329221b' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reel-library.css">
   <script defer src="language.js"></script>
   <script defer src="language-content.js"></script>
   <script defer src="physics.js"></script>
@@ -29,6 +30,9 @@
   <script defer src="show-art.js"></script>
   <script defer src="show-notes.js"></script>
   <script defer src="show.js"></script>
+  <script defer src="reel-experiments.js"></script>
+  <script defer src="reel-diagrams.js"></script>
+  <script defer src="reel-library.js"></script>
   <script defer src="notebook.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -37,7 +41,8 @@
     <div class="mast-inner">
       <a class="brand" id="home" href="./index.html" aria-label="Doodle Universe home"><span data-icon="orbit" class="brand-mark"></span><span>Doodle<span class="brand-gap"> Universe</span></span></a>
       <nav class="show-nav" aria-label="Experiments">
-        <a href="#show/eye/1" aria-current="page">Science show</a>
+        <a href="#show/eye/1" id="show-nav-link" aria-current="page">Science show</a>
+        <a href="#reels" id="reel-nav-link">All 28 reels</a>
         <a href="#secret">Ink puzzles</a>
         <button id="show-index"><span data-icon="book"></span>Notebook index</button>
       </nav>
@@ -61,6 +66,7 @@
   </header>
   <main class="shell">
     <section id="show-page" data-keep-text aria-label="The Impossible Science Show"></section>
+    <section id="reel-page" aria-label="The reel library" hidden></section>
     <section hidden id="ink-page" aria-label="The Secret Second"></section>
     <section id="lab-page" hidden>
       <div class="heading">

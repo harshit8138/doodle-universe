@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Doodle Universe",
   "short_name": "Doodle Lab",
-  "description": "Investigate eight science tricks, find the missing reel and invent experiments to share.",
+  "description": "Play 28 interactive science experiments, compare readings and use the evidence to uncover hidden reels.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

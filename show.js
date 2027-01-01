@@ -2,6 +2,16 @@
 
 const ScienceShow=(()=>{
   const S=ShowScience,A=ShowArt,N=ShowNotes,T=N.text;
+  const references=[
+    ['https://www.exploratorium.edu/snacks/blind-spot','Exploratorium · Blind Spot'],
+    ['https://phet.colorado.edu/en/simulations/bending-light','PhET · Bending Light'],
+    ['https://mude.citg.tudelft.nl/book/2026/signal/sampling.html','TU Delft · Sampling and aliasing'],
+    ['https://www.exploratorium.edu/tinkering/projects/shadow-skyline','Exploratorium · Shadow Skyline'],
+    ['https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound','OpenStax · Speed of Sound'],
+    ['https://openstax.org/books/college-physics/pages/11-7-archimedes-principle','OpenStax · Archimedes’ Principle'],
+    ['https://openstax.org/books/college-physics/pages/9-5-simple-machines','OpenStax · Simple Machines'],
+    ['https://science.nasa.gov/exoplanets/whats-a-transit/','NASA · What’s a transit?']
+  ];
   const digits=n=>String(n+1).padStart(2,'0');
   const limited=(x,n)=>Number.isInteger(x)&&x>=0&&x<n?x:0;
   const num=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e5;
@@ -96,6 +106,7 @@ const ScienceShow=(()=>{
     function filmstrip(){
       const count=pieces(data.cuts);
       return '<div class="show-shelf"><div class="show-roll-head"><strong>The Impossible Science Show</strong><em>For my little brother</em>'+
+        '<a class="show-all-reels" href="#reels">All '+ReelLibrary.size+' reels</a>'+
         btn('join',icon('link')+' Join with code')+btn('create',icon('pencil')+' Create a code')+btn('shuffle',icon('reset')+' Surprise me')+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'))+'</div>'+
         '<nav class="show-roll" aria-label="Science films">'+S.names.slice(0,8).map((name,j)=>
         '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav></div>';
@@ -420,6 +431,7 @@ const ScienceShow=(()=>{
         '<p class="show-ref">'+(ok?'Model  '+reference.toFixed(2)+' '+unit:T(N.unavailable[i]||'No reading at this setting. Try another setup.|Iss setting par reading nahi hai. Try another.'))+'</p>'+
         '<form id="show-real"><label>Reading ('+unit+')<input name="reading" type="number" required step="any" min="'+(i===2?-180:0)+'" max="100000"></label><label>Uncertainty (±)<input name="uncertainty" type="number" min="0" max="100000" step="any" required value="0.1"></label><button class="button outline" '+(!ok?'disabled':'')+'>Compare</button></form><div id="show-real-result" role="status"></div>'+
         '<h3>Where does this happen?</h3><p>'+T(st[9])+'</p><details><summary>What the model assumes</summary><p>'+T(st[10])+'</p></details>'+
+        '<p><a href="'+references[i][0]+'">'+references[i][1]+'</a></p>'+
         (!guest?'<label for="field-memo">'+T('Explain it to Pip. What would you change next?|Pip ko explain karo. What would you change next?')+'</label><textarea rows="3" id="field-memo" maxlength="320"></textarea><small>Saved with your notebook</small>':'<p>Guest experiment · readings are temporary</p>')+'</div>');
       const form=document.getElementById('show-real'),out=document.getElementById('show-real-result'),memo=document.getElementById('field-memo');
       if(memo){memo.value=log.note;memo.oninput=()=>{log.note=memo.value;persist()}}

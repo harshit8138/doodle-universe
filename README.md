@@ -1,10 +1,29 @@
 # Doodle Universe · The Impossible Science Show
 
-**[Open the show](https://harshit8138.github.io/doodle-universe/)** · [Try my wheel puzzle](https://harshit8138.github.io/doodle-universe/#show=1.2.175_1200_0) · [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab)
+**[Browse all 28 reels](https://harshit8138.github.io/doodle-universe/#reels)** · [Open the original show](https://harshit8138.github.io/doodle-universe/) · [Case files](https://harshit8138.github.io/doodle-universe/#reels/cases) · [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab)
 
-I made this for my younger brother. He likes spotting mistakes in experiments and cracking codes. So I gave him eight films that look wrong and the equipment to reconstruct each shot.
+I made this for my younger brother, a science-curious eighth grader, for the ChatGPT community’s **Build for Someone** challenge. I wanted him to be able to test the thing that looked impossible and figure out what the first shot was hiding.
 
-Start with any reel. Change something, look for evidence and check the result. One successful take on each reel earns all eight letters. Open **8 / 8 clues** to put the film back together. The last scene needs three of the tricks in one shot.
+## How to test a reel
+
+The show has **28 playable experiments**. That includes the eight original films, their hidden finale, and 19 new simulations. Browse by topic or search the reel library. A **Tested** mark means you’ve met that reel’s evidence requirement.
+
+- **New reels.** Save a starting setup as **A**, change one control, then save **B**. The table records both setups and readings. To finish the reel, change exactly one setting and hit the target in either trial. You can reset the controls or run another comparison at any time.
+- **New case files.** Each of the three sealed cases names two reels to test. Finish those trials and use their evidence to choose an explanation. The explanation opens the hidden reel. The [case files](https://harshit8138.github.io/doodle-universe/#reels/cases) track the readings you still need.
+- **Field notes.** Every new reel explains the result, shows what the model simplifies, and gives you another test and a source. Use the note box to write down what surprised you. Some diagrams have a time slider so you can stop on the moment the reading changes.
+- **Original films.** Solve one take on each of the first eight reels to find eight letters. Open **8 / 8 clues** to put the film back together. The final shot needs three tricks at once. [Try a shared wheel puzzle](https://harshit8138.github.io/doodle-universe/#show=1.2.175_1200_0)
+
+### Pick a first test
+
+| Experiment | Question to investigate |
+| --- | --- |
+| [The third filter](https://harshit8138.github.io/doodle-universe/#reels/filters) | Can adding a filter make a dark screen brighter? |
+| [The clock that ignores its weight](https://harshit8138.github.io/doodle-universe/#reels/clocks) | Which can change a pendulum’s period, length or weight? |
+| [A quiet spot between two speakers](https://harshit8138.github.io/doodle-universe/#reels/quiet) | How can two working speakers make a spot go quiet? |
+| [The sideways fall that never lands](https://harshit8138.github.io/doodle-universe/#reels/orbit) | How little extra speed separates a closed orbit from escape? |
+| [The disappearing dye spot](https://harshit8138.github.io/doodle-universe/#reels/dye) | Does it take twice as long for a spot to spread twice as far? |
+
+### The original films
 
 | Reel | What to try | What the instrument does |
 | --- | --- | --- |
@@ -17,7 +36,7 @@ Start with any reel. Change something, look for evidence and check the result. O
 | [One finger, one car](https://harshit8138.github.io/doodle-universe/#show/lever/1) | Find out what a small push costs in hand travel. | Compare turning effects on a model lever. The real-world activity uses a ruler and coins. |
 | [The invisible planet](https://harshit8138.github.io/doodle-universe/#show/star/1) | Recover a planet’s size and orbital period from light alone. | Compare two simulated brightness records. Follow the planet through a dip. |
 
-There are three takes per reel. Each take and the final scene have five setups. **Remix** changes the setup. **Surprise me** favours unfinished takes. **Pin reading** keeps a comparison that you can swap back in. **Field notes** gives you an experiment away from the screen, a real-world example and the assumptions behind the model. Try recording a measurement and an uncertainty. Does the prediction fall inside that range?
+Each original reel has three takes. Each take and the final scene have five setups. **Remix** changes the setup. **Surprise me** favours unfinished takes. **Pin reading** keeps a comparison that you can swap back in. **Field notes** gives you an experiment away from the screen, a real-world example and the assumptions behind the model. Try recording a measurement and an uncertainty. Does the prediction fall inside that range?
 
 **Challenge someone** turns your settings into a puzzle. The next player sees a target reading. Any setup giving the same displayed result counts. Pass the device, copy the link, or send the short **DU code**. **Create a code** starts with a machine picker, then opens its controls so you can set a reading before sharing. The other player taps **Join with code** and types it in. On supported phones, **Send code and link** opens the device share sheet. The code contains only instrument settings plus a typo check. It works after opening the game offline and never contacts a server. A code is a puzzle key, so anyone who sees it can play. Guest experiments stay separate from notebook progress.
 
@@ -49,7 +68,7 @@ The camera zooms to keep the ink in view. The desk and stadium have separate rul
 
 Use **Notebook index** to reach every experiment. In [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab), start with Pip on Mars, or draw your own creature. Give it wings or a parachute and see which parts help under different laws.
 
-The header switches between **English** and **Hinglish**. Instructions and clues use a light mix of Hindi in English letters and English. Controls, units and science terms stay in English.
+The header switches between **English** and **Hinglish**. In the new reels, Hinglish adds a hint in Hindi written in English letters. Controls, readings and source notes stay in English.
 
 [Moon lab](https://harshit8138.github.io/doodle-universe/#moon) · [Motion lab](https://harshit8138.github.io/doodle-universe/#motion) · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo)
 
@@ -93,15 +112,20 @@ The [Drop bench](https://harshit8138.github.io/doodle-universe/#bench) measures 
 
 ## Where the model meets the real experiment
 
+- Adjust two wave sources and look for dark bands and quiet spots. [PhET Wave Interference](https://phet.colorado.edu/en/simulations/wave-interference)
+- Follow the middle polarizer and count what fraction of the light gets through. [OpenStax Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)
+- Compare the reason a new Moon can miss the Sun with the way the model shows the Moon’s tilted orbit. [NASA Eclipse Geometry](https://science.nasa.gov/eclipses/geometry/)
+- Check why aluminium and wood at room temperature can feel different. [Exploratorium Cold Metal](https://www.exploratorium.edu/snacks/cold-metal)
+
 Apollo 15 astronaut Dave Scott dropped a hammer and a feather together on the Moon. Their motion is easy to compare because the Moon has almost no atmosphere. [NASA’s Apollo 15 footage](https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/)
 
 In the game, drag grows with the square of speed relative to the air. Each drop sample uses a fixed ratio of effective drag area to mass. Real paper can tumble, so its drag changes as it turns. Planet Lab’s **Model notes** explain the other simplifications. [NASA Glenn’s drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/)
 
 ## Run your own copy
 
-The [standalone index.html](https://raw.githubusercontent.com/harshit8138/doodle-universe/main/index.html) contains the game, artwork, and sounds. Save the file and open it in a browser to play. The editable source archive also needs its neighbouring CSS and JavaScript files. To run the installable app locally, put `index.html`, `manifest.webmanifest`, `sw.js`, and both icon PNGs in one folder, then serve it with `python3 -m http.server 3000`. Visit `http://localhost:3000/`. The hosted app installs from the browser menu and works offline after the first successful load.
+Download the repository as a ZIP or clone it. From the project folder, run `python3 -m http.server 3000` and visit `http://localhost:3000/`. Keep the HTML, CSS, JavaScript, manifest, and icons together. The hosted app installs from the browser menu and works offline after the first successful load.
 
-Use **Notebook & install** to set a local nickname, export a JSON save, or preview and import a notebook. Import keeps a previous copy on the device. Export a file before switching devices or clearing browser data. The app asks the browser for persistent storage only when you choose it. Mystery links carry the laws and note in the URL fragment. The nickname and quiz explanations stay out of those links.
+Use **Notebook & install** to set a local nickname, export a JSON save, or preview and import a notebook. Reel readings, field notes and case progress travel in that export. Import keeps a previous copy on the device. Export a file before switching devices or clearing browser data. The app asks the browser for persistent storage only when you choose it. Planet Lab mystery links carry the laws and note in the URL fragment. Reel library links open a specific experiment or case on another device.
 
 Your regular sketch is saved in the notebook. A hidden drawing and the guest’s sketch stay temporary. A drawing link includes a compressed single-colour sketch in the URL fragment. Anyone who gets the link can see the drawing. Leave names and private information out of drawings, postcards and mystery messages.
 
