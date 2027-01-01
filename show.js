@@ -2,6 +2,8 @@
 
 const ScienceShow=(()=>{
   const S=ShowScience,A=ShowArt,N=ShowNotes,T=N.text;
+  const localise = text => Language.t(text);
+  const signatureText = (i,x) => S.signature(i,x).map(localise).join('  ·  ');
   const references=[
     ['https://www.exploratorium.edu/snacks/blind-spot','Exploratorium · Blind Spot'],
     ['https://phet.colorado.edu/en/simulations/bending-light','PhET · Bending Light'],
@@ -112,7 +114,7 @@ const ScienceShow=(()=>{
         '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav></div>';
     }
     function prompt(){
-      if(guest&&mode!=='custom')return T(N.challenges[i])+'<strong class="show-target">'+S.signature(i,guest.x).join('  ·  ')+'</strong>';
+      if(guest&&mode!=='custom')return T(N.challenges[i])+'<strong class="show-target">'+signatureText(i,guest.x)+'</strong>';
       if(mode==='custom')return T('Make a reading for someone to match. They start with a different setup.|Ek target set karo. They start with different settings.');
       if(first()&&reveal)return T('The dot stayed on the screen. The gold line shows where the optic nerve leaves the eye. Can you get the red ray to hit it in Take 2?|Dot screen par hi tha. Gold line shows the optic nerve. Take 2 mein red ray ko wahaan aim karo.');
       if(first())return T(N.stories[0][5].replace('Cover your left eye gently. Look at the cross with your right eye.',r.x[3]?'Cover your right eye gently. Look at the cross with your left eye.':'Cover your left eye gently. Look at the cross with your right eye.').replace('Left eye cover karo. Right eye',r.x[3]?'Right eye cover karo. Left eye':'Left eye cover karo. Right eye'));
@@ -120,7 +122,7 @@ const ScienceShow=(()=>{
     }
     function finaleEvidence(){
       const y=S.readout(8,s.goal);
-      return '<div class="show-target">'+T('Clap echo|Clap echo')+'  '+y.ms.toFixed(1)+' ms<br>Shadow  '+y.height.toFixed(2)+' m<br>Film  '+y.apparent+' turns/s  ·  12 fps</div><small>20 °C air · 0.5 m cutout · 6 spokes</small>';
+      return '<div class="show-target">'+localise('Clap echo')+'  '+y.ms.toFixed(1)+' ms<br>'+localise('Shadow')+'  '+y.height.toFixed(2)+' m<br>'+localise('Film')+'  '+localise(y.apparent+' turns/s')+'  ·  12 fps</div><small>20 °C air · 0.5 m cutout · 6 spokes</small>';
     }
     function instrument(k){
       const [title,min,max,step,unit]=S.inputs[i][k],v=values()[k];
@@ -213,32 +215,35 @@ const ScienceShow=(()=>{
         case 8:return signature+(r.pin?'  ·  12 fps captured':'');
       }
     }
+    const shownReading = x => reading(x).split('  ·  ').map(localise).join('  ·  ');
     function refresh(){
       const x=values();
       for(const el of root.querySelectorAll('[data-adjust]')){
         const k=+el.dataset.adjust;
         el.value=x[k];
         el.style.setProperty('--progress',(x[k]-el.min)*100/(el.max-el.min)+'%');
-        const val=k===0&&i===0&&!reveal?Math.round(x[k]*6)+'%':x[k]+' '+S.inputs[i][k][4];
+        const val=k===0&&i===0&&!reveal?Math.round(x[k]*6)+'%':(x[k]+' '+localise(S.inputs[i][k][4])).trim();
         el.setAttribute('aria-valuetext',val);
         el.closest('.show-range').querySelector('output').textContent=val;
         for(const button of el.parentNode.querySelectorAll('button'))button.disabled=x[k]===Number(+button.dataset.by===1?el.max:el.min);
       }
       for(const el of root.querySelectorAll('[data-switch]'))el.setAttribute('aria-pressed',x[+el.dataset.switch]===+el.dataset.value);
-      const value=reading(x);
+      const value=shownReading(x);
       q('#show-reading').textContent=value;
-      modelBoard.setAttribute('aria-label',(i===0?'Cross and target. ':finishLabel(i)+'. ')+value+(i===7&&!guest&&mode==='case'?' Observed dips at days 1 and '+(s.goal[1]+1)+'.':''));
+      const diagramTitle=i===0?localise('Cross and target.'):localise(finishLabel(i))+'.';
+      const observed=i===7&&!guest&&mode==='case'?localise('Observed dips at days 1 and '+(s.goal[1]+1)+'.'):'';
+      modelBoard.setAttribute('aria-label',[diagramTitle,value,observed].filter(Boolean).join(' '));
       dirty=true;
     }
     function renderPin(){
       const panel=q('#show-evidence');
       if(!r.pin||guest||mode==='custom'||i===8||first()){panel.innerHTML='';return;}
       panel.innerHTML='<div class="show-pinned"><b>Pinned</b><span></span>'+btn('swap','Swap')+btn('unpin','Remove')+'</div>';
-      panel.querySelector('span').textContent=reading(r.pin)+' · '+settings(i,r.pin);
+      panel.querySelector('span').textContent=shownReading(r.pin)+' · '+settings(i,r.pin);
       on('swap',()=>{[r.x,r.pin]=[r.pin,r.x];save();solution=false;feedback='';ping=-1;render()});
       on('unpin',()=>{r.pin=null;save();renderPin()});
     }
-    function settings(j,x){return x.map((v,k)=>{const [name,,,step,u]=S.inputs[j][k];return name+' '+(Array.isArray(u)?u[v]:v+' '+u)}).join(' · ')}
+    function settings(j,x){return x.map((v,k)=>{const [name,,,,u]=S.inputs[j][k];return localise(name)+' '+(Array.isArray(u)?localise(u[v]):(v+' '+localise(u)).trim())}).join(' · ')}
     function change(k,val,commit){
       const [,min,max,step]=S.inputs[i][k];
       values()[k]=+Math.max(min,Math.min(max,min+step*Math.round((val-min)/step))).toFixed(3);
@@ -399,7 +404,7 @@ const ScienceShow=(()=>{
     function archive(){
       const got=pieces(data.cuts),open=got===8;
       const cards=Array.from(letters,(letter,n)=>'<button type="button" data-reel="'+n+'"><b>'+digits(n)+'</b><span>'+(has(data.cuts,n)?letter:'?')+'</span></button>');
-      openDialog('The missing reel','<div class="show-archive" data-keep-text><p>'+T(open?'The film was threaded backwards. Read from the last frame to the first.|Film backwards lagi hai. Read from the last frame to the first.':'One successful take per reel finds a frame. Tap a missing frame to investigate it.|Each reel ka one successful take gives a frame. Tap a missing one.')+
+      openDialog('The missing reel','<div class="show-archive"><p>'+T(open?'The film was threaded backwards. Read from the last frame to the first.|Film backwards lagi hai. Read from the last frame to the first.':'One successful take per reel finds a frame. Tap a missing frame to investigate it.|Each reel ka one successful take gives a frame. Tap a missing one.')+
         '</p><div class="show-code">'+cards.join('')+'</div>'+
         (open&&!data.opened?'<form id="film-password"><label>What does it say?<input maxlength="16" autocomplete="off" placeholder="____ ____"></label><button class="button solid">Unlock</button></form><button class="text-button" id="reverse-reel">Reverse the strip</button><output role="status"></output>':
           open?btn('final','Play the final reel','button solid'):'<p>'+got+' / 8 frames</p>')+'</div>');
@@ -426,7 +431,7 @@ const ScienceShow=(()=>{
       const reference=expected(values());
       const valid=n=>num(n)&&n>=-1e5&&n<=1e5;
       const ok=valid(reference)&&(i!==1||reference>=0&&reference<=8);
-      openDialog(st[0]+' '+st[1],'<div data-keep-text class="show-notes">'+
+      openDialog(st[0]+' '+st[1],'<div class="show-notes">'+
         '<h3>Try it here</h3><p>'+T(st[7])+'</p><h3>Compare your result</h3><p>'+T(st[8])+'</p>'+
         '<p class="show-ref">'+(ok?'Model  '+reference.toFixed(2)+' '+unit:T(N.unavailable[i]||'No reading at this setting. Try another setup.|Iss setting par reading nahi hai. Try another.'))+'</p>'+
         '<form id="show-real"><label>Reading ('+unit+')<input name="reading" type="number" required step="any" min="'+(i===2?-180:0)+'" max="100000"></label><label>Uncertainty (±)<input name="uncertainty" type="number" min="0" max="100000" step="any" required value="0.1"></label><button class="button outline" '+(!ok?'disabled':'')+'>Compare</button></form><div id="show-real-result" role="status"></div>'+
@@ -452,11 +457,11 @@ const ScienceShow=(()=>{
       };
     }
     function joinCode(){
-      openDialog('Join a friend’s experiment','<div class="dialog-form" data-keep-text><p>Type the code they sent. Once this game is open, joining works offline too.</p><form id="show-join-form"><label for="show-join-input">Experiment code<input id="show-join-input" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DU-ABCDE-FGHI" aria-describedby="show-join-help"></label><small id="show-join-help">Nine characters after DU. Hyphens and spaces are optional.</small><button class="button solid">Join experiment</button><output role="status" aria-live="polite"></output></form></div>');
+      openDialog('Join a friend’s experiment','<div class="dialog-form"><p>Type the code they sent. Once this game is open, joining works offline too.</p><form id="show-join-form"><label for="show-join-input">Experiment code<input id="show-join-input" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DU-ABCDE-FGHI" aria-describedby="show-join-help"></label><small id="show-join-help">Nine characters after DU. Hyphens and spaces are optional.</small><button class="button solid">Join experiment</button><output role="status" aria-live="polite"></output></form></div>');
       const form=document.getElementById('show-join-form'),input=document.getElementById('show-join-input');
       form.onsubmit=e=>{
         e.preventDefault();const target=S.decodeRoomCode(input.value),out=form.querySelector('output');
-        if(!target){out.textContent='That code has a typo or is incomplete. Check all 8 characters with your friend.';input.focus();return;}
+        if(!target){out.textContent='That code has a typo or is incomplete. Check all nine characters after DU.';input.focus();return;}
         guest=target;i=target.i;l=0;r=fresh(i,0);r.x=[...S.base[i]];
         if(same(i,r.x,target.x))r.x[0]=S.inputs[i][0][2];
         if(same(i,r.x,target.x))r.x[0]=S.inputs[i][0][1];
@@ -465,8 +470,8 @@ const ScienceShow=(()=>{
       input.focus();
     }
     function createCode(){
-      const cards=S.names.slice(0,8).map((name,j)=>'<button type="button" class="code-reel" data-create-reel="'+j+'">'+A.thumb(j)+'<b>'+digits(j)+' · '+finishLabel(j)+'</b><span>'+T(N.stories[j][4])+'</span></button>').join('');
-      openDialog('Choose the experiment','<div class="code-picker" data-keep-text><p>Pick a machine. You’ll set its controls and choose what your friend has to match.</p><div class="code-reels">'+cards+'</div></div>');
+      const cards=S.names.slice(0,8).map((name,j)=>'<button type="button" class="code-reel" data-create-reel="'+j+'">'+A.thumb(j)+'<b>'+digits(j)+' · '+localise(finishLabel(j))+'</b><span>'+T(N.stories[j][4])+'</span></button>').join('');
+      openDialog('Choose the experiment','<div class="code-picker"><p>Pick a machine. You’ll set its controls and choose what your friend has to match.</p><div class="code-reels">'+cards+'</div></div>');
       const dialog=document.getElementById('dialog');
       for(const card of dialog.querySelectorAll('[data-create-reel]'))card.onclick=()=>{
         const j=Number(card.dataset.createReel);document.getElementById('dialog').close();
@@ -478,7 +483,7 @@ const ScienceShow=(()=>{
       const url=new URL(location.protocol==='file:'?'https://harshit8138.github.io/doodle-universe/':location.href);
       url.search='';url.hash='show='+S.code(i,custom);
       const code=S.roomCode(i,custom);
-      openDialog('Pass the challenge','<div class="dialog-form" data-keep-text><p>'+T('Can they recreate your reading? The link and short code carry only the instrument settings.|Reading match kar sakte ho? Link aur code mein sirf instrument settings hain.')+'</p><b>'+S.signature(i,custom).join(' · ')+'</b><p class="code-share-label">They can join with the code, or use the link below.</p><label>Join code<input id="film-code" readonly></label>'+btn('copy-code','Copy code','button solid')+'<button type="button" id="share-code" class="button outline">Send code and link…</button><label>Challenge link<input id="film-url" readonly></label>'+btn('copy','Copy link','button outline')+btn('pass','Pass this device','button outline')+'<output id="copy-status" role="status"></output></div>');
+      openDialog('Pass the challenge','<div class="dialog-form"><p>'+T('Can they recreate your reading? The link and short code carry only the instrument settings.|Reading match kar sakte ho? Link aur code mein sirf instrument settings hain.')+'</p><b>'+signatureText(i,custom)+'</b><p class="code-share-label">They can join with the code, or use the link below.</p><label>Join code<input id="film-code" readonly></label>'+btn('copy-code','Copy code','button solid')+'<button type="button" id="share-code" class="button outline">Send code and link…</button><label>Challenge link<input id="film-url" readonly></label>'+btn('copy','Copy link','button outline')+btn('pass','Pass this device','button outline')+'<output id="copy-status" role="status"></output></div>');
       document.getElementById('film-code').value=code;
       const input=document.getElementById('film-url');input.value=url.href;
       const native=document.getElementById('share-code');
@@ -502,7 +507,7 @@ const ScienceShow=(()=>{
     function frame(dt){
       if(!live)return;
       if(playing){time+=dt;dirty=true}
-      if(ping>=0&&ping<275&&!reduce.matches){ping+=dt*1000/12;const v=reading(values());if(v!==q('#show-reading').textContent)refresh();dirty=true}
+      if(ping>=0&&ping<275&&!reduce.matches){ping+=dt*1000/12;const v=shownReading(values());if(v!==q('#show-reading').textContent)refresh();dirty=true}
       if(dirty&&modelBoard.isConnected){
         A.render(modelBoard,i,values(),{time,level:l,reveal,goal:i===7?(guest?guest.x:mode==='custom'?custom:s.goal):null,creature:getCreature(),trace,ping,shared:!!guest||mode==='custom'});
         dirty=false;

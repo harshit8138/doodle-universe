@@ -49,6 +49,7 @@ const ShowArt=(()=>{
       if(fill)g.closePath();paint(fill,color,size);g.setLineDash([]);
     }
     function label(str,x,y,fill=black,size=17,align='center',font='monospace'){
+      str=Language.t(String(str));
       g.textAlign=align;g.font='bold '+Math.max(size,11/scale)+'px '+font;g.fillStyle=fill;
       const width=g.measureText(str).width;
       x=Math.max(5+(align==='center'?width/2:align==='right'?width:0),Math.min(595-(align==='center'?width/2:align==='left'?width:0),x));

@@ -6,7 +6,7 @@ const Language = (() => {
   const patterns = [];
   const originals = new WeakMap();
   const savedAttributes = new WeakMap();
-  const attributes = ['aria-label','title','placeholder'];
+  const attributes = ['aria-label','aria-valuetext','title','placeholder'];
   const ignored = 'script,style,[data-keep-text],.quiz-thoughts';
   let current = 'en';
   let select;
@@ -24,8 +24,8 @@ const Language = (() => {
     patterns.push([expression,replace]);
   }
 
-  function translate(source) {
-    if (current==='en' || !source?.trim()) return source;
+  function translate(source, locale = current) {
+    if (locale!=='hi-Latn' || !source?.trim()) return source;
     const text = source.trim();
     let copy = catalog.get(text);
     if (copy===undefined) {

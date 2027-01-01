@@ -41,7 +41,7 @@ const ReelDiagrams = (() => {
       ctx.font = 'bold 19px system-ui, sans-serif';
       ctx.fillStyle = colour;
       ctx.textAlign = align;
-      ctx.fillText(text, x, y);
+      ctx.fillText(Language.t(String(text)), x, y);
     }
     function arrow(x, y, ex, ey, colour = ink) {
       const a = Math.atan2(ey - y, ex - x);

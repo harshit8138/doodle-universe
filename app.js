@@ -1158,8 +1158,8 @@
 
   makeControls(); renderLaws(); syncField(); renderEditor(); updateMute(); syncTour(); syncName(); Art.icons();
   window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();openShared();});
-  openShared();
   Language.start(byId('interface-language'));
+  openShared();
   if ('serviceWorker' in navigator && location.protocol!=='file:') {
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }

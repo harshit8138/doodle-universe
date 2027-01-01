@@ -68,7 +68,7 @@ The camera zooms to keep the ink in view. The desk and stadium have separate rul
 
 Use **Notebook index** to reach every experiment. In [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab), start with Pip on Mars, or draw your own creature. Give it wings or a parachute and see which parts help under different laws.
 
-The header switches between **English** and **Hinglish**. In the new reels, Hinglish adds a hint in Hindi written in English letters. Controls, readings and source notes stay in English.
+The header switches between **English** and **Hinglish** across the reel library, experiments, readings, case files and field notes. Search the library in either language. Switching languages keeps your readings, unsaved settings and progress in place. Units and source links stay the same.
 
 [Moon lab](https://harshit8138.github.io/doodle-universe/#moon) · [Motion lab](https://harshit8138.github.io/doodle-universe/#motion) · [Weather drop](https://harshit8138.github.io/doodle-universe/#recovery) · [Try one live question](https://harshit8138.github.io/doodle-universe/#demo)
 

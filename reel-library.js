@@ -12,6 +12,8 @@ const ReelLibrary = (() => {
   const isControlled = (a, b) => a && b && a.filter((value, i) => value !== b[i]).length === 1;
   const completed = (tape, a, b) => isControlled(a, b) && (solution(tape, a) || solution(tape, b));
   const ready = (data, file) => file.needs.every(id => data.trials[id]?.solved);
+  const searchable = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const fragments = items => items.map(item => '<span>' + item + '</span>').join(' · ');
   const cleanValue = (control, value) => Number.isFinite(value) && value >= control.min && value <= control.max &&
     Math.abs((value - control.min) / control.step - Math.round((value - control.min) / control.step)) < 1e-6;
   const format = (control, value) => control.options?.[value] ?? value + (control.unit && control.unit !== '°' ? ' ' + control.unit : control.unit);
@@ -95,10 +97,14 @@ const ReelLibrary = (() => {
         href: finalRoute, index: size, topic: 'Hidden', hidden: true,
         locked: !show.opened, solved: Boolean(show.cuts[24]?.solved?.length)
       };
-      const term = search.toLowerCase().trim();
-      const matches = [...originals, ...extras, final].filter(item =>
-        (filter === 'All' || (filter === 'Hidden' ? item.hidden : item.topic === filter)) &&
-        (item.title + ' ' + item.topic + ' ' + item.description).toLowerCase().includes(term));
+      const terms = searchable(search).split(' ').filter(Boolean);
+      const matches = [...originals, ...extras, final].filter(item => {
+        if (filter !== 'All' && (filter === 'Hidden' ? !item.hidden : item.topic !== filter)) return false;
+        if (!terms.length) return true;
+        const fields = [item.title, item.topic, item.description];
+        const text = searchable([...fields, ...fields.map(field => Language.t(field, 'hi-Latn'))].join(' '));
+        return terms.every(term => text.includes(term));
+      });
       for (const button of root.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed', button.dataset.filter === filter);
       q('#reel-cards').innerHTML = matches.map(item => card({...item, hidden: item.locked})).join('');
       q('#reel-result-count').textContent = matches.length ? matches.length + (matches.length === 1 ? ' reel' : ' reels') : 'No matching reels. Try a different word or topic.';
@@ -167,8 +173,7 @@ const ReelLibrary = (() => {
             <p class="reel-lead">${tape.lead}</p>
             <h2 id="reel-mission">Your shot</h2><p>${tape.mission}</p>
             <p class="reel-rules">Save the starting setup as A. Change one control and save B. One reading must hit the target.</p>
-            <details><summary>Need a clue?</summary><p class="reel-hint-en">${tape.hint.split('|')[0]}</p>
-              <p class="reel-hint-hi" lang="hi-Latn" hidden>${tape.hint.split('|')[1]}</p></details>
+            <details><summary>Need a clue?</summary><p>${tape.hint.split('|')[0]}</p></details>
           </section>
           <section class="reel-instrument show-film" aria-label="Experiment controls">
             <figure><canvas role="img" aria-label="${tape.title} diagram. The numerical readings have the same evidence." width="620" height="300"></canvas>
@@ -235,7 +240,6 @@ const ReelLibrary = (() => {
       const note = q('#reel-note');
       note.value = record.note;
       note.oninput = () => { record.note = note.value; persist(); };
-      queueMicrotask(syncLanguage);
       refresh();
       renderEvidence(tape, record);
     }
@@ -243,8 +247,8 @@ const ReelLibrary = (() => {
     function renderEvidence(tape, record, message) {
       const row = (name, snapshot) => {
         const cells = snapshot ? [
-          tape.controls.map((control, i) => control.label + ': ' + format(control, snapshot[i])).join(' · '),
-          tape.measure(tape.read(snapshot)).join(' · '),
+          fragments(tape.controls.map((control, i) => '<span>' + control.label + '</span>: <span>' + format(control, snapshot[i]) + '</span>')),
+          fragments(tape.measure(tape.read(snapshot))),
           solution(tape, snapshot) ? 'Hit' : 'Miss'
         ] : ['—', '—', '—'];
         return '<tr><th scope="row">' + name + '</th>' + cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>';
@@ -265,9 +269,11 @@ const ReelLibrary = (() => {
       reading = current.read(values);
       for (const output of root.querySelectorAll('.reel-control output')) {
         const input = root.querySelector('#' + output.htmlFor.value);
-        output.value = format(current.controls[Number(input.dataset.control)], Number(input.value));
+        const value = format(current.controls[Number(input.dataset.control)], Number(input.value));
+        output.value = value;
+        input.setAttribute('aria-valuetext', value);
       }
-      q('#reel-live').textContent = current.measure(reading).join(' · ');
+      q('#reel-live').innerHTML = fragments(current.measure(reading));
       draw();
     }
 
@@ -292,14 +298,6 @@ const ReelLibrary = (() => {
       if (time === 1) setPlaying(false);
     }
 
-    function syncLanguage() {
-      const hint = q('.reel-hint-hi');
-      if (!hint) return;
-      const hinglish = document.documentElement.lang === 'hi-Latn';
-      hint.hidden = !hinglish;
-      q('.reel-hint-en').hidden = hinglish;
-    }
-
     function leave() {
       setPlaying(false);
       time = 0;
@@ -319,7 +317,7 @@ const ReelLibrary = (() => {
       q('#reel-title').focus({preventScroll: true});
     }
 
-    document.addEventListener('languagechange', syncLanguage);
+    document.addEventListener('languagechange', () => { if (canvas) draw(); });
     return {show: showRoute, leave, tick};
   }
 
