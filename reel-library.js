@@ -1,7 +1,7 @@
 'use strict';
 
 const ReelLibrary = (() => {
-  const {tapes, files, original} = ReelExperiments;
+  const {tapes, files, original, format} = ReelExperiments;
   const byId = new Map(tapes.map(tape => [tape.id, tape]));
   const cases = new Map(files.map(file => [file.id, file]));
   const categories = ['All', 'Light', 'Motion', 'Waves', 'Space', 'Matter', 'Hidden'];
@@ -16,7 +16,6 @@ const ReelLibrary = (() => {
   const fragments = items => items.map(item => '<span>' + item + '</span>').join(' · ');
   const cleanValue = (control, value) => Number.isFinite(value) && value >= control.min && value <= control.max &&
     Math.abs((value - control.min) / control.step - Math.round((value - control.min) / control.step)) < 1e-6;
-  const format = (control, value) => control.options?.[value] ?? value + (control.unit && control.unit !== '°' ? ' ' + control.unit : control.unit);
 
   function read(saved) {
     const trials = {};
@@ -35,7 +34,7 @@ const ReelLibrary = (() => {
       };
     }
     const opened = files.filter(file => ready({trials}, file) && Array.isArray(saved?.opened) && saved.opened.includes(file.id));
-    return {trials, opened: opened.map(file => file.id)};
+    return {trials, opened: opened.map(file => file.id), doubleTake: ReelDoubleTake.read(saved?.doubleTake)};
   }
 
   function solvedCount(data, show) {
@@ -46,6 +45,7 @@ const ReelLibrary = (() => {
 
   function init(root, data, show, persist) {
     const q = selector => root.querySelector(selector);
+    const doubleTake = ReelDoubleTake.init(root, data.doubleTake, persist);
     let filter = 'All', search = '';
     let current, values, reading, canvas, time = 0, playing = false, newestFrame = 0;
 
@@ -60,7 +60,8 @@ const ReelLibrary = (() => {
       root.innerHTML = `<section class="reel-library" aria-labelledby="reel-title">
         <header class="reel-library-head"><div>
           <p class="reel-kicker">The Impossible Science Show</p><h1 id="reel-title" tabindex="-1">The reel library<span>.</span></h1>
-          <p>Twenty-eight science experiments. Pick a reel, change one thing and look for the evidence.</p></div>
+          <p>Twenty-eight science experiments. Pick a reel, change one thing and look for the evidence.</p>
+          <a class="reel-play-double" href="${ReelDoubleTake.route}">Play Double Take →</a></div>
           <a class="reel-progress" href="#reels/cases"><strong>${solvedCount(data, show)} / ${size}</strong><span>reels tested</span><span>Open case files →</span></a>
         </header>
         <div class="reel-catalog-tools"><nav aria-label="Filter reels" class="reel-filters">
@@ -288,6 +289,7 @@ const ReelLibrary = (() => {
     }
 
     function tick(dt) {
+      doubleTake.tick(dt);
       if (!playing) return;
       time = Math.min(1, time + dt / 4);
       newestFrame += dt;
@@ -299,6 +301,7 @@ const ReelLibrary = (() => {
     }
 
     function leave() {
+      doubleTake.leave();
       setPlaying(false);
       time = 0;
       newestFrame = 0;
@@ -308,6 +311,11 @@ const ReelLibrary = (() => {
     function showRoute(hash) {
       leave();
       const id = hash.slice('#reels/'.length);
+      if (id === 'double-take' || id.startsWith('double-take/')) {
+        doubleTake.show(id.slice('double-take/'.length));
+        q('#reel-title').focus({preventScroll:true});
+        return;
+      }
       const file = cases.get(id.startsWith('case-') ? id.slice(5) : id);
       const tape = byId.get(id);
       if (id === 'cases') renderCases();

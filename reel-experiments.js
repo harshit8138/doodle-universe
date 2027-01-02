@@ -8,6 +8,8 @@ const ReelExperiments = (() => {
   const optics = 'https://openstax.org/books/university-physics-volume-3/pages/';
   const slider = (label, min, max, step, unit = '') => ({label, min, max, step, unit});
   const choices = (label, options) => ({label, options, min: 0, max: options.length - 1, step: 1});
+  const format = (control, value) => control.options?.[value] ??
+    value + (control.unit && control.unit !== '°' ? ' ' + control.unit : control.unit);
   const tapes = [
     {
       id: 'mirror', category: 'Light', title: 'The mirror courier', lead: 'One mirror. A beam coming back from the wrong direction.',
@@ -324,5 +326,5 @@ const ReelExperiments = (() => {
     ['star', 'The invisible planet', 'Space', 'Find an unseen planet in a brightness trace.']
   ];
 
-  return {tapes, files, original, radians, fixed};
+  return {tapes, files, original, radians, fixed, format};
 })();

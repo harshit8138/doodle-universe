@@ -1,6 +1,6 @@
 # Doodle Universe · The Impossible Science Show
 
-**[Browse all 28 reels](https://harshit8138.github.io/doodle-universe/#reels)** · [Open the original show](https://harshit8138.github.io/doodle-universe/) · [Case files](https://harshit8138.github.io/doodle-universe/#reels/cases) · [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab)
+**[Play Pip’s Double Take](https://harshit8138.github.io/doodle-universe/#reels/double-take)** · [Browse all 28 reels](https://harshit8138.github.io/doodle-universe/#reels) · [Open the original show](https://harshit8138.github.io/doodle-universe/) · [Case files](https://harshit8138.github.io/doodle-universe/#reels/cases) · [Planet Lab](https://harshit8138.github.io/doodle-universe/#lab)
 
 I made this for my younger brother, a science-curious eighth grader, for the ChatGPT community’s **Build for Someone** challenge. I wanted him to be able to test the thing that looked impossible and figure out what the first shot was hiding.
 
@@ -8,6 +8,7 @@ I made this for my younger brother, a science-curious eighth grader, for the Cha
 
 The show has **28 playable experiments**. That includes the eight original films, their hidden finale, and 19 new simulations. Browse by topic or search the reel library. A **Tested** mark means you’ve met that reel’s evidence requirement.
 
+- **Pip’s Double Take.** Compare two setups where just one thing changes. Predict A, B, or the same result, then uncover both instruments and their readings. Try eight pairs in English or Hinglish, replay the moving diagrams, or open the full reel to try a different setup. These pairs reuse experiments from the 28 reels.
 - **New reels.** Save a starting setup as **A**, change one control, then save **B**. The table records both setups and readings. To finish the reel, change exactly one setting and hit the target in either trial. You can reset the controls or run another comparison at any time.
 - **New case files.** Each of the three sealed cases names two reels to test. Finish those trials and use their evidence to choose an explanation. The explanation opens the hidden reel. The [case files](https://harshit8138.github.io/doodle-universe/#reels/cases) track the readings you still need.
 - **Field notes.** Every new reel explains the result, shows what the model simplifies, and gives you another test and a source. Use the note box to write down what surprised you. Some diagrams have a time slider so you can stop on the moment the reading changes.

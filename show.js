@@ -143,7 +143,7 @@ const ScienceShow=(()=>{
         '<h1 tabindex="-1">'+st[0]+' <em>'+st[1]+'</em></h1><p class="show-claim">'+T(st[4])+'</p>'+
         (!guest&&mode==='case'&&i!==8?'<div class="show-takes" role="group" aria-label="Choose challenge">'+[0,1,2].map(j=>'<button data-level="'+j+'" aria-pressed="'+(l===j)+'">Take '+(j+1)+(data.cuts[i*3+j]?.solved?.length?'<i aria-label="Solved"></i>':'')+'</button>').join('')+'</div>':'')+
         '<p class="show-question" id="show-goal">'+prompt()+'</p>'+(i===8?finaleEvidence():'')+
-        (intro?A.projector:'')+'</div>'+
+        (intro?A.projector+'<a class="reel-play-double" href="'+ReelDoubleTake.route+'">Play Double Take →</a>':'')+'</div>'+
         '<div class="show-bench"><section class="show-film">'+
         '<div class="shot-header"><span>'+icon(i===0?'eyes':i===4?'shout':i===7?'orbit':'play')+(i===8?'Studio B':i===0?(reveal?'Blind spot model':'Blind spot'):['','Rim camera','Six spokes','Projection table','Pulse recorder','Flotation tank','Test rig','Transit recorder'][i])+'</span>'+
         btn('reset',icon('reset')+' Reset')+'</div>'+
