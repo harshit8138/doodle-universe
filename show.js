@@ -107,11 +107,15 @@ const ScienceShow=(()=>{
     }
     function filmstrip(){
       const count=pieces(data.cuts);
-      return '<div class="show-shelf"><div class="show-roll-head"><strong>The Impossible Science Show</strong><em>For my little brother</em>'+
-        '<a class="show-all-reels" href="#reels">All '+ReelLibrary.size+' reels</a>'+
-        btn('join',icon('link')+' Join with code')+btn('create',icon('pencil')+' Create a code')+btn('shuffle',icon('reset')+' Surprise me')+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'))+'</div>'+
-        '<nav class="show-roll" aria-label="Science films">'+S.names.slice(0,8).map((name,j)=>
-        '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav></div>';
+      return '<section class="show-shelf" aria-labelledby="show-starters"><div class="show-roll-head"><div>'+
+        '<h2 id="show-starters">Start with these 8</h2><p>Find one clue in each film to unlock the finale.</p></div>'+
+        '<a class="show-all-reels" href="#reels">Explore all 28</a></div>'+
+        '<nav class="show-roll" aria-labelledby="show-starters">'+S.names.slice(0,8).map((name,j)=>
+        '<a href="#show/'+name+'/1" class="show-thumb" '+(i===j?'aria-current="page"':'')+'>'+A.thumb(j)+'<b>'+digits(j)+'</b><span>'+finishLabel(j)+'</span>'+(has(data.cuts,j)?'<i aria-label="Clue found"></i>':'')+'</a>').join('')+'</nav>'+
+        '<div class="show-shelf-tools">'+btn('vault',icon('bookmark')+' '+(data.opened?'Final reel':count+' / 8 clues'),'text-button')+
+        '<details class="show-options"><summary>More show tools</summary><div class="show-below">'+
+        btn('join',icon('link')+' Join with code')+btn('create',icon('pencil')+' Create a code')+btn('shuffle',icon('reset')+' Surprise me')+
+        '<a href="'+ReelDoubleTake.route+'">Play Double Take →</a></div></details></div></section>';
     }
     function prompt(){
       if(guest&&mode!=='custom')return T(N.challenges[i])+'<strong class="show-target">'+signatureText(i,guest.x)+'</strong>';
@@ -141,9 +145,10 @@ const ScienceShow=(()=>{
       const tips= i!==8?T(st[5]):'';
       root.innerHTML='<article class="show-spread" data-reel="'+i+'"><div class="show-lead"><div class="show-tag">'+label+'</div>'+
         '<h1 tabindex="-1">'+st[0]+' <em>'+st[1]+'</em></h1><p class="show-claim">'+T(st[4])+'</p>'+
-        (!guest&&mode==='case'&&i!==8?'<div class="show-takes" role="group" aria-label="Choose challenge">'+[0,1,2].map(j=>'<button data-level="'+j+'" aria-pressed="'+(l===j)+'">Take '+(j+1)+(data.cuts[i*3+j]?.solved?.length?'<i aria-label="Solved"></i>':'')+'</button>').join('')+'</div>':'')+
         '<p class="show-question" id="show-goal">'+prompt()+'</p>'+(i===8?finaleEvidence():'')+
-        (intro?A.projector+'<a class="reel-play-double" href="'+ReelDoubleTake.route+'">Play Double Take →</a>':'')+'</div>'+
+        (!guest&&mode==='case'&&i!==8?'<details class="show-options show-levels"><summary><span>Other takes</span> <span>Take '+(l+1)+'</span></summary>'+
+          '<div class="show-takes" role="group" aria-label="Choose challenge">'+[0,1,2].map(j=>'<button data-level="'+j+'" aria-pressed="'+(l===j)+'">Take '+(j+1)+(data.cuts[i*3+j]?.solved?.length?'<i aria-label="Solved"></i>':'')+'</button>').join('')+'</div></details>':'')+
+        (intro?A.projector:'')+'</div>'+
         '<div class="show-bench"><section class="show-film">'+
         '<div class="shot-header"><span>'+icon(i===0?'eyes':i===4?'shout':i===7?'orbit':'play')+(i===8?'Studio B':i===0?(reveal?'Blind spot model':'Blind spot'):['','Rim camera','Six spokes','Projection table','Pulse recorder','Flotation tank','Test rig','Transit recorder'][i])+'</span>'+
         btn('reset',icon('reset')+' Reset')+'</div>'+
@@ -153,14 +158,15 @@ const ScienceShow=(()=>{
         '<div class="show-actions">'+
         (anim()?btn('play',''):'')+(i===2?btn('step','+1 frame'):'')+
         (i===1?btn('ray',trace?'Hide ray':'Trace ray'):'')+(i===4?btn('ping',icon('shout')+' Ping'):'')+
-        (mode==='custom'?btn('discard','Back')+btn('link',icon('link')+' Make code & link','button solid'):first()?(reveal?btn('repeat','Try again')+btn('model','Move the eye','button solid'):btn('miss','Still there')+btn('saw','It vanished','button solid')):btn('test',main,'button solid'))+
+        (mode==='custom'?btn('discard','Back')+btn('link',icon('link')+' Make code & link','button solid'):first()?(solution?'':reveal?btn('repeat','Try again')+btn('model','Move the eye','button solid'):btn('miss','Still there')+btn('saw','It vanished','button solid')):btn('test',main,'button solid'))+
         '</div><div id="show-feedback" role="status"></div></section>'+
         '<div class="show-below">'+(i!==8&&mode!=='custom'&&!guest&&!first()?btn('pin',icon('bookmark')+(r.pin?' Replace pin':' Pin reading')):'')+
         (mode!=='custom'?btn('hint',icon('quiz')+' Hint'):'')+
         ((i===3||i===8)&&!guest&&mode!=='custom'?btn('cast',icon('pencil')+' Draw the actor'):'')+
         (i!==8?btn('notes',icon('book')+' Field notes'):'')+
-        (i!==8&&mode!=='custom'&&!guest?btn('make',icon('send')+' Challenge someone'):'')+
-        (mode!=='custom'&&!guest?btn('new',icon('reset')+' Remix'+(r.solved.length?' · '+r.solved.length+'/5':'')):'')+'</div>'+
+        (mode!=='custom'&&!guest?'<details class="show-options"><summary>More experiment tools</summary><div class="show-below">'+
+          (i!==8?btn('make',icon('send')+' Challenge someone'):'')+
+          btn('new',icon('reset')+' Remix'+(r.solved.length?' · '+r.solved.length+'/5':''))+'</div></details>':'')+'</div>'+
         '<div id="show-evidence"></div></div></article>'+filmstrip();
       modelBoard=q('#show-view');
       modelBoard.dataset.drag= [0,1,3,4,5,6,7].includes(i)?'yes':'no';
@@ -314,6 +320,8 @@ const ScienceShow=(()=>{
     }
     function showResponse(){
       const el=q('#show-feedback');
+      const primary=q('#show-follow-up');
+      if(primary)primary.focus({preventScroll:true});
       if(el.textContent)el.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function check(){
@@ -382,14 +390,19 @@ const ScienceShow=(()=>{
 
     function respond(){
       const el=q('#show-feedback');
-      el.className=solution?'proof':'';
+      const handsOn=!guest&&mode==='case'&&i<8;
+      const solvedTake=handsOn&&done();
+      el.className=solution||(!feedback&&solvedTake)?'proof':'';
+      const followUp=handsOn?btn('follow-up',i===5?'Try the foil-boat experiment':'Try it off-screen','button solid'):'';
       if(solution){
         const earned=pieces(data.cuts);
         const heading=guest?'Target matched':i===8?'A tabletop actor':first()?(r.observation==='seen'?'A gap in your view':'The dot stayed visible'):'Evidence fits';
         const why=guest||i<8?T(N.stories[i][6]):T('The clap crossed a small studio twice. A close lamp made your actor look huge. At 12 fps the nearest spoke stepped backwards. At 24 fps you can see the real forward turn.|Clap travelled across the small studio twice. Lamp close tha, so the shadow grew. At 24 fps the real forward turn is clear.');
         const next=i===8?'Replay the shot':guest?'Make one back':earned===8&&!data.opened?'Assemble clues':l<2?'Try take '+(l+2):'Another reel';
         el.innerHTML='<b>'+heading+'</b>'+(guest||i===8?'':'<span class="film-piece">CLUE '+digits(i)+' · '+letters[i]+'</span>')+
-          '<p>'+why+'</p>'+(i===8||guest?'':'<p class="show-counter">'+T(N.next[i][l])+'</p>')+btn('next',next,'button outline');
+          '<p>'+why+'</p>'+followUp+(handsOn?
+            '<details class="show-options"><summary>More ways to play</summary><p class="show-counter">'+T(N.next[i][l])+'</p>'+
+              btn('next',next,'button outline')+'</details>':btn('next',next,'button outline'));
         on('next',()=>{
           if(i===8){reset();return}
           if(guest){custom=[...r.x];mode='custom';resetStage();return}
@@ -397,8 +410,9 @@ const ScienceShow=(()=>{
           else if(l<2)go(i,l+1);else surprise();
         });
       }else if(feedback)el.textContent=feedback;
-      else if(!guest&&mode==='case'&&done())el.textContent=T('Solved. Change the setup or try a remix.|Solved. Setup change karo or try a remix.');
+      else if(solvedTake)el.innerHTML='<p>'+T('You’ve solved this take.|Yeh take tum solve kar chuke ho.')+'</p>'+followUp;
       else el.textContent='';
+      on('follow-up',notes);
     }
     const letters='KCABKOOL';
     function archive(){
@@ -428,10 +442,10 @@ const ScienceShow=(()=>{
     function notes(){
       const st=N.stories[i],log=guest?{note:'',home:null}:entry(),unit=N.homeUnits[i];
       const expected=arr=>N.measurement(i,arr);
-      const reference=expected(values());
+      const setup=[...values()],reference=expected(setup);
       const valid=n=>num(n)&&n>=-1e5&&n<=1e5;
       const ok=valid(reference)&&(i!==1||reference>=0&&reference<=8);
-      openDialog(st[0]+' '+st[1],'<div class="show-notes">'+
+      openDialog(i===5?'The foil-boat experiment':st[0]+' '+st[1],'<div class="show-notes">'+
         '<h3>Try it here</h3><p>'+T(st[7])+'</p><h3>Compare your result</h3><p>'+T(st[8])+'</p>'+
         '<p class="show-ref">'+(ok?'Model  '+reference.toFixed(2)+' '+unit:T(N.unavailable[i]||'No reading at this setting. Try another setup.|Iss setting par reading nahi hai. Try another.'))+'</p>'+
         '<form id="show-real"><label>Reading ('+unit+')<input name="reading" type="number" required step="any" min="'+(i===2?-180:0)+'" max="100000"></label><label>Uncertainty (±)<input name="uncertainty" type="number" min="0" max="100000" step="any" required value="0.1"></label><button class="button outline" '+(!ok?'disabled':'')+'>Compare</button></form><div id="show-real-result" role="status"></div>'+
@@ -440,20 +454,24 @@ const ScienceShow=(()=>{
         (!guest?'<label for="field-memo">'+T('Explain it to Pip. What would you change next?|Pip ko explain karo. What would you change next?')+'</label><textarea rows="3" id="field-memo" maxlength="320"></textarea><small>Saved with your notebook</small>':'<p>Guest experiment · readings are temporary</p>')+'</div>');
       const form=document.getElementById('show-real'),out=document.getElementById('show-real-result'),memo=document.getElementById('field-memo');
       if(memo){memo.value=log.note;memo.oninput=()=>{log.note=memo.value;persist()}}
-      function compare(){
-        const {x,value,error}=log.home,ref=expected(x);
-        if(!valid(ref))return;
-        const difference=Math.abs(value-ref);
-        out.textContent=value+' ± '+error+' '+unit+' · '+T('Model|Model')+' '+ref.toFixed(2)+' '+unit+'. '+
+      function compare(value,error){
+        const difference=Math.abs(value-reference);
+        out.textContent=value+' ± '+error+' '+unit+' · Model '+reference.toFixed(2)+' '+unit+'. '+
           T(difference<=error+1e-8?'The prediction is inside your range. What would narrow it?|Prediction range mein hai. How could you narrow it?':'Outside your range. Which assumption would you check first?|Range se bahar. Which assumption would you test?')+
-          ' ('+settings(i,x)+')';
+          ' ('+settings(i,setup)+')';
       }
-      if(log.home){form.elements.reading.value=log.home.value;form.elements.uncertainty.value=log.home.error;compare()}
+      if(log.home){
+        const {x,value,error}=log.home;
+        form.elements.reading.value=value;
+        form.elements.uncertainty.value=error;
+        if(ok&&x.every((setting,index)=>setting===setup[index]))compare(value,error);
+      }
+      form.oninput=form.onchange=()=>{out.textContent='';};
       form.onsubmit=e=>{
         e.preventDefault();
         const value=form.elements.reading.valueAsNumber,error=form.elements.uncertainty.valueAsNumber;
         if(!ok||!valid(value)||!valid(error)||error<0)return;
-        log.home={value,error,x:[...values()]};if(!guest)persist();compare();
+        log.home={value,error,x:setup};if(!guest)persist();compare(value,error);
       };
     }
     function joinCode(){

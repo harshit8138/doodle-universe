@@ -2,7 +2,7 @@
 
 const root = new URL(self.registration.scope);
 const prefix = 'doodle-universe:'+root.pathname+':';
-const current = prefix+'7';
+const current = prefix+'8';
 const asset = path => new URL(path,root).href;
 const entry = asset('index.html');
 const shell = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];

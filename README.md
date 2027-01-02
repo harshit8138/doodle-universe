@@ -8,6 +8,8 @@ I made this for my younger brother, a science-curious eighth grader, for the Cha
 
 The show has **28 playable experiments**. That includes the eight original films, their hidden finale, and 19 new simulations. Browse by topic or search the reel library. A **Tested** mark means you’ve met that reel’s evidence requirement.
 
+On the Science Show, **Start with these 8** is the path to the finale. **Explore all 28** opens the full library. After a starter take, the result leads to a hands-on follow-up. Try folding two foil boats after the Cargo Boat reel, predict which holds more coins, and compare the dry rim with the model. Editing a reading or its uncertainty clears the conclusion until you select **Compare** again.
+
 - **Pip’s Double Take.** Compare two setups where just one thing changes. Predict A, B, or the same result, then uncover both instruments and their readings. Try eight pairs in English or Hinglish, replay the moving diagrams, or open the full reel to try a different setup. These pairs reuse experiments from the 28 reels.
 - **New reels.** Save a starting setup as **A**, change one control, then save **B**. The table records both setups and readings. To finish the reel, change exactly one setting and hit the target in either trial. You can reset the controls or run another comparison at any time.
 - **New case files.** Each of the three sealed cases names two reels to test. Finish those trials and use their evidence to choose an explanation. The explanation opens the hidden reel. The [case files](https://harshit8138.github.io/doodle-universe/#reels/cases) track the readings you still need.
